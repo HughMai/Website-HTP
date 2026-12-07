@@ -37,7 +37,7 @@ Staging uses `https://website-htp.vercel.app` — set per-environment in Vercel 
 | Projects | 500+ công trình |
 | Customers | 1000+ khách hàng |
 | Warranty | **Nan cửa (cửa cuốn) 5 năm · motor 1 năm · phụ kiện 1 năm**, from handover (Hughie, 14/11/2026). Everything else: **Bảo hành theo kỳ hạn tiêu chuẩn của nhà sản xuất** — see locked decision #1 |
-| Hotlines | 0963 021 639 (chính, từ 11/11/2026) · 0913 574 077 |
+| Hotlines | 0974 387 181 (chính, Hughie: gọi + Zalo, mọi khách online, từ 7/12/2026) · 0963 021 639 (bố, số thứ hai). 0913 574 077 off the site |
 | Email | hungthanhphatdoor@gmail.com |
 
 **Products**: Cửa cuốn · Cửa nhôm kính · Cửa kéo · Motor & phụ kiện

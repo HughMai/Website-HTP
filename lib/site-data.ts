@@ -5,7 +5,9 @@ export const SITE = {
   // "Công ty Nhôm Kính Hưng Thành Phát Door" (hungthanhphatdoor.com).
   legalName: "Công ty TNHH SX - TM - DV Hưng Thành Phát",
   tagline: "Giải Pháp Cửa Cao Cấp Cho Mọi Công Trình",
-  hotlines: ["0963 021 639", "0913 574 077"] as const,
+  // 0974 387 181 is Hughie: he answers every online customer, calls and Zalo (7/12/2026).
+  // 0963 021 639 is Dad, the second number.
+  hotlines: ["0974 387 181", "0963 021 639"] as const,
   email: "hungthanhphat6688@gmail.com",
   address: "235 - 237 (281 Cũ) Võ Văn Kiệt, Bình Thủy, Cần Thơ, Vietnam",
   mapQuery:
@@ -37,8 +39,8 @@ export const NAV_LINKS = [
 
 export type NavId = (typeof NAV_LINKS)[number]["id"];
 
-// Zalo chat target — Dad's Zalo, the main contact since 10/11/2026.
-export const ZALO_URL = "https://zalo.me/0913574077";
+// Zalo chat target — Hughie's Zalo, the same number as hotlines[0] (7/12/2026).
+export const ZALO_URL = "https://zalo.me/0974387181";
 
 // Hotlines split by what the caller wants, so they reach the right person first
 // try instead of being passed around. Rendered in the Footer and the /lien-he block.
