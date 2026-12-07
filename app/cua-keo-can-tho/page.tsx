@@ -19,15 +19,17 @@ const PRICE_FROM = PRODUCT_CATEGORIES.find((c) => c.id === "cua-keo")!.priceFrom
 // 24/11/2026 the page is the hero, the product grid, then the footer, like /cua-cuon-can-tho
 // (Hughie: "keep the sản phẩm page clean"): the types, advantages, price table, district and
 // FAQ sections are gone.
+// "Đài Loan, Sắt" since 7/12/2026: the buyers' words (Enki/htp/ads/ads-review-2026-12-07.md).
+// "Cửa Kéo Cần Thơ" stays first in the title: the page ranks #8 for it.
 export const metadata: Metadata = {
-  title: "Cửa Kéo Cần Thơ — Thép, Nhôm, Inox",
+  title: "Cửa Kéo Cần Thơ — Đài Loan, Sắt, Nhôm, Inox",
   description: `Cửa kéo Cần Thơ — thép ${PRICE_FROM}, nhôm, inox SUS 304. Chống đột nhập, hợp mặt tiền kinh doanh, lắp 3–5 giờ, nhận lắp khắp miền Tây. Chỉ cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
   alternates: { canonical: `${siteUrl}/cua-keo-can-tho` },
   openGraph: {
     type: "website",
     locale: "vi_VN",
     url: `${siteUrl}/cua-keo-can-tho`,
-    title: "Cửa Kéo Cần Thơ — Thép, Nhôm, Inox",
+    title: "Cửa Kéo Cần Thơ — Đài Loan, Sắt, Nhôm, Inox",
     description: `Cửa kéo thép, nhôm, inox tại Cần Thơ, lắp khắp miền Tây. Chống đột nhập, bền bỉ. Gọi: ${SITE.hotlines[0]}.`,
     siteName: "Hưng Thành Phát Door",
     images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: "Hưng Thành Phát Door" }],
@@ -86,7 +88,7 @@ export default function CuaKeoCanTho() {
               Cửa kéo — Tư vấn đúng loại, không upsell
             </span>
             <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-white md:mt-6 md:text-5xl">
-              Cửa Kéo Cần Thơ —{" "}
+              Cửa Kéo Đài Loan Cần Thơ —{" "}
               <span className="bg-gradient-to-r from-white via-white to-sky-200 bg-clip-text text-transparent">
                 Chọn Đúng Chất Liệu Theo Ngân Sách — Lắp Trong Ngày, Bồi Thường 100% Nếu Sai Vật Tư
               </span>

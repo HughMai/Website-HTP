@@ -1080,8 +1080,9 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     promise: "Lắp Xong, Chạy Thử Mới Trả Tiền",
     description: `Cửa kéo thép, nhôm, inox làm tại xưởng Bình Thủy từ 2005. Giá niêm yết từ ${perM2(KEO_TU)}, lắp tiêu chuẩn 3–5 giờ. Đặt cọc 30%, lắp xong mới thanh toán.`,
     // "Sắt", not "thép": the searchers' word (11 of 33 cửa kéo search terms say sắt, none say
-    // thép; Enki/htp/ads/lp-cro-2026-11-26.md).
-    sub: "Chỉ cọc 30%. Cửa kéo sắt, nhôm, inox làm tại xưởng Bình Thủy, thợ của xưởng mang đến lắp. Báo giá bao nhiêu, lắp xong trả đúng bấy nhiêu.",
+    // thép; Enki/htp/ads/lp-cro-2026-11-26.md). "Đài Loan": what buyers call this door; their
+    // clicks met a page without the word (ads-review-2026-12-07.md; Hughie confirmed 7/12/2026).
+    sub: "Chỉ cọc 30%. Cửa kéo Đài Loan sắt, nhôm, inox làm tại xưởng Bình Thủy, thợ của xưởng mang đến lắp. Báo giá bao nhiêu, lắp xong trả đúng bấy nhiêu.",
     priceTeaser: `Giá niêm yết từ ${perM2(KEO_TU)} — đã gồm vật tư và công lắp`,
     zaloLabel: "Nhắn Zalo — gửi ảnh mặt tiền",
     hero: job("p23-keo-xanh-vlxd-linh", "Cửa kéo xanh mặt tiền", "Cửa kéo thép màu xanh lắp cho mặt tiền cửa hàng"),
