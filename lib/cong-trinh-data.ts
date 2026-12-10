@@ -699,16 +699,17 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
-    "slug": "p67-xuong-cc-xanh-lon",
-    "title": "Nhà xưởng cửa kéo xanh lớn",
-    "category": "cua_keo",
-    "categoryLabel": "Cửa kéo",
-    "location": "",
-    "date": "",
-    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p67-xuong-cc-xanh-lon/01.jpg",
+    "slug": "p70-cua-cuon-uc-truong-long",
+    "title": "Cửa cuốn Úc cho tiệm mới ở xã Trường Long",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "xã Trường Long, Cần Thơ",
+    "date": "10/12/2026",
+    "description": "Chủ tiệm ghe xuồng ở xã Trường Long, Cần Thơ biết bên em qua người quen. Anh chọn cửa cuốn Úc cho mặt tiền tiệm mới.\n\nAnh chốt báo giá thứ Hai, thợ lắp xong thứ Năm. Bộ cửa có khóa ngang.\n\nAnh chị đang xây nhà, mở tiệm hay hoàn thiện công trình? Gọi Hưng Thành Phát qua 0974 387 181 hoặc 0963 021 639 để hỏi về loại cửa phù hợp.\n\nCông ty TNHH MTV SX TM DV Hưng Thành Phát\n\nNhà phân phối chính thức cửa Mitadoor tại TP Cần Thơ\n\nChuyên sản xuất và phân phối cửa cuốn, cửa kéo\n\nDanh mục phân phối gồm các dòng cửa công nghệ Đức, Úc và Đài Loan\n\nPhục vụ Cần Thơ và các tỉnh lân cận",
+    "cover": "/cong-trinh/p70-cua-cuon-uc-truong-long/01.jpg",
     "images": [
-      "/cong-trinh/p67-xuong-cc-xanh-lon/01.jpg"
+      "/cong-trinh/p70-cua-cuon-uc-truong-long/01.jpg",
+      "/cong-trinh/p70-cua-cuon-uc-truong-long/02.jpg"
     ]
   },
   {
@@ -859,6 +860,19 @@ export const CONG_TRINH: CongTrinh[] = [
     "cover": "/cong-trinh/p66-nha-keo-xanh-soi/01.jpg",
     "images": [
       "/cong-trinh/p66-nha-keo-xanh-soi/01.jpg"
+    ]
+  },
+  {
+    "slug": "p67-xuong-cc-xanh-lon",
+    "title": "Nhà xưởng cửa kéo xanh lớn",
+    "category": "cua_keo",
+    "categoryLabel": "Cửa kéo",
+    "location": "",
+    "date": "",
+    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p67-xuong-cc-xanh-lon/01.jpg",
+    "images": [
+      "/cong-trinh/p67-xuong-cc-xanh-lon/01.jpg"
     ]
   },
   {
