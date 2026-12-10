@@ -30,16 +30,17 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getCongTrinh(params.slug);
   if (!p) return {};
+  const intro = p.description.split("\n\n")[0]; // a write-up's first paragraph
   return {
     title: `${p.title} — Công Trình`,
-    description: p.description,
+    description: intro,
     alternates: { canonical: `${siteUrl}/cong-trinh/${p.slug}` },
     openGraph: {
       type: "article",
       locale: "vi_VN",
       url: `${siteUrl}/cong-trinh/${p.slug}`,
       title: `${p.title} — Hưng Thành Phát Door`,
-      description: p.description,
+      description: intro,
       siteName: "Hưng Thành Phát Door",
       images: [{ url: `${siteUrl}${p.cover}`, alt: p.title }],
     },
@@ -132,7 +133,11 @@ export default function CongTrinhDetail({ params }: { params: { slug: string } }
         <section className="bg-white py-10 md:py-14">
           <div className="container grid gap-8 lg:grid-cols-[1fr_320px] lg:items-start">
             <div className="min-w-0">
-              <p className="text-base leading-relaxed text-brand/75">{p.description}</p>
+              <div className="space-y-3 text-base leading-relaxed text-brand/75">
+                {p.description.split("\n\n").map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
               {/* Quick actions for mobile & tablet before gallery */}
               <div className="mt-4 flex flex-wrap gap-2.5 lg:hidden">
                 <a
