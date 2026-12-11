@@ -5,7 +5,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { Button } from "@/components/ui/button";
 import { PortfolioGrid } from "@/components/cong-trinh/PortfolioGrid";
-import { CONG_TRINH } from "@/lib/cong-trinh-data";
+import { CONG_TRINH } from "@/lib/cong-trinh";
 import { SITE } from "@/lib/site-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";

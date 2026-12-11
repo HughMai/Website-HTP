@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Camera } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getCongTrinh } from "@/lib/cong-trinh-data";
+import { getCongTrinh } from "@/lib/cong-trinh";
 import type { PRODUCT_CATEGORIES } from "@/lib/site-data";
 
 type Category = (typeof PRODUCT_CATEGORIES)[number];

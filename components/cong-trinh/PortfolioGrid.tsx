@@ -6,7 +6,7 @@ import {
   CONG_TRINH_CATEGORIES,
   type CongTrinh,
   type CongTrinhCategory,
-} from "@/lib/cong-trinh-data";
+} from "@/lib/cong-trinh-data"; // categories and types only: the fixed list is passed in as props
 import { CongTrinhCard } from "./CongTrinhCard";
 
 type Filter = CongTrinhCategory | "all";

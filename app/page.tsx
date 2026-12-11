@@ -4,7 +4,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 // Server-side only — reading the length here keeps the 95KB project library
 // out of Gallery's client bundle.
-import { CONG_TRINH } from "@/lib/cong-trinh-data";
+import { CONG_TRINH } from "@/lib/cong-trinh";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
 

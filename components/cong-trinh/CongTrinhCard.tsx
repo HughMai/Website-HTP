@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { CongTrinh } from "@/lib/cong-trinh-data";
+import type { CongTrinh } from "@/lib/cong-trinh";
 
 export function CongTrinhCard({ p }: { p: CongTrinh }) {
   const meta = [p.location, p.date].filter(Boolean).join(" · ");

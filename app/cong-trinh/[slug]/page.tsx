@@ -24,7 +24,7 @@ import {
   relatedCongTrinh,
   type CongTrinh,
   type CongTrinhCategory,
-} from "@/lib/cong-trinh-data";
+} from "@/lib/cong-trinh";
 import { SITE, ZALO_URL } from "@/lib/site-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
@@ -70,7 +70,11 @@ function jobDescription(p: CongTrinh): string {
   const what = p.category === "khac" ? "công trình" : p.categoryLabel.toLowerCase();
   // A few jobs carry a door note where the place should be ("cửa gỗ + cửa sổ nhôm"); that is
   // not a place, so leave it out rather than print "thi công tại cửa gỗ".
-  const place = p.location && !/^cửa/i.test(p.location.trim()) ? ` tại ${p.location}` : "";
+  // A job named after its address already says where it is, so the place isn't repeated.
+  const place =
+    p.location && !/^cửa/i.test(p.location.trim()) && !p.title.includes(p.location)
+      ? ` tại ${p.location}`
+      : "";
   const when = p.date ? `, xong ${p.date}` : "";
   const photos = `${p.images.length} ảnh chụp thực tế`;
   const call = `Báo giá: ${SITE.hotlines[0]}.`;
