@@ -42,8 +42,8 @@ export const metadata: Metadata = {
     // 11 characters keeps a brand token in the SERP without eating the keyword.
     template: "%s | HTP Door",
   },
-  description:
-    "Hưng Thành Phát Door — chuyên thi công cửa cuốn, cửa nhôm kính & cửa kéo tại Cần Thơ. 21+ năm kinh nghiệm, 500+ công trình, bảo hành chính hãng. Gọi ngay: 0974 387 181.",
+  // Keyword first and under ~155 characters, so the phone number is not the part Google cuts.
+  description: `Cửa cuốn, cửa nhôm kính, cửa kéo Cần Thơ — Hưng Thành Phát Door, 21+ năm kinh nghiệm, 500+ công trình, bảo hành chính hãng. Gọi: ${SITE.hotlines[0]}.`,
   keywords: [
     "cửa cuốn Cần Thơ",
     "cửa nhôm kính Cần Thơ",
@@ -118,7 +118,8 @@ const jsonLd = {
     url: `${siteUrl}/logo-htp-door.png`,
     contentUrl: `${siteUrl}/logo-htp-door.png`,
   },
-  image: `${siteUrl}/og-image.png`,
+  // The generated share image (app/opengraph-image.tsx). /og-image.png never existed.
+  image: `${siteUrl}/opengraph-image`,
   sameAs: [
     "https://www.facebook.com/104890471381054",
     "https://zalo.me/0974387181",

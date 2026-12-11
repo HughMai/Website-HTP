@@ -18,7 +18,13 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/button";
 import { ProjectGallery } from "@/components/cong-trinh/ProjectGallery";
 import { CongTrinhCard } from "@/components/cong-trinh/CongTrinhCard";
-import { CONG_TRINH, getCongTrinh, relatedCongTrinh } from "@/lib/cong-trinh-data";
+import {
+  CONG_TRINH,
+  getCongTrinh,
+  relatedCongTrinh,
+  type CongTrinh,
+  type CongTrinhCategory,
+} from "@/lib/cong-trinh-data";
 import { SITE, ZALO_URL } from "@/lib/site-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
@@ -27,12 +33,66 @@ export function generateStaticParams() {
   return CONG_TRINH.map((p) => ({ slug: p.slug }));
 }
 
+// The door word a job's title should carry for search. Null where the category spans several
+// products ("Cổng, vách & phòng tắm", "Nhà xưởng & công trình lớn", "Khác").
+const CATEGORY_WORD: Record<CongTrinhCategory, string | null> = {
+  cua_cuon: "Cửa Cuốn",
+  cua_keo: "Cửa Kéo",
+  nhom_kinh: "Nhôm Kính",
+  lan_can: "Lan Can Kính",
+  cong_vach: null,
+  nha_xuong: null,
+  khac: null,
+};
+
+// Rendered titles stay within ~60 characters, counting the " | HTP Door" the layout adds.
+const TITLE_ROOM = 60 - " | HTP Door".length;
+
+/** "Cửa nhôm — Công Trình Nhôm Kính": the job's name plus its door word, when that fits. */
+function jobTitle(p: CongTrinh): string {
+  const word = CATEGORY_WORD[p.category];
+  const has = (w: string) => p.title.toLowerCase().includes(w.toLowerCase());
+  const candidates = [
+    word && !has(word) ? `${p.title} — Công Trình ${word}` : null,
+    `${p.title} — Công Trình`,
+  ];
+  return candidates.find((t): t is string => !!t && t.length <= TITLE_ROOM) ?? p.title;
+}
+
+// The export script fills a job with no write-up with one shared paragraph (it contains this
+// sentence). As a search snippet that reads the same on 120 pages and runs past 250
+// characters, so those jobs get a short line built from their own name, type, place and date.
+const STOCK_TEXT = "Toàn bộ hình bên dưới được chụp thực tế";
+
+/** Search snippet: a write-up's first paragraph, or a line built from the job's own facts. */
+function jobDescription(p: CongTrinh): string {
+  if (!p.description.includes(STOCK_TEXT)) return p.description.split("\n\n")[0];
+  const what = p.category === "khac" ? "công trình" : p.categoryLabel.toLowerCase();
+  // A few jobs carry a door note where the place should be ("cửa gỗ + cửa sổ nhôm"); that is
+  // not a place, so leave it out rather than print "thi công tại cửa gỗ".
+  const place = p.location && !/^cửa/i.test(p.location.trim()) ? ` tại ${p.location}` : "";
+  const when = p.date ? `, xong ${p.date}` : "";
+  const photos = `${p.images.length} ảnh chụp thực tế`;
+  const call = `Báo giá: ${SITE.hotlines[0]}.`;
+  const lead = `${p.title}: ${what} do Hưng Thành Phát thi công`;
+  // Longest first; the place outlasts the date and the photo count when room runs out.
+  const lines = [
+    `${lead}${place}${when}. ${photos}, không phải ảnh mẫu. ${call}`,
+    `${lead}${place}${when}. ${photos}. ${call}`,
+    `${lead}${place}. ${photos}. ${call}`,
+    `${lead}${place}. ${call}`,
+    `${lead}. ${photos}. ${call}`,
+    `${lead}. ${call}`,
+  ];
+  return lines.find((l) => l.length <= 160) ?? lines[lines.length - 1];
+}
+
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getCongTrinh(params.slug);
   if (!p) return {};
-  const intro = p.description.split("\n\n")[0]; // a write-up's first paragraph
+  const intro = jobDescription(p);
   return {
-    title: `${p.title} — Công Trình`,
+    title: jobTitle(p),
     description: intro,
     alternates: { canonical: `${siteUrl}/cong-trinh/${p.slug}` },
     openGraph: {

@@ -23,7 +23,7 @@ const PRICE_FROM = PRODUCT_CATEGORIES.find((c) => c.id === "cua-keo")!.priceFrom
 // "Cửa Kéo Cần Thơ" stays first in the title: the page ranks #8 for it.
 export const metadata: Metadata = {
   title: "Cửa Kéo Cần Thơ — Đài Loan, Sắt, Nhôm, Inox",
-  description: `Cửa kéo Cần Thơ — thép ${PRICE_FROM}, nhôm, inox SUS 304. Chống đột nhập, hợp mặt tiền kinh doanh, lắp 3–5 giờ, nhận lắp khắp miền Tây. Chỉ cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
+  description: `Cửa kéo Cần Thơ — thép ${PRICE_FROM}, nhôm, inox 304. Chống đột nhập, lắp 3–5 giờ, khắp miền Tây. Cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
   alternates: { canonical: `${siteUrl}/cua-keo-can-tho` },
   openGraph: {
     type: "website",

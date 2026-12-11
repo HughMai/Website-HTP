@@ -31,7 +31,7 @@ const WARRANTY = WARRANTY_TERMS.motorPhuKien;
 export const metadata: Metadata = {
   title: "Phụ Kiện Cửa Cuốn Cần Thơ — Motor, Remote",
   description:
-    "Phụ kiện cửa cuốn Cần Thơ — motor 300–500kg, bình lưu điện, remote, khóa ngang, còi báo động. Hàng chính hãng, lắp và thay tận nơi cho mọi thương hiệu cửa. Gọi: 0974 387 181.",
+    `Phụ kiện cửa cuốn Cần Thơ — motor 300–500kg, bình lưu điện, remote, khóa ngang, còi báo động. Lắp và thay tận nơi cho mọi hiệu cửa. Gọi: ${SITE.hotlines[0]}.`,
   alternates: { canonical: `${siteUrl}/phu-kien-cua-cuon-can-tho` },
   openGraph: {
     type: "website",

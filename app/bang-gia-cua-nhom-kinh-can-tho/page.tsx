@@ -31,7 +31,7 @@ const PAGE = `${siteUrl}/bang-gia-cua-nhom-kinh-can-tho`;
 export const metadata: Metadata = {
   title: "Bảng Giá Cửa Nhôm Kính Cần Thơ 2026",
   description:
-    "Bảng giá cửa nhôm kính Cần Thơ 2026: cửa đi, cửa sổ, vách kính nhôm Việt và nhôm nhập, Maxpro hệ 55/65/83, cửa kính bản lề sàn, lan can. Đã gồm kính 8 ly và công lắp, chưa VAT.",
+    "Bảng giá cửa nhôm kính Cần Thơ 2026: cửa đi, cửa sổ, vách kính nhôm Việt, nhôm nhập, Maxpro, cửa kính bản lề sàn, lan can. Gồm kính 8 ly, công lắp, chưa VAT.",
   alternates: { canonical: PAGE },
   openGraph: {
     type: "website",

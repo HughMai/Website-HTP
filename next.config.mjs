@@ -9,6 +9,12 @@ const legacyHost = (value) => [{ type: "host", value }];
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    // Keep each resized photo for 7 days. Files in public/ are served with max-age=0, so
+    // the default (60 seconds) had the optimizer re-make the same WebP for a visitor after
+    // every idle minute: a slower first photo and more image work billed. A photo replaced
+    // under the same file name can show the old version for up to 7 days; give a new photo
+    // a new name to see it at once.
+    minimumCacheTTL: 60 * 60 * 24 * 7,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "picsum.photos" },

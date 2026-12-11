@@ -11,14 +11,18 @@ import { CongTrinhCard } from "./CongTrinhCard";
 
 type Filter = CongTrinhCategory | "all";
 
-export function PortfolioGrid({
-  items,
-  initialFilter = "all",
-}: {
-  items: CongTrinh[];
-  initialFilter?: Filter;
-}) {
-  const [filter, setFilter] = React.useState<Filter>(initialFilter);
+export function PortfolioGrid({ items }: { items: CongTrinh[] }) {
+  const [filter, setFilter] = React.useState<Filter>("all");
+
+  // /cong-trinh?loai=<category> opens on that category. Read after hydration so the page
+  // itself stays a static file; the server HTML lists every job, which is also what
+  // search engines should see.
+  React.useEffect(() => {
+    const loai = new URLSearchParams(window.location.search).get("loai");
+    if (loai && CONG_TRINH_CATEGORIES.some((c) => c.key === loai)) {
+      setFilter(loai as CongTrinhCategory);
+    }
+  }, []);
 
   const counts = React.useMemo(() => {
     const m: Record<string, number> = { all: items.length };
