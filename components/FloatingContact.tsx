@@ -1,8 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { MapPin, Phone } from "lucide-react";
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SITE, ZALO_URL } from "@/lib/site-data";
 
@@ -14,16 +12,20 @@ function ZaloIcon() {
   );
 }
 
+// CSS keyframes (htp-rail-pulse, htp-rail-ring in globals.css), not framer-motion: this rail
+// is in the root layout, so a motion import here put the whole animation library on every
+// page, the /lp/* ad pages included, where the rail renders nothing at all. The rail is
+// hidden below md, and a display:none element runs no animation, so the old desktop-only
+// matchMedia check is no longer needed either.
 function PulseRings({ color }: { color: string }) {
   return (
     <>
-      {[0, 0.55, 1.1].map((delay, i) => (
-        <motion.span
-          key={i}
-          className={`pointer-events-none absolute inset-0 rounded-full ${color}`}
-          initial={{ scale: 1, opacity: 0.55 }}
-          animate={{ scale: 2.4, opacity: 0 }}
-          transition={{ duration: 2, delay, repeat: Infinity, ease: "easeOut" }}
+      {[0, 550, 1100].map((delay) => (
+        <span
+          key={delay}
+          className={`htp-rail-pulse pointer-events-none absolute inset-0 rounded-full ${color}`}
+          style={{ animationDelay: `${delay}ms` }}
+          aria-hidden
         />
       ))}
     </>
@@ -42,7 +44,6 @@ function RailButton({
   color,
   shadow,
   pulse,
-  showPulse,
   external,
   children,
 }: {
@@ -52,22 +53,18 @@ function RailButton({
   color: string;
   shadow: string;
   pulse: string;
-  showPulse: boolean;
   external?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div className="group relative">
-      {showPulse && <PulseRings color={pulse} />}
-      <motion.a
+      <PulseRings color={pulse} />
+      <a
         href={href}
         {...(external
           ? { target: "_blank", rel: "noopener noreferrer" }
           : {})}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.95 }}
-        transition={{ type: "spring", stiffness: 420, damping: 18 }}
-        className={`relative flex h-[52px] items-center gap-3 overflow-hidden rounded-full ${color} ${shadow} pl-[10px] pr-[10px] text-white transition-[padding] duration-300 group-hover:pr-5`}
+        className={`relative flex h-[52px] items-center gap-3 overflow-hidden rounded-full ${color} ${shadow} pl-[10px] pr-[10px] text-white transition-[padding,transform] duration-300 hover:scale-[1.06] active:scale-95 group-hover:pr-5`}
         aria-label={`${sublabel} — ${label}`}
       >
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20">
@@ -83,7 +80,7 @@ function RailButton({
             {label}
           </span>
         </span>
-      </motion.a>
+      </a>
     </div>
   );
 }
@@ -91,15 +88,6 @@ function RailButton({
 export function FloatingContact() {
   const mapHref = SITE.mapDirectionsUrl;
   const phoneHref = `tel:${SITE.hotlines[0].replace(/\s/g, "")}`;
-
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    setIsDesktop(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
 
   // Google Ads landing pages (/lp/*) carry their own asks; this rail's map button
   // would send a paid visitor off the page.
@@ -122,7 +110,6 @@ export function FloatingContact() {
         color="bg-emerald-500"
         shadow="shadow-[0_8px_28px_rgba(16,185,129,0.45)]"
         pulse="bg-emerald-500/20"
-        showPulse={isDesktop}
       >
         <MapPin className="h-5 w-5" />
       </RailButton>
@@ -135,7 +122,6 @@ export function FloatingContact() {
         color="bg-[#0068FF]"
         shadow="shadow-[0_8px_28px_rgba(0,104,255,0.45)]"
         pulse="bg-blue-500/20"
-        showPulse={isDesktop}
       >
         <ZaloIcon />
       </RailButton>
@@ -147,15 +133,10 @@ export function FloatingContact() {
         color="bg-gradient-to-br from-red-500 to-rose-500"
         shadow="shadow-[0_8px_28px_rgba(239,68,68,0.45)]"
         pulse="bg-red-500/20"
-        showPulse={isDesktop}
       >
-        <motion.span
-          animate={isDesktop ? { rotate: [0, -14, 14, -9, 9, -4, 4, 0] } : false}
-          transition={{ duration: 0.65, repeat: Infinity, repeatDelay: 2.5 }}
-          className="flex items-center justify-center"
-        >
+        <span className="htp-rail-ring flex items-center justify-center">
           <Phone className="h-5 w-5" />
-        </motion.span>
+        </span>
       </RailButton>
     </div>
   );

@@ -5,7 +5,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { Button } from "@/components/ui/button";
 import { PortfolioGrid } from "@/components/cong-trinh/PortfolioGrid";
-import { CONG_TRINH, type CongTrinhCategory } from "@/lib/cong-trinh-data";
+import { CONG_TRINH } from "@/lib/cong-trinh";
 import { SITE } from "@/lib/site-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
@@ -14,8 +14,8 @@ const photos = CONG_TRINH.reduce((n, p) => n + p.images.length, 0);
 const years = Math.max(1, new Date().getFullYear() - SITE.foundedYear);
 
 export const metadata: Metadata = {
-  title: "Công Trình Tiêu Biểu",
-  description: `${total} công trình cửa cuốn, cửa kéo, cửa nhôm kính, lan can kính do Hưng Thành Phát thi công thực tế tại Cần Thơ & ĐBSCL. Xem hình thực tế — gọi ${SITE.hotlines[0]} để được báo giá.`,
+  title: "Công Trình Thực Tế — Cửa Cuốn, Nhôm Kính Cần Thơ",
+  description: `${total} công trình cửa cuốn, cửa kéo, nhôm kính, lan can kính do Hưng Thành Phát thi công tại Cần Thơ & ĐBSCL. Hình chụp thực tế. Gọi ${SITE.hotlines[0]} để báo giá.`,
   alternates: { canonical: `${siteUrl}/cong-trinh` },
   openGraph: {
     type: "website",
@@ -28,14 +28,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CongTrinhPage({
-  searchParams,
-}: {
-  searchParams: { loai?: string };
-}) {
-  const initialFilter = (
-    CONG_TRINH.some((p) => p.category === searchParams.loai) ? searchParams.loai : "all"
-  ) as CongTrinhCategory | "all";
+// Static: the ?loai= filter (linked from each job page's breadcrumb) is read in the browser
+// by PortfolioGrid. Reading searchParams here made Next render this page on the server for
+// every visit instead of serving one prebuilt file from the CDN.
+export default function CongTrinhPage() {
   const primary = SITE.hotlines[0];
 
   const stats: { n: React.ReactNode; l: string }[] = [
@@ -89,7 +85,7 @@ export default function CongTrinhPage({
 
         <section className="bg-white py-14 md:py-20">
           <div className="container">
-            <PortfolioGrid items={CONG_TRINH} initialFilter={initialFilter} />
+            <PortfolioGrid items={CONG_TRINH} />
           </div>
         </section>
       </main>

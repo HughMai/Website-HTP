@@ -22,7 +22,7 @@ const PRICE_FROM = PRODUCT_CATEGORIES.find((c) => c.id === "cua-nhom-kinh")!.pri
 // warranty keeps the standard phrase: Hughie has set terms for cửa cuốn only.
 export const metadata: Metadata = {
   title: "Cửa Nhôm Kính Cần Thơ — Bảo Hành Chính Hãng",
-  description: `Cửa nhôm kính Cần Thơ — cửa đi, cửa sổ, vách kính, mặt dựng, lan can, ${PRICE_FROM}. Lắp trọn gói khắp miền Tây, bảo hành chính hãng. Chỉ cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
+  description: `Cửa nhôm kính Cần Thơ — cửa đi, cửa sổ, vách kính, mặt dựng, lan can, ${PRICE_FROM}. Lắp khắp miền Tây. Cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
   alternates: { canonical: `${siteUrl}/cua-nhom-kinh-can-tho` },
   openGraph: {
     type: "website",

@@ -1,4 +1,4 @@
-import { getCongTrinh } from "./cong-trinh-data";
+import { getCongTrinh } from "./cong-trinh";
 import type { GalleryItem } from "@/components/ProductGallery";
 
 /**

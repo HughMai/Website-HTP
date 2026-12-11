@@ -23,7 +23,7 @@ const PRICE_FROM = PRODUCT_CATEGORIES.find((c) => c.id === "cua-keo")!.priceFrom
 // "Cửa Kéo Cần Thơ" stays first in the title: the page ranks #8 for it.
 export const metadata: Metadata = {
   title: "Cửa Kéo Cần Thơ — Đài Loan, Sắt, Nhôm, Inox",
-  description: `Cửa kéo Cần Thơ — thép ${PRICE_FROM}, nhôm, inox SUS 304. Chống đột nhập, hợp mặt tiền kinh doanh, lắp 3–5 giờ, nhận lắp khắp miền Tây. Chỉ cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
+  description: `Cửa kéo Cần Thơ — thép ${PRICE_FROM}, nhôm, inox 304. Chống đột nhập, lắp 3–5 giờ, khắp miền Tây. Cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
   alternates: { canonical: `${siteUrl}/cua-keo-can-tho` },
   openGraph: {
     type: "website",
@@ -87,10 +87,12 @@ export default function CuaKeoCanTho() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Cửa kéo — Tư vấn đúng loại, không upsell
             </span>
+            {/* Seven lines at 390px put the Zalo button under the bottom bar (e2e san-pham "on a
+                phone"); this wording is six, with ~18px of spare width per line (11/12/2026). */}
             <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-white md:mt-6 md:text-5xl">
               Cửa Kéo Đài Loan Cần Thơ —{" "}
               <span className="bg-gradient-to-r from-white via-white to-sky-200 bg-clip-text text-transparent">
-                Chọn Đúng Chất Liệu Theo Ngân Sách — Lắp Trong Ngày, Bồi Thường 100% Nếu Sai Vật Tư
+                Chọn Đúng Chất Liệu Theo Ngân Sách, Lắp Trong Ngày, Sai Vật Tư Đền 100%
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-balance text-base text-white/80 md:text-lg">

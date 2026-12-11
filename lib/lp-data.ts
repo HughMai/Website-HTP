@@ -10,7 +10,7 @@ import {
   type Gia,
 } from "@/lib/bang-gia-data";
 import { KEO_NHOM_DAY, NAN_SPECS, PHU_KIEN_DUNG_CHO, formatGia } from "@/lib/bang-gia-specs";
-import { CONG_TRINH } from "@/lib/cong-trinh-data";
+import { CONG_TRINH } from "@/lib/cong-trinh";
 import { REVIEWS, type Review } from "@/lib/reviews";
 import { SITE, WARRANTY_TERMS } from "@/lib/site-data";
 
