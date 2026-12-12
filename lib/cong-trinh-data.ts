@@ -237,35 +237,6 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
-    "slug": "p08-nha-2tang-cong-den",
-    "title": "Nhà 2 tầng, cổng đen",
-    "category": "cong_vach",
-    "categoryLabel": "Cổng, vách & phòng tắm",
-    "location": "",
-    "date": "06/2026",
-    "description": "Công trình cổng, vách & phòng tắm do Hưng Thành Phát thi công. Thời gian hoàn thành: 06/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p08-nha-2tang-cong-den/01.jpg",
-    "images": [
-      "/cong-trinh/p08-nha-2tang-cong-den/01.jpg",
-      "/cong-trinh/p08-nha-2tang-cong-den/02.jpg"
-    ]
-  },
-  {
-    "slug": "p18-cc-trang-vach-ton",
-    "title": "Cửa cuốn trắng, vách tôn",
-    "category": "cong_vach",
-    "categoryLabel": "Cổng, vách & phòng tắm",
-    "location": "",
-    "date": "06/2026",
-    "description": "Công trình cổng, vách & phòng tắm do Hưng Thành Phát thi công. Thời gian hoàn thành: 06/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p18-cc-trang-vach-ton/01.jpg",
-    "images": [
-      "/cong-trinh/p18-cc-trang-vach-ton/01.jpg",
-      "/cong-trinh/p18-cc-trang-vach-ton/02.jpg",
-      "/cong-trinh/p18-cc-trang-vach-ton/03.jpg"
-    ]
-  },
-  {
     "slug": "p21-nha-cong-luoi-trang",
     "title": "Nhà cổng lưới trắng",
     "category": "cong_vach",
@@ -276,33 +247,6 @@ export const CONG_TRINH: CongTrinh[] = [
     "cover": "/cong-trinh/p21-nha-cong-luoi-trang/01.jpg",
     "images": [
       "/cong-trinh/p21-nha-cong-luoi-trang/01.jpg"
-    ]
-  },
-  {
-    "slug": "p34-cc-kem-cong-luoi",
-    "title": "Cửa cuốn kem + cổng lưới trắng",
-    "category": "cong_vach",
-    "categoryLabel": "Cổng, vách & phòng tắm",
-    "location": "",
-    "date": "",
-    "description": "Công trình cổng, vách & phòng tắm do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p34-cc-kem-cong-luoi/01.jpg",
-    "images": [
-      "/cong-trinh/p34-cc-kem-cong-luoi/01.jpg"
-    ]
-  },
-  {
-    "slug": "p37-nha-be-tong-cong-vom",
-    "title": "Nhà bê tông (đang xây, cổng vòm)",
-    "category": "cong_vach",
-    "categoryLabel": "Cổng, vách & phòng tắm",
-    "location": "",
-    "date": "",
-    "description": "Công trình cổng, vách & phòng tắm do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p37-nha-be-tong-cong-vom/01.jpg",
-    "images": [
-      "/cong-trinh/p37-nha-be-tong-cong-vom/01.jpg",
-      "/cong-trinh/p37-nha-be-tong-cong-vom/02.jpg"
     ]
   },
   {
@@ -349,13 +293,43 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
+    "slug": "p73-vach-kinh-bao-viet-ninh-kieu",
+    "title": "Vách kính văn phòng Bảo Việt Nhân Thọ",
+    "category": "cong_vach",
+    "categoryLabel": "Cổng, vách & phòng tắm",
+    "location": "Trần Văn Hoài, P. Ninh Kiều, Cần Thơ",
+    "date": "25/10/2026",
+    "description": "Công trình cổng, vách & phòng tắm do Hưng Thành Phát thi công tại Trần Văn Hoài, P. Ninh Kiều, Cần Thơ. Thời gian hoàn thành: 25/10/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p73-vach-kinh-bao-viet-ninh-kieu/01.jpg",
+    "images": [
+      "/cong-trinh/p73-vach-kinh-bao-viet-ninh-kieu/01.jpg",
+      "/cong-trinh/p73-vach-kinh-bao-viet-ninh-kieu/02.jpg",
+      "/cong-trinh/p73-vach-kinh-bao-viet-ninh-kieu/03.jpg",
+      "/cong-trinh/p73-vach-kinh-bao-viet-ninh-kieu/04.jpg"
+    ]
+  },
+  {
+    "slug": "p74-vach-kinh-khung-van-go",
+    "title": "Vách kính khổ lớn, khung nhôm vân gỗ",
+    "category": "cong_vach",
+    "categoryLabel": "Cổng, vách & phòng tắm",
+    "location": "",
+    "date": "09/08/2026",
+    "description": "Công trình cổng, vách & phòng tắm do Hưng Thành Phát thi công. Thời gian hoàn thành: 09/08/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p74-vach-kinh-khung-van-go/01.jpg",
+    "images": [
+      "/cong-trinh/p74-vach-kinh-khung-van-go/01.jpg",
+      "/cong-trinh/p74-vach-kinh-khung-van-go/02.jpg"
+    ]
+  },
+  {
     "slug": "p01-cc-nan-bac",
-    "title": "Cửa cuốn nan nhôm bạc",
+    "title": "Cửa cuốn Mitadoor",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "27/06/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 27/06/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p01-cc-nan-bac/01.jpg",
     "images": [
       "/cong-trinh/p01-cc-nan-bac/01.jpg"
@@ -363,12 +337,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p02-cc-kem-tiled",
-    "title": "Shophouse cửa cuốn kem đục lỗ",
+    "title": "Cửa cuốn công nghệ Đức, shophouse",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
-    "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "location": "KDC Mặt Trời Đỏ",
+    "date": "01/07/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại KDC Mặt Trời Đỏ. Thời gian hoàn thành: 01/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p02-cc-kem-tiled/01.jpg",
     "images": [
       "/cong-trinh/p02-cc-kem-tiled/01.jpg",
@@ -376,13 +350,28 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
-    "slug": "p05-cc-kem-tuong-xam",
-    "title": "Cửa cuốn kem tường xám",
+    "slug": "p03-xuong-khung-thep",
+    "title": "Cửa cuốn tôn Đài Loan kéo tay, nhà xưởng khung thép",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "06/2026",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 06/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "15/06/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 15/06/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p03-xuong-khung-thep/01.jpg",
+    "images": [
+      "/cong-trinh/p03-xuong-khung-thep/01.jpg",
+      "/cong-trinh/p03-xuong-khung-thep/02.jpg",
+      "/cong-trinh/p03-xuong-khung-thep/03.jpg"
+    ]
+  },
+  {
+    "slug": "p05-cc-kem-tuong-xam",
+    "title": "Cửa cuốn công nghệ Đức",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Vị Thanh",
+    "date": "05/06/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Vị Thanh. Thời gian hoàn thành: 05/06/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p05-cc-kem-tuong-xam/01.jpg",
     "images": [
       "/cong-trinh/p05-cc-kem-tuong-xam/01.jpg",
@@ -391,25 +380,190 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p07-cc-kem-san-gach",
-    "title": "Cửa cuốn kem sân gạch",
+    "title": "Cửa cuốn công nghệ Đức và cửa cuốn tôn Đài Loan, sân lát gạch",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "26/05/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 26/05/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p07-cc-kem-san-gach/01.jpg",
     "images": [
       "/cong-trinh/p07-cc-kem-san-gach/01.jpg"
     ]
   },
   {
-    "slug": "p12-xuong-cc-trang-gach",
-    "title": "Nhà xưởng cửa cuốn trắng (gạch)",
+    "slug": "p08-nha-2tang-cong-den",
+    "title": "Cửa cuốn công nghệ Đức và cửa cuốn tôn Đài Loan, nhà 2 tầng",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "26/05/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 26/05/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p08-nha-2tang-cong-den/01.jpg",
+    "images": [
+      "/cong-trinh/p08-nha-2tang-cong-den/01.jpg",
+      "/cong-trinh/p08-nha-2tang-cong-den/02.jpg"
+    ]
+  },
+  {
+    "slug": "p09-bap-kids",
+    "title": "Cửa cuốn tole màu xanh và kính cường lực lùa treo, shop Bắp Kids",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "22/05/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 22/05/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p09-bap-kids/01.jpg",
+    "images": [
+      "/cong-trinh/p09-bap-kids/01.jpg",
+      "/cong-trinh/p09-bap-kids/02.jpg",
+      "/cong-trinh/p09-bap-kids/03.jpg",
+      "/cong-trinh/p09-bap-kids/04.jpg"
+    ]
+  },
+  {
+    "slug": "p100-cua-cuon-duc-khe-thoang",
+    "title": "Cửa cuốn công nghệ Đức khe thoáng",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "20/11/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 20/11/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p100-cua-cuon-duc-khe-thoang/01.jpg",
+    "images": [
+      "/cong-trinh/p100-cua-cuon-duc-khe-thoang/01.jpg",
+      "/cong-trinh/p100-cua-cuon-duc-khe-thoang/02.jpg",
+      "/cong-trinh/p100-cua-cuon-duc-khe-thoang/03.jpg"
+    ]
+  },
+  {
+    "slug": "p101-cua-cuon-duc-uc-0825",
+    "title": "Cửa cuốn công nghệ Đức và Úc",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "29/08/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 29/08/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p101-cua-cuon-duc-uc-0825/01.jpg",
+    "images": [
+      "/cong-trinh/p101-cua-cuon-duc-uc-0825/01.jpg",
+      "/cong-trinh/p101-cua-cuon-duc-uc-0825/02.jpg",
+      "/cong-trinh/p101-cua-cuon-duc-uc-0825/03.jpg",
+      "/cong-trinh/p101-cua-cuon-duc-uc-0825/04.jpg"
+    ]
+  },
+  {
+    "slug": "p102-cua-cuon-uc-van-go",
+    "title": "Cửa cuốn công nghệ Úc màu vân gỗ",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "18/08/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 18/08/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p102-cua-cuon-uc-van-go/01.jpg",
+    "images": [
+      "/cong-trinh/p102-cua-cuon-uc-van-go/01.jpg",
+      "/cong-trinh/p102-cua-cuon-uc-van-go/02.jpg"
+    ]
+  },
+  {
+    "slug": "p103-cua-cuon-binh-tan-vinh-long",
+    "title": "Cửa cuốn tole và cửa cuốn công nghệ Đức",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Bình Tân, Vĩnh Long",
+    "date": "10/07/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Bình Tân, Vĩnh Long. Thời gian hoàn thành: 10/07/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p103-cua-cuon-binh-tan-vinh-long/01.jpg",
+    "images": [
+      "/cong-trinh/p103-cua-cuon-binh-tan-vinh-long/01.jpg",
+      "/cong-trinh/p103-cua-cuon-binh-tan-vinh-long/02.jpg",
+      "/cong-trinh/p103-cua-cuon-binh-tan-vinh-long/03.jpg"
+    ]
+  },
+  {
+    "slug": "p104-cua-cuon-dai-loan-keo-tay",
+    "title": "Cửa cuốn Đài Loan kéo tay",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "25/06/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 25/06/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p104-cua-cuon-dai-loan-keo-tay/01.jpg",
+    "images": [
+      "/cong-trinh/p104-cua-cuon-dai-loan-keo-tay/01.jpg",
+      "/cong-trinh/p104-cua-cuon-dai-loan-keo-tay/02.jpg",
+      "/cong-trinh/p104-cua-cuon-dai-loan-keo-tay/03.jpg"
+    ]
+  },
+  {
+    "slug": "p105-cua-cuon-kem-va-cua-keo",
+    "title": "Cửa cuốn màu kem và cửa kéo",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "14/06/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 14/06/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p105-cua-cuon-kem-va-cua-keo/01.jpg",
+    "images": [
+      "/cong-trinh/p105-cua-cuon-kem-va-cua-keo/01.jpg",
+      "/cong-trinh/p105-cua-cuon-kem-va-cua-keo/02.jpg",
+      "/cong-trinh/p105-cua-cuon-kem-va-cua-keo/03.jpg"
+    ]
+  },
+  {
+    "slug": "p106-3-cua-cuon-uc-keo-tay",
+    "title": "3 bộ cửa cuốn công nghệ Úc kéo tay",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "22/04/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 22/04/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p106-3-cua-cuon-uc-keo-tay/01.jpg",
+    "images": [
+      "/cong-trinh/p106-3-cua-cuon-uc-keo-tay/01.jpg",
+      "/cong-trinh/p106-3-cua-cuon-uc-keo-tay/02.jpg"
+    ]
+  },
+  {
+    "slug": "p107-cua-cuon-uc-7m10-an-khanh",
+    "title": "Cửa cuốn công nghệ Úc motor ngoài, ngang 7m10 cao 3m8",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Nguyễn Văn Cừ, P. An Khánh, Ninh Kiều",
+    "date": "17/03/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Nguyễn Văn Cừ, P. An Khánh, Ninh Kiều. Thời gian hoàn thành: 17/03/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p107-cua-cuon-uc-7m10-an-khanh/01.jpg",
+    "images": [
+      "/cong-trinh/p107-cua-cuon-uc-7m10-an-khanh/01.jpg",
+      "/cong-trinh/p107-cua-cuon-uc-7m10-an-khanh/02.jpg",
+      "/cong-trinh/p107-cua-cuon-uc-7m10-an-khanh/03.jpg",
+      "/cong-trinh/p107-cua-cuon-uc-7m10-an-khanh/04.jpg"
+    ]
+  },
+  {
+    "slug": "p108-cua-cuon-dai-loan-chau-thanh",
+    "title": "Cửa cuốn Đài Loan màu xanh",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Quốc lộ 91B, H. Châu Thành, Hậu Giang",
+    "date": "14/01/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Quốc lộ 91B, H. Châu Thành, Hậu Giang. Thời gian hoàn thành: 14/01/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p108-cua-cuon-dai-loan-chau-thanh/01.jpg",
+    "images": [
+      "/cong-trinh/p108-cua-cuon-dai-loan-chau-thanh/01.jpg",
+      "/cong-trinh/p108-cua-cuon-dai-loan-chau-thanh/02.jpg",
+      "/cong-trinh/p108-cua-cuon-dai-loan-chau-thanh/03.jpg"
+    ]
+  },
+  {
+    "slug": "p12-xuong-cc-trang-gach",
+    "title": "Cửa cuốn công nghệ Úc kéo tay, nhà xưởng",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "KDC Long Thịnh",
+    "date": "20/04/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại KDC Long Thịnh. Thời gian hoàn thành: 20/04/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p12-xuong-cc-trang-gach/01.jpg",
     "images": [
       "/cong-trinh/p12-xuong-cc-trang-gach/01.jpg",
@@ -418,13 +572,26 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
+    "slug": "p13-tung-lam-binh-thuy",
+    "title": "Cửa cuốn công nghệ Úc dùng motor ngoài, cửa hàng Tùng Lâm",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "P. Bình Thủy, Cần Thơ",
+    "date": "16/04/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại P. Bình Thủy, Cần Thơ. Thời gian hoàn thành: 16/04/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p13-tung-lam-binh-thuy/01.jpg",
+    "images": [
+      "/cong-trinh/p13-tung-lam-binh-thuy/01.jpg"
+    ]
+  },
+  {
     "slug": "p14-xuong-cc-trang-xe452",
-    "title": "Nhà xưởng cửa cuốn trắng (xe tải 452)",
+    "title": "Cửa cuốn công nghệ Úc kéo tay, nhà xưởng",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "14/04/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 14/04/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p14-xuong-cc-trang-xe452/01.jpg",
     "images": [
       "/cong-trinh/p14-xuong-cc-trang-xe452/01.jpg",
@@ -433,13 +600,27 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
+    "slug": "p15-431-mau-than",
+    "title": "Cửa cuốn công nghệ Đức",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Mậu Thân, P. Xuân Khánh, Cần Thơ",
+    "date": "10/04/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Mậu Thân, P. Xuân Khánh, Cần Thơ. Thời gian hoàn thành: 10/04/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p15-431-mau-than/01.jpg",
+    "images": [
+      "/cong-trinh/p15-431-mau-than/01.jpg",
+      "/cong-trinh/p15-431-mau-than/02.jpg"
+    ]
+  },
+  {
     "slug": "p16-shop-tru-do-gas",
-    "title": "Shop trụ đỏ (GAS), cửa cuốn kem",
+    "title": "Cửa cuốn công nghệ Đức, cửa hàng trụ đỏ",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "10/04/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 10/04/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p16-shop-tru-do-gas/01.jpg",
     "images": [
       "/cong-trinh/p16-shop-tru-do-gas/01.jpg",
@@ -448,12 +629,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p17-xuong-cc-xanh-build",
-    "title": "Nhà xưởng, cửa cuốn xanh (đang xây)",
+    "title": "2 bộ cửa cuốn tole màu xanh, ray sống",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
-    "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "location": "Ô Môn, Cần Thơ",
+    "date": "08/04/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Ô Môn, Cần Thơ. Thời gian hoàn thành: 08/04/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p17-xuong-cc-xanh-build/01.jpg",
     "images": [
       "/cong-trinh/p17-xuong-cc-xanh-build/01.jpg",
@@ -464,13 +645,28 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
-    "slug": "p19-cc-trang-san-da",
-    "title": "Nội thất cửa cuốn trắng, sàn đá",
+    "slug": "p18-cc-trang-vach-ton",
+    "title": "Cửa cuốn công nghệ Úc kéo tay, màu trắng",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "27/03/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 27/03/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p18-cc-trang-vach-ton/01.jpg",
+    "images": [
+      "/cong-trinh/p18-cc-trang-vach-ton/01.jpg",
+      "/cong-trinh/p18-cc-trang-vach-ton/02.jpg",
+      "/cong-trinh/p18-cc-trang-vach-ton/03.jpg"
+    ]
+  },
+  {
+    "slug": "p19-cc-trang-san-da",
+    "title": "Cửa cuốn công nghệ Đức, mặt bằng sàn đá",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "16/03/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 16/03/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p19-cc-trang-san-da/01.jpg",
     "images": [
       "/cong-trinh/p19-cc-trang-san-da/01.jpg",
@@ -482,12 +678,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p20-cc-kem-dap-pha",
-    "title": "Cửa cuốn kem",
+    "title": "Cửa cuốn tole màu kem",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
-    "location": "công trình đập phá",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại công trình đập phá. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "location": "",
+    "date": "13/03/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 13/03/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p20-cc-kem-dap-pha/01.jpg",
     "images": [
       "/cong-trinh/p20-cc-kem-dap-pha/01.jpg",
@@ -538,12 +734,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p29-shop-vang-khai-truong-28-1",
-    "title": "Shop cửa cuốn vàng, khai trương 28-1-2026",
+    "title": "Cửa cuốn tole Đài Loan kéo tay, shop khai trương 28-1-2026",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "05/03/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 05/03/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p29-shop-vang-khai-truong-28-1/01.jpg",
     "images": [
       "/cong-trinh/p29-shop-vang-khai-truong-28-1/01.jpg"
@@ -551,12 +747,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p30-cc-kem-0126",
-    "title": "Cửa cuốn kem",
+    "title": "Cửa cuốn công nghệ Đức không khe thoáng và cửa cuốn tôn màu kem",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "01/2026",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 01/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "11/01/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 11/01/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p30-cc-kem-0126/01.jpg",
     "images": [
       "/cong-trinh/p30-cc-kem-0126/01.jpg"
@@ -564,12 +760,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p31-xuong-cc-xanh",
-    "title": "Nhà xưởng cửa cuốn xanh",
+    "title": "Cửa cuốn công nghệ Úc kéo tay, nhiều màu",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "12/11/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 12/11/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p31-xuong-cc-xanh/01.jpg",
     "images": [
       "/cong-trinh/p31-xuong-cc-xanh/01.jpg",
@@ -578,13 +774,89 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
-    "slug": "p38-nha-tho-gach-cc-kem",
-    "title": "Nhà thô gạch, cửa cuốn kem",
+    "slug": "p32-xuong-build-ton",
+    "title": "Cửa cuốn tole 1 ly bản 10 phân, ngang 8m30 cao 4m50",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "03/10/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 03/10/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p32-xuong-build-ton/01.jpg",
+    "images": [
+      "/cong-trinh/p32-xuong-build-ton/01.jpg",
+      "/cong-trinh/p32-xuong-build-ton/02.jpg",
+      "/cong-trinh/p32-xuong-build-ton/03.jpg"
+    ]
+  },
+  {
+    "slug": "p33-shophouse-be-tong-build",
+    "title": "Cửa cuốn công nghệ Đức cỡ lớn, 5m6 x 7m3",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "05/09/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 05/09/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p33-shophouse-be-tong-build/01.jpg",
+    "images": [
+      "/cong-trinh/p33-shophouse-be-tong-build/01.jpg",
+      "/cong-trinh/p33-shophouse-be-tong-build/02.jpg",
+      "/cong-trinh/p33-shophouse-be-tong-build/03.jpg",
+      "/cong-trinh/p33-shophouse-be-tong-build/04.jpg",
+      "/cong-trinh/p33-shophouse-be-tong-build/05.jpg"
+    ]
+  },
+  {
+    "slug": "p34-cc-kem-cong-luoi",
+    "title": "Cửa cuốn công nghệ Đức và cửa kéo Đài Loan sơn tĩnh điện",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "31/07/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 31/07/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p34-cc-kem-cong-luoi/01.jpg",
+    "images": [
+      "/cong-trinh/p34-cc-kem-cong-luoi/01.jpg"
+    ]
+  },
+  {
+    "slug": "p35-banh-kem-uyen-u",
+    "title": "Cửa cuốn công nghệ Đức và cửa nhôm Xingfa, tiệm Bánh Kem Uyên Ú",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "QL80, H. Vĩnh Thạnh",
+    "date": "10/06/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại QL80, H. Vĩnh Thạnh. Thời gian hoàn thành: 10/06/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p35-banh-kem-uyen-u/01.jpg",
+    "images": [
+      "/cong-trinh/p35-banh-kem-uyen-u/01.jpg",
+      "/cong-trinh/p35-banh-kem-uyen-u/02.jpg",
+      "/cong-trinh/p35-banh-kem-uyen-u/03.jpg",
+      "/cong-trinh/p35-banh-kem-uyen-u/04.jpg",
+      "/cong-trinh/p35-banh-kem-uyen-u/05.jpg"
+    ]
+  },
+  {
+    "slug": "p37-nha-be-tong-cong-vom",
+    "title": "2 bộ cửa cuốn công nghệ Đức âm ray",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "đường Nguyễn Văn Cừ",
+    "date": "27/05/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại đường Nguyễn Văn Cừ. Thời gian hoàn thành: 27/05/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p37-nha-be-tong-cong-vom/01.jpg",
+    "images": [
+      "/cong-trinh/p37-nha-be-tong-cong-vom/01.jpg",
+      "/cong-trinh/p37-nha-be-tong-cong-vom/02.jpg"
+    ]
+  },
+  {
+    "slug": "p38-nha-tho-gach-cc-kem",
+    "title": "Cửa cuốn màu kem, nhà thô gạch",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "26/05/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 26/05/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p38-nha-tho-gach-cc-kem/01.jpg",
     "images": [
       "/cong-trinh/p38-nha-tho-gach-cc-kem/01.jpg",
@@ -593,30 +865,52 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p40-xuong-cc-xanh-toys",
-    "title": "Nhà xưởng cửa cuốn xanh",
+    "title": "2 bộ cửa cuốn tole màu xanh, nhà xưởng",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "25/03/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 25/03/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p40-xuong-cc-xanh-toys/01.jpg",
     "images": [
       "/cong-trinh/p40-xuong-cc-xanh-toys/01.jpg",
       "/cong-trinh/p40-xuong-cc-xanh-toys/02.jpg",
-      "/cong-trinh/p40-xuong-cc-xanh-toys/03.jpg"
+      "/cong-trinh/p40-xuong-cc-xanh-toys/03.jpg",
+      "/cong-trinh/p40-xuong-cc-xanh-toys/04.jpg"
     ]
   },
   {
-    "slug": "p44-cc-kem-tuong-xam2",
-    "title": "Nhà cửa cuốn kem, tường xám",
+    "slug": "p42-lieu-van-garage",
+    "title": "Cửa cuốn công nghệ Đức, Liễu Văn",
     "category": "cua_cuon",
     "categoryLabel": "Cửa cuốn",
-    "location": "",
-    "date": "",
-    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p44-cc-kem-tuong-xam2/01.jpg",
+    "location": "Nguyễn Trọng Quyền, Thốt Nốt, Cần Thơ",
+    "date": "28/02/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Nguyễn Trọng Quyền, Thốt Nốt, Cần Thơ. Thời gian hoàn thành: 28/02/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p42-lieu-van-garage/01.jpg",
     "images": [
-      "/cong-trinh/p44-cc-kem-tuong-xam2/01.jpg"
+      "/cong-trinh/p42-lieu-van-garage/01.jpg",
+      "/cong-trinh/p42-lieu-van-garage/02.jpg",
+      "/cong-trinh/p42-lieu-van-garage/03.jpg",
+      "/cong-trinh/p42-lieu-van-garage/04.jpg",
+      "/cong-trinh/p42-lieu-van-garage/05.jpg"
+    ]
+  },
+  {
+    "slug": "p45-soc-trang-937b",
+    "title": "4 bộ cửa cuốn công nghệ Úc và 1 bộ cửa kéo Đài Loan, nhà xưởng",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "ĐT 937B, H. Thạnh Trị, Sóc Trăng",
+    "date": "25/02/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại ĐT 937B, H. Thạnh Trị, Sóc Trăng. Thời gian hoàn thành: 25/02/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p45-soc-trang-937b/01.jpg",
+    "images": [
+      "/cong-trinh/p45-soc-trang-937b/01.jpg",
+      "/cong-trinh/p45-soc-trang-937b/02.jpg",
+      "/cong-trinh/p45-soc-trang-937b/03.jpg",
+      "/cong-trinh/p45-soc-trang-937b/04.jpg",
+      "/cong-trinh/p45-soc-trang-937b/05.jpg"
     ]
   },
   {
@@ -713,42 +1007,389 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
+    "slug": "p72-cua-cuon-duc-ngang-7m33",
+    "title": "2 bộ cửa cuốn công nghệ Đức KV 432R, ngang 7m33 cao 4m",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "01/09/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 01/09/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p72-cua-cuon-duc-ngang-7m33/01.jpg",
+    "images": [
+      "/cong-trinh/p72-cua-cuon-duc-ngang-7m33/01.jpg",
+      "/cong-trinh/p72-cua-cuon-duc-ngang-7m33/02.jpg",
+      "/cong-trinh/p72-cua-cuon-duc-ngang-7m33/03.jpg"
+    ]
+  },
+  {
+    "slug": "p75-cua-cuon-kem-tan-hoa",
+    "title": "Cửa cuốn màu kem",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Đường 30/4, X. Tân Hòa",
+    "date": "15/05/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Đường 30/4, X. Tân Hòa. Thời gian hoàn thành: 15/05/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p75-cua-cuon-kem-tan-hoa/01.jpg",
+    "images": [
+      "/cong-trinh/p75-cua-cuon-kem-tan-hoa/01.jpg"
+    ]
+  },
+  {
+    "slug": "p76-cua-cuon-tan-phu-cai-rang",
+    "title": "2 bộ cửa cuốn, màu kem và màu xanh",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Võ Nguyên Giáp, P. Tân Phú, Cái Răng",
+    "date": "11/01/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Võ Nguyên Giáp, P. Tân Phú, Cái Răng. Thời gian hoàn thành: 11/01/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p76-cua-cuon-tan-phu-cai-rang/01.jpg",
+    "images": [
+      "/cong-trinh/p76-cua-cuon-tan-phu-cai-rang/01.jpg",
+      "/cong-trinh/p76-cua-cuon-tan-phu-cai-rang/02.jpg"
+    ]
+  },
+  {
+    "slug": "p77-cua-cuon-dai-loan-xanh-cmt8",
+    "title": "4 bộ cửa cuốn Đài Loan 8 dem màu xanh",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "đường CMT8",
+    "date": "16/10/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại đường CMT8. Thời gian hoàn thành: 16/10/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p77-cua-cuon-dai-loan-xanh-cmt8/01.jpg",
+    "images": [
+      "/cong-trinh/p77-cua-cuon-dai-loan-xanh-cmt8/01.jpg",
+      "/cong-trinh/p77-cua-cuon-dai-loan-xanh-cmt8/02.jpg",
+      "/cong-trinh/p77-cua-cuon-dai-loan-xanh-cmt8/03.jpg",
+      "/cong-trinh/p77-cua-cuon-dai-loan-xanh-cmt8/04.jpg"
+    ]
+  },
+  {
+    "slug": "p78-cua-cuon-duc-kho-nho",
+    "title": "Cửa cuốn công nghệ Đức khổ nhỏ",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "21/09/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 21/09/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p78-cua-cuon-duc-kho-nho/01.jpg",
+    "images": [
+      "/cong-trinh/p78-cua-cuon-duc-kho-nho/01.jpg",
+      "/cong-trinh/p78-cua-cuon-duc-kho-nho/02.jpg",
+      "/cong-trinh/p78-cua-cuon-duc-kho-nho/03.jpg"
+    ]
+  },
+  {
+    "slug": "p79-6-cua-cuon-dai-loan-o-mon",
+    "title": "6 bộ cửa cuốn công nghệ Đài Loan",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Ô Môn, Cần Thơ",
+    "date": "19/09/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Ô Môn, Cần Thơ. Thời gian hoàn thành: 19/09/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p79-6-cua-cuon-dai-loan-o-mon/01.jpg",
+    "images": [
+      "/cong-trinh/p79-6-cua-cuon-dai-loan-o-mon/01.jpg",
+      "/cong-trinh/p79-6-cua-cuon-dai-loan-o-mon/02.jpg",
+      "/cong-trinh/p79-6-cua-cuon-dai-loan-o-mon/03.jpg",
+      "/cong-trinh/p79-6-cua-cuon-dai-loan-o-mon/04.jpg",
+      "/cong-trinh/p79-6-cua-cuon-dai-loan-o-mon/05.jpg"
+    ]
+  },
+  {
+    "slug": "p80-cua-cuon-uc-keo-tay-xanh",
+    "title": "Cửa cuốn công nghệ Úc kéo tay, màu xanh",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "16/09/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 16/09/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p80-cua-cuon-uc-keo-tay-xanh/01.jpg",
+    "images": [
+      "/cong-trinh/p80-cua-cuon-uc-keo-tay-xanh/01.jpg",
+      "/cong-trinh/p80-cua-cuon-uc-keo-tay-xanh/02.jpg"
+    ]
+  },
+  {
+    "slug": "p82-cua-cuon-ton-kem",
+    "title": "Cửa cuốn tôn 8 dem màu kem",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "05/09/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 05/09/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p82-cua-cuon-ton-kem/01.jpg",
+    "images": [
+      "/cong-trinh/p82-cua-cuon-ton-kem/01.jpg",
+      "/cong-trinh/p82-cua-cuon-ton-kem/02.jpg",
+      "/cong-trinh/p82-cua-cuon-ton-kem/03.jpg"
+    ]
+  },
+  {
+    "slug": "p83-cua-cuon-duc-va-uc",
+    "title": "Cửa cuốn công nghệ Đức và cửa cuốn công nghệ Úc kéo tay",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "29/08/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 29/08/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p83-cua-cuon-duc-va-uc/01.jpg",
+    "images": [
+      "/cong-trinh/p83-cua-cuon-duc-va-uc/01.jpg",
+      "/cong-trinh/p83-cua-cuon-duc-va-uc/02.jpg",
+      "/cong-trinh/p83-cua-cuon-duc-va-uc/03.jpg",
+      "/cong-trinh/p83-cua-cuon-duc-va-uc/04.jpg"
+    ]
+  },
+  {
+    "slug": "p84-xuong-cua-cuon-ton-kem",
+    "title": "Cửa cuốn tôn 8 dem màu kem, nhà xưởng",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "21/08/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 21/08/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p84-xuong-cua-cuon-ton-kem/01.jpg",
+    "images": [
+      "/cong-trinh/p84-xuong-cua-cuon-ton-kem/01.jpg",
+      "/cong-trinh/p84-xuong-cua-cuon-ton-kem/02.jpg",
+      "/cong-trinh/p84-xuong-cua-cuon-ton-kem/03.jpg",
+      "/cong-trinh/p84-xuong-cua-cuon-ton-kem/04.jpg"
+    ]
+  },
+  {
+    "slug": "p86-day-nha-pho-cua-cuon",
+    "title": "Dãy nhà phố: cửa cuốn công nghệ Đức và cửa cuốn Úc kéo tay",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "01/08/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 01/08/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p86-day-nha-pho-cua-cuon/01.jpg",
+    "images": [
+      "/cong-trinh/p86-day-nha-pho-cua-cuon/01.jpg",
+      "/cong-trinh/p86-day-nha-pho-cua-cuon/02.jpg",
+      "/cong-trinh/p86-day-nha-pho-cua-cuon/03.jpg",
+      "/cong-trinh/p86-day-nha-pho-cua-cuon/04.jpg"
+    ]
+  },
+  {
+    "slug": "p87-cua-keo-ghi-dong-phu",
+    "title": "Cửa cuốn công nghệ Đức và cửa kéo sơn tĩnh điện màu ghi",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "KDC Đông Phú",
+    "date": "24/07/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại KDC Đông Phú. Thời gian hoàn thành: 24/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p87-cua-keo-ghi-dong-phu/01.jpg",
+    "images": [
+      "/cong-trinh/p87-cua-keo-ghi-dong-phu/01.jpg",
+      "/cong-trinh/p87-cua-keo-ghi-dong-phu/02.jpg",
+      "/cong-trinh/p87-cua-keo-ghi-dong-phu/03.jpg"
+    ]
+  },
+  {
+    "slug": "p88-bhxh-tri-ton",
+    "title": "Cửa cuốn tại Bảo hiểm Xã hội huyện Tri Tôn",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Tri Tôn, An Giang",
+    "date": "23/07/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Tri Tôn, An Giang. Thời gian hoàn thành: 23/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p88-bhxh-tri-ton/01.jpg",
+    "images": [
+      "/cong-trinh/p88-bhxh-tri-ton/01.jpg",
+      "/cong-trinh/p88-bhxh-tri-ton/02.jpg",
+      "/cong-trinh/p88-bhxh-tri-ton/03.jpg",
+      "/cong-trinh/p88-bhxh-tri-ton/04.jpg"
+    ]
+  },
+  {
+    "slug": "p89-2-cua-cuon-duc-phu-thu",
+    "title": "2 bộ cửa cuốn công nghệ Đức",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "Phú Thứ, Cái Răng",
+    "date": "22/07/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại Phú Thứ, Cái Răng. Thời gian hoàn thành: 22/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p89-2-cua-cuon-duc-phu-thu/01.jpg",
+    "images": [
+      "/cong-trinh/p89-2-cua-cuon-duc-phu-thu/01.jpg",
+      "/cong-trinh/p89-2-cua-cuon-duc-phu-thu/02.jpg",
+      "/cong-trinh/p89-2-cua-cuon-duc-phu-thu/03.jpg",
+      "/cong-trinh/p89-2-cua-cuon-duc-phu-thu/04.jpg"
+    ]
+  },
+  {
+    "slug": "p90-cua-cuon-uc-kem",
+    "title": "Cửa cuốn công nghệ Úc kéo tay, màu kem",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "16/07/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 16/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p90-cua-cuon-uc-kem/01.jpg",
+    "images": [
+      "/cong-trinh/p90-cua-cuon-uc-kem/01.jpg",
+      "/cong-trinh/p90-cua-cuon-uc-kem/02.jpg"
+    ]
+  },
+  {
+    "slug": "p91-thao-rap-lai-55m-cua",
+    "title": "Tháo ra, cắt và ráp lại 55m cửa cuốn",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "03/07/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 03/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p91-thao-rap-lai-55m-cua/01.jpg",
+    "images": [
+      "/cong-trinh/p91-thao-rap-lai-55m-cua/01.jpg",
+      "/cong-trinh/p91-thao-rap-lai-55m-cua/02.jpg",
+      "/cong-trinh/p91-thao-rap-lai-55m-cua/03.jpg"
+    ]
+  },
+  {
+    "slug": "p93-cua-cuon-ton-keo-tay",
+    "title": "Cửa cuốn tôn kéo tay",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "01/07/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 01/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p93-cua-cuon-ton-keo-tay/01.jpg",
+    "images": [
+      "/cong-trinh/p93-cua-cuon-ton-keo-tay/01.jpg",
+      "/cong-trinh/p93-cua-cuon-ton-keo-tay/02.jpg"
+    ]
+  },
+  {
+    "slug": "p94-cua-cuon-duc-dieu-hien",
+    "title": "Cửa cuốn công nghệ Đức",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "KDC Diệu Hiền",
+    "date": "07/03/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại KDC Diệu Hiền. Thời gian hoàn thành: 07/03/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p94-cua-cuon-duc-dieu-hien/01.jpg",
+    "images": [
+      "/cong-trinh/p94-cua-cuon-duc-dieu-hien/01.jpg"
+    ]
+  },
+  {
+    "slug": "p95-cua-cuon-uc-motor-ngoai",
+    "title": "Cửa cuốn công nghệ Úc dùng motor ngoài",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "08/02/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 08/02/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p95-cua-cuon-uc-motor-ngoai/01.jpg",
+    "images": [
+      "/cong-trinh/p95-cua-cuon-uc-motor-ngoai/01.jpg",
+      "/cong-trinh/p95-cua-cuon-uc-motor-ngoai/02.jpg",
+      "/cong-trinh/p95-cua-cuon-uc-motor-ngoai/03.jpg"
+    ]
+  },
+  {
+    "slug": "p96-cua-cuon-duc-0126",
+    "title": "Cửa cuốn công nghệ Đức",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "29/01/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 29/01/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p96-cua-cuon-duc-0126/01.jpg",
+    "images": [
+      "/cong-trinh/p96-cua-cuon-duc-0126/01.jpg",
+      "/cong-trinh/p96-cua-cuon-duc-0126/02.jpg"
+    ]
+  },
+  {
+    "slug": "p97-cua-cuon-uc-tan-phu",
+    "title": "Cửa cuốn công nghệ Úc kéo tay",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "KDC Tân Phú",
+    "date": "24/01/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại KDC Tân Phú. Thời gian hoàn thành: 24/01/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p97-cua-cuon-uc-tan-phu/01.jpg",
+    "images": [
+      "/cong-trinh/p97-cua-cuon-uc-tan-phu/01.jpg",
+      "/cong-trinh/p97-cua-cuon-uc-tan-phu/02.jpg"
+    ]
+  },
+  {
+    "slug": "p98-3-cua-cuon-xanh-long-thinh",
+    "title": "3 bộ cửa cuốn tôn 8 dem màu xanh",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "KDC Long Thịnh",
+    "date": "11/12/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại KDC Long Thịnh. Thời gian hoàn thành: 11/12/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p98-3-cua-cuon-xanh-long-thinh/01.jpg",
+    "images": [
+      "/cong-trinh/p98-3-cua-cuon-xanh-long-thinh/01.jpg",
+      "/cong-trinh/p98-3-cua-cuon-xanh-long-thinh/02.jpg",
+      "/cong-trinh/p98-3-cua-cuon-xanh-long-thinh/03.jpg",
+      "/cong-trinh/p98-3-cua-cuon-xanh-long-thinh/04.jpg"
+    ]
+  },
+  {
+    "slug": "p99-cua-cuon-ton-va-duc",
+    "title": "Cửa cuốn tôn và cửa cuốn công nghệ Đức",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "08/12/2025",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công. Thời gian hoàn thành: 08/12/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p99-cua-cuon-ton-va-duc/01.jpg",
+    "images": [
+      "/cong-trinh/p99-cua-cuon-ton-va-duc/01.jpg",
+      "/cong-trinh/p99-cua-cuon-ton-va-duc/02.jpg",
+      "/cong-trinh/p99-cua-cuon-ton-va-duc/03.jpg",
+      "/cong-trinh/p99-cua-cuon-ton-va-duc/04.jpg"
+    ]
+  },
+  {
+    "slug": "project-02-cua-cuon-xam-gop-icloud",
+    "title": "Cửa cuốn công nghệ Đức KVDoor 422R",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "đường 3/2, Cần Thơ",
+    "date": "16/07/2026",
+    "description": "Công trình cửa cuốn do Hưng Thành Phát thi công tại đường 3/2, Cần Thơ. Thời gian hoàn thành: 16/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/01.jpg",
+    "images": [
+      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/01.jpg",
+      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/02.jpg",
+      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/03.jpg",
+      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/04.jpg",
+      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/05.jpg",
+      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/06.jpg"
+    ]
+  },
+  {
     "slug": "p06-shop-vang-0966653334",
-    "title": "Shop vàng, cửa kéo (ĐT 0966653334)",
+    "title": "Cửa kéo Đài Loan sơn tĩnh điện, màu vàng",
     "category": "cua_keo",
     "categoryLabel": "Cửa kéo",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "30/05/2026",
+    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Thời gian hoàn thành: 30/05/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p06-shop-vang-0966653334/01.jpg",
     "images": [
       "/cong-trinh/p06-shop-vang-0966653334/01.jpg"
     ]
   },
   {
-    "slug": "p09-bap-kids",
-    "title": "Shop BẮP KIDS (cửa kéo xanh + kính)",
-    "category": "cua_keo",
-    "categoryLabel": "Cửa kéo",
-    "location": "",
-    "date": "",
-    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p09-bap-kids/01.jpg",
-    "images": [
-      "/cong-trinh/p09-bap-kids/01.jpg",
-      "/cong-trinh/p09-bap-kids/02.jpg",
-      "/cong-trinh/p09-bap-kids/03.jpg",
-      "/cong-trinh/p09-bap-kids/04.jpg"
-    ]
-  },
-  {
     "slug": "p10-nha-2tang-keo-xanh",
-    "title": "Nhà 2 tầng, cửa kéo xanh",
+    "title": "Cửa kéo Đài Loan màu xanh ngọc, nhà 2 tầng",
     "category": "cua_keo",
     "categoryLabel": "Cửa kéo",
     "location": "",
-    "date": "05/2026",
-    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Thời gian hoàn thành: 05/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "12/05/2026",
+    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Thời gian hoàn thành: 12/05/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p10-nha-2tang-keo-xanh/01.jpg",
     "images": [
       "/cong-trinh/p10-nha-2tang-keo-xanh/01.jpg"
@@ -769,12 +1410,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p39-shop-keo-kem-oto",
-    "title": "Shop cửa kéo kem + ô tô",
+    "title": "Cửa kéo 1 ly 4 sơn tĩnh điện, màu ghi sần",
     "category": "cua_keo",
     "categoryLabel": "Cửa kéo",
     "location": "",
-    "date": "",
-    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "date": "15/05/2025",
+    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Thời gian hoàn thành: 15/05/2025. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p39-shop-keo-kem-oto/01.jpg",
     "images": [
       "/cong-trinh/p39-shop-keo-kem-oto/01.jpg"
@@ -889,8 +1530,65 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
+    "slug": "p81-cua-keo-son-tinh-dien",
+    "title": "Cửa kéo sơn tĩnh điện",
+    "category": "cua_keo",
+    "categoryLabel": "Cửa kéo",
+    "location": "",
+    "date": "14/09/2026",
+    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Thời gian hoàn thành: 14/09/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p81-cua-keo-son-tinh-dien/01.jpg",
+    "images": [
+      "/cong-trinh/p81-cua-keo-son-tinh-dien/01.jpg",
+      "/cong-trinh/p81-cua-keo-son-tinh-dien/02.jpg",
+      "/cong-trinh/p81-cua-keo-son-tinh-dien/03.jpg"
+    ]
+  },
+  {
+    "slug": "p85-cua-keo-dai-loan-kho-lon",
+    "title": "Cửa kéo Đài Loan sơn tĩnh điện khổ lớn",
+    "category": "cua_keo",
+    "categoryLabel": "Cửa kéo",
+    "location": "",
+    "date": "16/08/2026",
+    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Thời gian hoàn thành: 16/08/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p85-cua-keo-dai-loan-kho-lon/01.jpg",
+    "images": [
+      "/cong-trinh/p85-cua-keo-dai-loan-kho-lon/01.jpg",
+      "/cong-trinh/p85-cua-keo-dai-loan-kho-lon/02.jpg"
+    ]
+  },
+  {
+    "slug": "p92-cua-keo-mang-cong",
+    "title": "Cửa kéo không lá, máng cong",
+    "category": "cua_keo",
+    "categoryLabel": "Cửa kéo",
+    "location": "",
+    "date": "02/07/2026",
+    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Thời gian hoàn thành: 02/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/p92-cua-keo-mang-cong/01.jpg",
+    "images": [
+      "/cong-trinh/p92-cua-keo-mang-cong/01.jpg",
+      "/cong-trinh/p92-cua-keo-mang-cong/02.jpg",
+      "/cong-trinh/p92-cua-keo-mang-cong/03.jpg"
+    ]
+  },
+  {
+    "slug": "nk01-hai-nam-so-10-hung-phu",
+    "title": "Mặt dựng nhôm 65x93, kính 10,38 solar Bỉ, nhà Hải Nam 5 tầng",
+    "category": "nhom_kinh",
+    "categoryLabel": "Cửa nhôm kính",
+    "location": "Đường Số 10, P. Hưng Phú, Cần Thơ",
+    "date": "22/06/2026",
+    "description": "Công trình cửa nhôm kính do Hưng Thành Phát thi công tại Đường Số 10, P. Hưng Phú, Cần Thơ. Thời gian hoàn thành: 22/06/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "cover": "/cong-trinh/nk01-hai-nam-so-10-hung-phu/01.jpg",
+    "images": [
+      "/cong-trinh/nk01-hai-nam-so-10-hung-phu/01.jpg"
+    ]
+  },
+  {
     "slug": "nk04-nhom-gia-go-hau-giang",
-    "title": "Cửa nhôm giả gỗ",
+    "title": "Cửa nhôm giả gỗ phào chỉ 200",
     "category": "nhom_kinh",
     "categoryLabel": "Cửa nhôm kính",
     "location": "Kim Đồng, TT Một Ngàn, Châu Thành A, Hậu Giang",
@@ -1232,12 +1930,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p11-nha-nhom-kinh-nt",
-    "title": "Nhà",
+    "title": "Cửa nhôm Xingfa và khung bảo vệ nhôm",
     "category": "nhom_kinh",
     "categoryLabel": "Cửa nhôm kính",
-    "location": "cửa/cửa sổ nhôm kính (nội thất)",
-    "date": "",
-    "description": "Công trình cửa nhôm kính do Hưng Thành Phát thi công tại cửa/cửa sổ nhôm kính (nội thất). Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "location": "",
+    "date": "29/04/2026",
+    "description": "Công trình cửa nhôm kính do Hưng Thành Phát thi công. Thời gian hoàn thành: 29/04/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
     "cover": "/cong-trinh/p11-nha-nhom-kinh-nt/01.jpg",
     "images": [
       "/cong-trinh/p11-nha-nhom-kinh-nt/01.jpg",
@@ -1260,52 +1958,6 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
-    "slug": "p33-shophouse-be-tong-build",
-    "title": "Shophouse bê tông (đang xây)",
-    "category": "nhom_kinh",
-    "categoryLabel": "Cửa nhôm kính",
-    "location": "",
-    "date": "",
-    "description": "Công trình cửa nhôm kính do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p33-shophouse-be-tong-build/01.jpg",
-    "images": [
-      "/cong-trinh/p33-shophouse-be-tong-build/01.jpg",
-      "/cong-trinh/p33-shophouse-be-tong-build/02.jpg",
-      "/cong-trinh/p33-shophouse-be-tong-build/03.jpg",
-      "/cong-trinh/p33-shophouse-be-tong-build/04.jpg",
-      "/cong-trinh/p33-shophouse-be-tong-build/05.jpg"
-    ]
-  },
-  {
-    "slug": "p36-nha-bep-nhom-kinh",
-    "title": "Nhà",
-    "category": "nhom_kinh",
-    "categoryLabel": "Cửa nhôm kính",
-    "location": "bếp + cửa nhôm kính",
-    "date": "",
-    "description": "Công trình cửa nhôm kính do Hưng Thành Phát thi công tại bếp + cửa nhôm kính. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p36-nha-bep-nhom-kinh/01.jpg",
-    "images": [
-      "/cong-trinh/p36-nha-bep-nhom-kinh/01.jpg",
-      "/cong-trinh/p36-nha-bep-nhom-kinh/02.jpg",
-      "/cong-trinh/p36-nha-bep-nhom-kinh/03.jpg",
-      "/cong-trinh/p36-nha-bep-nhom-kinh/04.jpg"
-    ]
-  },
-  {
-    "slug": "p43-nt-tho-thang",
-    "title": "Nội thất",
-    "category": "nhom_kinh",
-    "categoryLabel": "Cửa nhôm kính",
-    "location": "thợ trên thang",
-    "date": "",
-    "description": "Công trình cửa nhôm kính do Hưng Thành Phát thi công tại thợ trên thang. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p43-nt-tho-thang/01.jpg",
-    "images": [
-      "/cong-trinh/p43-nt-tho-thang/01.jpg"
-    ]
-  },
-  {
     "slug": "p68-toa-nha-m-mai-vom",
     "title": "Toà nhà 'M' mái vòm (công trình lớn)",
     "category": "nhom_kinh",
@@ -1317,21 +1969,6 @@ export const CONG_TRINH: CongTrinh[] = [
     "images": [
       "/cong-trinh/p68-toa-nha-m-mai-vom/01.jpg",
       "/cong-trinh/p68-toa-nha-m-mai-vom/02.jpg"
-    ]
-  },
-  {
-    "slug": "p03-xuong-khung-thep",
-    "title": "Nhà xưởng khung thép mái (carport)",
-    "category": "nha_xuong",
-    "categoryLabel": "Nhà xưởng & công trình lớn",
-    "location": "",
-    "date": "",
-    "description": "Công trình nhà xưởng & công trình lớn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p03-xuong-khung-thep/01.jpg",
-    "images": [
-      "/cong-trinh/p03-xuong-khung-thep/01.jpg",
-      "/cong-trinh/p03-xuong-khung-thep/02.jpg",
-      "/cong-trinh/p03-xuong-khung-thep/03.jpg"
     ]
   },
   {
@@ -1358,80 +1995,6 @@ export const CONG_TRINH: CongTrinh[] = [
     "cover": "/cong-trinh/p27-xuong-khung-thep-dat/01.jpg",
     "images": [
       "/cong-trinh/p27-xuong-khung-thep-dat/01.jpg"
-    ]
-  },
-  {
-    "slug": "p32-xuong-build-ton",
-    "title": "Nhà xưởng đang xây (xanh/tôn)",
-    "category": "nha_xuong",
-    "categoryLabel": "Nhà xưởng & công trình lớn",
-    "location": "",
-    "date": "",
-    "description": "Công trình nhà xưởng & công trình lớn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p32-xuong-build-ton/01.jpg",
-    "images": [
-      "/cong-trinh/p32-xuong-build-ton/01.jpg",
-      "/cong-trinh/p32-xuong-build-ton/02.jpg",
-      "/cong-trinh/p32-xuong-build-ton/03.jpg"
-    ]
-  },
-  {
-    "slug": "p41-xuong-cot-thep-ruong",
-    "title": "Nhà xưởng cột thép, đồng ruộng",
-    "category": "nha_xuong",
-    "categoryLabel": "Nhà xưởng & công trình lớn",
-    "location": "",
-    "date": "",
-    "description": "Công trình nhà xưởng & công trình lớn do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p41-xuong-cot-thep-ruong/01.jpg",
-    "images": [
-      "/cong-trinh/p41-xuong-cot-thep-ruong/01.jpg"
-    ]
-  },
-  {
-    "slug": "p42-lieu-van-garage",
-    "title": "LIỄU VĂN",
-    "category": "nha_xuong",
-    "categoryLabel": "Nhà xưởng & công trình lớn",
-    "location": "garage ô tô, Cần Thơ",
-    "date": "",
-    "description": "Công trình nhà xưởng & công trình lớn do Hưng Thành Phát thi công tại garage ô tô, Cần Thơ. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p42-lieu-van-garage/01.jpg",
-    "images": [
-      "/cong-trinh/p42-lieu-van-garage/01.jpg",
-      "/cong-trinh/p42-lieu-van-garage/02.jpg",
-      "/cong-trinh/p42-lieu-van-garage/03.jpg",
-      "/cong-trinh/p42-lieu-van-garage/04.jpg",
-      "/cong-trinh/p42-lieu-van-garage/05.jpg",
-      "/cong-trinh/p42-lieu-van-garage/06.jpg"
-    ]
-  },
-  {
-    "slug": "p45-soc-trang-937b",
-    "title": "Nhà xưởng",
-    "category": "nha_xuong",
-    "categoryLabel": "Nhà xưởng & công trình lớn",
-    "location": "ĐT 937B, Thạnh Trị, Sóc Trăng",
-    "date": "",
-    "description": "Công trình nhà xưởng & công trình lớn do Hưng Thành Phát thi công tại ĐT 937B, Thạnh Trị, Sóc Trăng. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p45-soc-trang-937b/01.jpg",
-    "images": [
-      "/cong-trinh/p45-soc-trang-937b/01.jpg",
-      "/cong-trinh/p45-soc-trang-937b/02.jpg",
-      "/cong-trinh/p45-soc-trang-937b/03.jpg"
-    ]
-  },
-  {
-    "slug": "nk01-hai-nam-so-10-hung-phu",
-    "title": "HẢI NAM 5 tầng",
-    "category": "khac",
-    "categoryLabel": "Khác",
-    "location": "66 Đường Số 10, P. Hưng Phú, Cần Thơ",
-    "date": "22/06/2026",
-    "description": "Công trình khác do Hưng Thành Phát thi công tại 66 Đường Số 10, P. Hưng Phú, Cần Thơ. Thời gian hoàn thành: 22/06/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/nk01-hai-nam-so-10-hung-phu/01.jpg",
-    "images": [
-      "/cong-trinh/nk01-hai-nam-so-10-hung-phu/01.jpg"
     ]
   },
   {
@@ -1609,46 +2172,6 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
-    "slug": "p13-tung-lam-binh-thuy",
-    "title": "TÙNG LAM",
-    "category": "khac",
-    "categoryLabel": "Khác",
-    "location": "P. Bình Thủy, Cần Thơ",
-    "date": "",
-    "description": "Công trình khác do Hưng Thành Phát thi công tại P. Bình Thủy, Cần Thơ. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p13-tung-lam-binh-thuy/01.jpg",
-    "images": [
-      "/cong-trinh/p13-tung-lam-binh-thuy/01.jpg"
-    ]
-  },
-  {
-    "slug": "p15-431-mau-than",
-    "title": "431 Mậu Thân, P. Xuân Khánh, Cần Thơ",
-    "category": "khac",
-    "categoryLabel": "Khác",
-    "location": "",
-    "date": "",
-    "description": "Công trình khác do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p15-431-mau-than/01.jpg",
-    "images": [
-      "/cong-trinh/p15-431-mau-than/01.jpg",
-      "/cong-trinh/p15-431-mau-than/02.jpg"
-    ]
-  },
-  {
-    "slug": "p35-banh-kem-uyen-u",
-    "title": "Bánh Kem Uyên Ú",
-    "category": "khac",
-    "categoryLabel": "Khác",
-    "location": "QL80, H. Vĩnh Thạnh",
-    "date": "",
-    "description": "Công trình khác do Hưng Thành Phát thi công tại QL80, H. Vĩnh Thạnh. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/p35-banh-kem-uyen-u/01.jpg",
-    "images": [
-      "/cong-trinh/p35-banh-kem-uyen-u/01.jpg"
-    ]
-  },
-  {
     "slug": "p46-luong-dinh-cua",
     "title": "8 & 10 Lương Định Của, Cần Thơ",
     "category": "khac",
@@ -1751,24 +2274,6 @@ export const CONG_TRINH: CongTrinh[] = [
       "/cong-trinh/project-01-cua-cuon-kem-so-534/02.jpg",
       "/cong-trinh/project-01-cua-cuon-kem-so-534/03.jpg",
       "/cong-trinh/project-01-cua-cuon-kem-so-534/04.jpg"
-    ]
-  },
-  {
-    "slug": "project-02-cua-cuon-xam-gop-icloud",
-    "title": "Project 02 Cua Cuon Xam Gop Icloud",
-    "category": "khac",
-    "categoryLabel": "Khác",
-    "location": "",
-    "date": "",
-    "description": "Công trình khác do Hưng Thành Phát thi công. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
-    "cover": "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/01.jpg",
-    "images": [
-      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/01.jpg",
-      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/02.jpg",
-      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/03.jpg",
-      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/04.jpg",
-      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/05.jpg",
-      "/cong-trinh/project-02-cua-cuon-xam-gop-icloud/06.jpg"
     ]
   }
 ];

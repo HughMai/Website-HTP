@@ -16,6 +16,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Job pages folded into the same job once the installers' Zalo posts were matched (12/12/2026).
+      ...[
+        ["p36-nha-bep-nhom-kinh", "p35-banh-kem-uyen-u"],
+        ["p41-xuong-cot-thep-ruong", "p40-xuong-cc-xanh-toys"],
+        ["p43-nt-tho-thang", "p45-soc-trang-937b"],
+        ["p44-cc-kem-tuong-xam2", "p45-soc-trang-937b"],
+      ].map(([from, to]) => ({ source: `/cong-trinh/${from}`, destination: `/cong-trinh/${to}`, permanent: true })),
       // Closest topical equivalents first — the legacy site was nhôm kính heavy.
       ...[
         ["/nhom-kinh-noi-that", "/cua-nhom-kinh-can-tho"],
