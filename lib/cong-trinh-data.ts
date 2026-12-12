@@ -1540,7 +1540,16 @@ export const CONG_TRINH: CongTrinh[] = [
     "cover": "/cong-trinh/p71-cua-keo-o-mon/01.jpg",
     "images": [
       "/cong-trinh/p71-cua-keo-o-mon/01.jpg",
-      "/cong-trinh/p71-cua-keo-o-mon/02.jpg"
+      "/cong-trinh/p71-cua-keo-o-mon/02.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/03.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/04.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/05.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/06.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/07.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/08.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/09.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/10.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/11.jpg"
     ]
   },
   {
