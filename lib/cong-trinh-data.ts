@@ -1530,6 +1530,20 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
+    "slug": "p71-cua-keo-o-mon",
+    "title": "3 bộ cửa kéo có lá, hơn 84 m², ở Ô Môn",
+    "category": "cua_keo",
+    "categoryLabel": "Cửa kéo",
+    "location": "Ô Môn, Cần Thơ",
+    "date": "11/12/2026",
+    "description": "Ngày 11/12/2026, đội thợ Hưng Thành Phát lắp 3 bộ cửa kéo Đài Loan có lá cho một công trình đang xây ở Ô Môn, Cần Thơ. Cộng lại hơn 84 m² cửa.\n\nBộ ngang 11,65 m, cao 3,4 m nằm dưới nhà mái vòm khung thép. Hai bộ còn lại mỗi bộ 7,2 m x 3,1 m. Cả 3 bộ chạy máng treo, U xanh, nhíp trắng, lá xanh.\n\nAnh chị cần cửa cho nhà hay công trình, cứ gọi 0974 387 181 hoặc 0963 021 639. Gửi hình kèm số đo ngang, cao để bên em báo giá.\n\nCông ty TNHH MTV SX TM DV Hưng Thành Phát\n\nNhà phân phối chính thức cửa Mitadoor tại TP Cần Thơ\n\nChuyên sản xuất và phân phối cửa cuốn, cửa kéo\n\nDanh mục phân phối gồm các dòng cửa công nghệ Đức, Úc và Đài Loan\n\nPhục vụ Cần Thơ và các tỉnh lân cận",
+    "cover": "/cong-trinh/p71-cua-keo-o-mon/01.jpg",
+    "images": [
+      "/cong-trinh/p71-cua-keo-o-mon/01.jpg",
+      "/cong-trinh/p71-cua-keo-o-mon/02.jpg"
+    ]
+  },
+  {
     "slug": "p81-cua-keo-son-tinh-dien",
     "title": "Cửa kéo sơn tĩnh điện",
     "category": "cua_keo",
