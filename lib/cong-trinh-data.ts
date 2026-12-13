@@ -1583,12 +1583,12 @@ export const CONG_TRINH: CongTrinh[] = [
   },
   {
     "slug": "p92-cua-keo-mang-cong",
-    "title": "Cửa kéo không lá, máng cong",
+    "title": "Cửa kéo không lá, máng cong hai đầu",
     "category": "cua_keo",
     "categoryLabel": "Cửa kéo",
     "location": "",
     "date": "02/07/2026",
-    "description": "Công trình cửa kéo do Hưng Thành Phát thi công. Thời gian hoàn thành: 02/07/2026. Toàn bộ hình bên dưới được chụp thực tế tại công trình, không phải ảnh mẫu. Sản phẩm dùng vật tư chính hãng, lắp đặt và bảo hành tận nơi. Gọi 0974 387 181 để được tư vấn và báo giá cho công trình của bạn.",
+    "description": "Công trình này làm cửa kéo không lá, 2 cánh. Bên em uốn cong hai đầu máng trên, cho máng chạy vào sát tường hai bên phía trong.\n\nKhách chọn máng cong vì đỡ tốn diện tích và nhìn gọn mắt. Mở cửa ra, cánh cửa xếp ôm theo tường, ô cửa trống trọn. Bên em lắp xong ngày 02/07/2026.",
     "cover": "/cong-trinh/p92-cua-keo-mang-cong/01.jpg",
     "images": [
       "/cong-trinh/p92-cua-keo-mang-cong/01.jpg",
