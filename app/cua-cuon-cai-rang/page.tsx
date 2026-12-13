@@ -40,7 +40,7 @@ const products = [
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
-    desc: "Inox chống gỉ hoàn toàn, chịu ẩm — lý tưởng cho nhà hàng, quán ăn khu vực chợ Cái Răng và ven sông.",
+    desc: "Inox chống gỉ, chịu ẩm — lý tưởng cho nhà hàng, quán ăn khu vực chợ Cái Răng và ven sông.",
     tag: "Chống gỉ — Ven sông",
   },
   {
@@ -88,7 +88,7 @@ const faqItems = [
   {
     question: "Kho hàng tại Cái Răng nên dùng cửa cuốn gì?",
     answer:
-      "Kho hàng tại Cái Răng nên dùng cửa cuốn thép sơn tĩnh điện khổ lớn — tiết kiệm chi phí, chịu lực tốt, phù hợp xe tải ra vào. Nếu kho lạnh hoặc gần sông hay ngập thì chọn cửa cuốn inox SUS 304 để chống gỉ hoàn toàn.",
+      "Kho hàng tại Cái Răng nên dùng cửa cuốn thép sơn tĩnh điện khổ lớn — tiết kiệm chi phí, chịu lực tốt, phù hợp xe tải ra vào. Nếu kho lạnh hoặc gần sông hay ngập thì chọn cửa cuốn inox SUS 304 để chống gỉ.",
   },
   {
     question: "Lắp cửa cuốn tại Cái Răng mất bao lâu?",

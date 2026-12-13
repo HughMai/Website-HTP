@@ -40,7 +40,7 @@ const products = [
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
-    desc: "Inox chống gỉ hoàn toàn, sáng bóng, chịu ẩm — lý tưởng cho nhà hàng, quán ăn ven sông tại Bình Thủy.",
+    desc: "Inox chống gỉ, sáng bóng, chịu ẩm — lý tưởng cho nhà hàng, quán ăn ven sông tại Bình Thủy.",
     tag: "Chống gỉ — Ven sông",
   },
   {

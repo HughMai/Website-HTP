@@ -40,12 +40,12 @@ const products = [
   },
   {
     name: "Cửa Cuốn Tấm Liền",
-    desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt vượt trội. Phù hợp kho lạnh và garage tại khu vực Thốt Nốt.",
+    desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt tốt. Phù hợp kho lạnh và garage tại khu vực Thốt Nốt.",
     tag: "Cách nhiệt kho lạnh",
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
-    desc: "Inox chống gỉ hoàn toàn, chịu ẩm — phù hợp nhà hàng, cơ sở chế biến thủy sản và kho gần sông tại khu vực Thốt Nốt.",
+    desc: "Inox chống gỉ, chịu ẩm — phù hợp nhà hàng, cơ sở chế biến thủy sản và kho gần sông tại khu vực Thốt Nốt.",
     tag: "Chống gỉ — Ven sông",
   },
 ];

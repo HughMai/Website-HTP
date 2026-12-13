@@ -45,7 +45,7 @@ const products = [
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
-    desc: "Inox chống gỉ hoàn toàn — phù hợp cơ sở chế biến thực phẩm, xưởng sản xuất yêu cầu vệ sinh cao tại Ô Môn.",
+    desc: "Inox chống gỉ — phù hợp cơ sở chế biến thực phẩm, xưởng sản xuất yêu cầu vệ sinh cao tại Ô Môn.",
     tag: "Tiêu chuẩn vệ sinh",
   },
 ];

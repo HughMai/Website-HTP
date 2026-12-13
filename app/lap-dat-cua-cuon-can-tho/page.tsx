@@ -56,7 +56,7 @@ const doorTypes = [
   {
     icon: Square,
     name: "Cửa Cuốn Tấm Liền",
-    desc: "Bề mặt phẳng hoàn toàn, cách âm tốt — thiết kế hiện đại cho mặt tiền kinh doanh cao cấp.",
+    desc: "Bề mặt phẳng, cách âm tốt — thiết kế hiện đại cho mặt tiền kinh doanh cao cấp.",
     best: "Spa, phòng khám, văn phòng",
   },
   {

@@ -114,7 +114,7 @@ const faqItems = [
   {
     question: "Cửa cuốn nhôm có bền hơn cửa cuốn thép không?",
     answer:
-      "Nhôm bền hơn trong điều kiện ẩm ướt vì không gỉ. Tuy nhiên, thép chịu lực va đập tốt hơn — phù hợp hơn với nhà xưởng, kho bãi. Với nhà phố và cửa hàng thương mại, cửa cuốn nhôm là lựa chọn tối ưu về cả thẩm mỹ lẫn độ bền lâu dài.",
+      "Nhôm bền hơn trong điều kiện ẩm ướt vì không gỉ. Tuy nhiên, thép chịu lực va đập tốt hơn — phù hợp hơn với nhà xưởng, kho bãi. Với nhà phố và cửa hàng thương mại, cửa cuốn nhôm là lựa chọn hợp lý về cả thẩm mỹ lẫn độ bền lâu dài.",
   },
   {
     question: "Cửa cuốn nhôm công nghệ Đức có gì khác so với hàng thường?",

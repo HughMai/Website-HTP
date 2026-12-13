@@ -309,7 +309,7 @@ export const PRODUCT_CATEGORIES = [
   {
     id: "cua-nhom-kinh",
     name: "Cửa Nhôm Kính",
-    tagline: "Sang trọng – Cách âm – Cách nhiệt vượt trội",
+    tagline: "Sang trọng – Cách âm – Cách nhiệt",
     priceFrom: "từ 1.200.000đ/m²",
     pageLink: { href: "/cua-nhom-kinh-can-tho", label: "Xem Cửa Nhôm Kính Cần Thơ" },
     showcase: [

@@ -65,7 +65,7 @@ const systems = [
 const advantages = [
   {
     icon: VolumeX,
-    title: "Cách âm vượt trội",
+    title: "Cách âm tốt",
     desc: "Đường phố đông xe cộ trở thành tiếng thì thầm khi bạn đóng cửa. Kính hộp 2 lớp hoặc Low-E giảm tiếng ồn 30–40dB — giấc ngủ và sự tập trung trở lại.",
   },
   {
