@@ -31,12 +31,12 @@ const products = [
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức",
     desc: "Thanh nhôm định hình nhập khẩu — vận hành êm tuyệt đối, bền 20+ năm, phù hợp nhà phố và garage cao cấp Bình Thủy.",
-    tag: "Cao cấp nhất",
+    tag: "Cao cấp",
   },
   {
     name: "Cửa Cuốn Thép Sơn Tĩnh Điện",
     desc: "Tole thép sơn bột tĩnh điện chống gỉ — giá hợp lý, bền bỉ, phù hợp nhà xưởng và kho hàng khu vực Bình Thủy.",
-    tag: "Giá tốt nhất",
+    tag: "Giá tốt",
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
@@ -45,8 +45,8 @@ const products = [
   },
   {
     name: "Cửa Cuốn Tấm Liền",
-    desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt tốt nhất, phù hợp garage và phòng máy lạnh.",
-    tag: "Cách âm tốt nhất",
+    desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt tốt, phù hợp garage và phòng máy lạnh.",
+    tag: "Cách âm tốt",
   },
 ];
 
@@ -69,7 +69,7 @@ const localHighlights = [
   {
     icon: Trophy,
     title: "21 năm phục vụ Bình Thủy",
-    desc: "Từ năm 2005 — đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ. Hàng nghìn cửa cuốn được lắp và bảo trì tại Bình Thủy. Hỏi hàng xóm ai đã từng dùng.",
+    desc: "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Hàng nghìn cửa cuốn được lắp và bảo trì tại Bình Thủy. Hỏi hàng xóm ai đã từng dùng.",
   },
 ];
 

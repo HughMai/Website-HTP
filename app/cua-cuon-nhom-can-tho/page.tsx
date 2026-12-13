@@ -34,7 +34,7 @@ const variants = [
     spec: "Thanh nhôm đùn rộng 77mm, dày 0.8mm",
     best: "Nhà phố, cửa hàng, văn phòng",
     warranty: "Theo tiêu chuẩn NSX",
-    note: "Phổ biến nhất — cân bằng giữa chi phí và chất lượng",
+    note: "Phổ biến — cân bằng giữa chi phí và chất lượng",
   },
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức (Cao Cấp)",

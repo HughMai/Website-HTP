@@ -31,12 +31,12 @@ const products = [
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức",
     desc: "Thanh nhôm định hình nhập khẩu — vận hành êm, bền 20–30 năm, không gỉ sét. Phù hợp nhà phố và mặt tiền kinh doanh tại Cái Răng.",
-    tag: "Cao cấp nhất",
+    tag: "Cao cấp",
   },
   {
     name: "Cửa Cuốn Thép Sơn Tĩnh Điện",
     desc: "Tole thép sơn bột tĩnh điện — bền, giá hợp lý, phù hợp kho hàng, nhà xưởng và mặt tiền kinh doanh tại các khu vực Cái Răng.",
-    tag: "Phổ biến nhất",
+    tag: "Phổ biến",
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
@@ -46,7 +46,7 @@ const products = [
   {
     name: "Cửa Cuốn Tấm Liền",
     desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt tốt. Phù hợp kho lạnh, phòng máy và garage tại Cái Răng.",
-    tag: "Cách âm tốt nhất",
+    tag: "Cách âm tốt",
   },
 ];
 
@@ -69,7 +69,7 @@ const localHighlights = [
   {
     icon: Trophy,
     title: "21 năm phục vụ Cần Thơ",
-    desc: "Từ năm 2005 — đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ. Hàng trăm công trình tại Cái Răng được bảo hành và bảo trì định kỳ.",
+    desc: "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Hàng trăm công trình tại Cái Răng được bảo hành và bảo trì định kỳ.",
   },
 ];
 

@@ -88,7 +88,7 @@ export function About() {
           {/* Zone 3: body paragraph + pillars */}
           <motion.div variants={item} className="about-zone-bottom">
             <p className="text-base leading-relaxed text-brand/75">
-              Năm 2005, Hưng Thành Phát là đơn vị đầu tiên sản xuất và lắp
+              Năm 2005, Hưng Thành Phát bắt đầu sản xuất và lắp
               đặt cửa cuốn tại Cần Thơ — khởi nghiệp tại 105 Đường 3/2 với
               một cam kết duy nhất: lắp đúng thứ đã báo giá. Không thay thế
               vật liệu rẻ hơn sau khi ký hợp đồng. Không làm tắt để tiết kiệm

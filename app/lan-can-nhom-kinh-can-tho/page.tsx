@@ -32,7 +32,7 @@ const types = [
   {
     name: "Lan Can Cầu Thang Nhôm Kính",
     desc: "Tay vịn nhôm anod kết hợp tấm kính cường lực 8–12mm — an toàn tuyệt đối, tạo cảm giác rộng thoáng cho cầu thang nhà phố.",
-    tag: "Phổ biến nhất",
+    tag: "Phổ biến",
   },
   {
     name: "Lan Can Ban Công Nhôm Kính",

@@ -30,13 +30,13 @@ export const metadata: Metadata = {
 const products = [
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức",
-    desc: "Thanh nhôm định hình nhập khẩu — vận hành êm tuyệt đối, thẩm mỹ cao. Lựa chọn số một cho nhà phố và mặt tiền kinh doanh tại Ninh Kiều.",
-    tag: "Phổ biến nhất Ninh Kiều",
+    desc: "Thanh nhôm định hình nhập khẩu — vận hành êm tuyệt đối, thẩm mỹ cao. Hợp với nhà phố và mặt tiền kinh doanh tại Ninh Kiều.",
+    tag: "Phổ biến ở Ninh Kiều",
   },
   {
     name: "Cửa Cuốn Thép Sơn Tĩnh Điện",
     desc: "Tole thép sơn bột tĩnh điện chống gỉ — giá hợp lý, độ bền cao. Phù hợp kho chứa hàng và mặt tiền kinh doanh cần tiết kiệm chi phí.",
-    tag: "Giá tốt nhất",
+    tag: "Giá tốt",
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
@@ -46,7 +46,7 @@ const products = [
   {
     name: "Cửa Cuốn Tấm Liền",
     desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt vượt trội. Lý tưởng cho garage và phòng điều hòa trung tâm.",
-    tag: "Cách âm tốt nhất",
+    tag: "Cách âm tốt",
   },
 ];
 
@@ -69,7 +69,7 @@ const localHighlights = [
   {
     icon: Trophy,
     title: "21 năm uy tín tại Cần Thơ",
-    desc: "Từ năm 2005 — đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ. Hàng nghìn công trình tại trung tâm thành phố. Uy tín được kiểm chứng qua thời gian.",
+    desc: "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Hàng nghìn công trình tại trung tâm thành phố. Uy tín được kiểm chứng qua thời gian.",
   },
 ];
 

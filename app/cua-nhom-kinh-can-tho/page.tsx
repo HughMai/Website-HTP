@@ -40,7 +40,7 @@ const systems = [
     name: "Hệ Cửa Đi Nhôm Kính",
     desc: "Cửa nhôm kính 1–4 cánh, mở quay hoặc trượt — sang trọng, cách âm tốt, phù hợp cửa chính nhà phố và biệt thự.",
     best: "Nhà phố, biệt thự, văn phòng",
-    highlight: "Phổ biến nhất",
+    highlight: "Phổ biến",
   },
   {
     name: "Hệ Cửa Sổ Nhôm Kính",

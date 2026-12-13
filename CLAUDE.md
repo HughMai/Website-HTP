@@ -50,7 +50,7 @@ Staging uses `https://website-htp.vercel.app` — set per-environment in Vercel 
 2. **Founding year**: `2005` everywhere — never 2008, never 2017.
 3. **Experience count**: `21+ năm` (2026) — update annually.
 4. **Roman numeral**: `Est. MMV` (= 2005) if ever used again — the intro animation that carried it is deleted.
-5. **Origin story**: always mention "đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ" in About/history contexts.
+5. **Origin story**: say HTP has made and installed cửa cuốn in Cần Thơ since 2005 (e.g. "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ 2005"). Never claim "đầu tiên", "hàng đầu", "duy nhất", "số 1" or "nhất" (Thông tư 12/2026/TT-BVHTTDL; Enki `htp/copy-rubric.md` §2 and §7).
 
 ---
 

@@ -31,7 +31,7 @@ const products = [
   {
     name: "Cửa Cuốn Tole Đài Loan — Nhà Xưởng",
     desc: "Tole thép sơn tĩnh điện 6 zem đến 1 ly — chi phí thấp, lắp được khổ rộng 6–10m, phù hợp kho hàng và nhà xưởng thông thường.",
-    tag: "Tiết kiệm nhất",
+    tag: "Tiết kiệm",
     useCase: "Kho hàng, nhà xưởng nhỏ–vừa",
   },
   {
@@ -43,7 +43,7 @@ const products = [
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức — Khổ Lớn",
     desc: "Thanh nhôm định hình vận hành êm, không gỉ sét — phù hợp nhà xưởng yêu cầu thẩm mỹ, showroom, trung tâm thương mại.",
-    tag: "Cao cấp — Êm nhất",
+    tag: "Cao cấp — Chạy êm",
     useCase: "Showroom, trung tâm thương mại",
   },
   {

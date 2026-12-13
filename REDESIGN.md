@@ -26,7 +26,7 @@ within one tap, at any scroll depth. Everything else serves that.
 - **122 real công trình, 266 real photos** — not catalog renders. Mitadoor's product shots are
   watermarked studio images; HTP's are actual Cần Thơ installs.
 - **A working per-m² price engine** (`QuoteAndContact.tsx`) covering every door type.
-- **Real risk reversal**: "Lắp xong mới thanh toán" · "Bồi thường 200% nếu sai vật liệu".
+- **Real risk reversal**: "Lắp xong mới thanh toán" · "Bồi thường 100% nếu sai vật tư".
 - **Local specificity**: 5 district pages, one city. Mitadoor is national and generic.
 
 ---

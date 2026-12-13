@@ -29,7 +29,7 @@ const posts = [
     slug: "motor-cua-cuon-tot-nhat",
     title: "Motor Cửa Cuốn Nào Tốt Nhất 2026? So Sánh 5 Thương Hiệu Phổ Biến",
     excerpt:
-      "Somfy, CAME, Nice, B&D hay motor Đài Loan? So sánh 5 thương hiệu motor cửa cuốn phổ biến nhất — độ bền, độ ồn, giá thành và phù hợp với từng loại công trình.",
+      "Somfy, CAME, Nice, B&D hay motor Đài Loan? So sánh 5 thương hiệu motor cửa cuốn phổ biến — độ bền, độ ồn, giá thành và phù hợp với từng loại công trình.",
     readTime: "7 phút",
     category: "So sánh & tư vấn",
   },
@@ -37,7 +37,7 @@ const posts = [
     slug: "nhom-duc-vs-thep-tinh-dien",
     title: "Cửa Cuốn Nhôm Đức Hay Thép Tĩnh Điện? So Sánh Chi Tiết 2026",
     excerpt:
-      "Hai dòng cửa cuốn phổ biến nhất tại Cần Thơ — nhôm công nghệ Đức và thép sơn tĩnh điện. Bài viết phân tích 6 tiêu chí giúp bạn chọn đúng loại cho nhu cầu thực tế.",
+      "Hai dòng cửa cuốn phổ biến tại Cần Thơ — nhôm công nghệ Đức và thép sơn tĩnh điện. Bài viết phân tích 6 tiêu chí giúp bạn chọn đúng loại cho nhu cầu thực tế.",
     readTime: "5 phút",
     category: "So sánh & tư vấn",
   },
