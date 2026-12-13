@@ -106,7 +106,7 @@ const faqItems = [
   {
     question: "Kính lan can có an toàn không khi bị va đập mạnh?",
     answer:
-      "Chúng tôi dùng kính cường lực 8–12mm đạt tiêu chuẩn an toàn — chịu lực gấp 5 lần kính thường. Khi vỡ (rất hiếm xảy ra), kính vỡ thành hạt nhỏ tròn không sắc nhọn, không gây thương tích. Hợp với gia đình có trẻ nhỏ.",
+      "Chúng tôi dùng kính cường lực 8–12mm đạt tiêu chuẩn an toàn — chịu lực gấp 5 lần kính thường. Khi vỡ (rất hiếm xảy ra), kính vỡ thành hạt nhỏ, ít gây thương tích. Hợp với gia đình có trẻ nhỏ.",
   },
   {
     question: "Lan can nhôm kính có cần bảo trì không?",
