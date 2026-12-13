@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const products = [
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức",
-    desc: "Thanh nhôm định hình nhập khẩu — vận hành êm tuyệt đối, thẩm mỹ cao. Hợp với nhà phố và mặt tiền kinh doanh tại Ninh Kiều.",
+    desc: "Thanh nhôm định hình nhập khẩu — vận hành êm, thẩm mỹ cao. Hợp với nhà phố và mặt tiền kinh doanh tại Ninh Kiều.",
     tag: "Phổ biến ở Ninh Kiều",
   },
   {
@@ -89,7 +89,7 @@ const faqItems = [
   {
     question: "Nhà phố mặt tiền Ninh Kiều nên chọn cửa cuốn gì?",
     answer:
-      "Nhà phố mặt tiền tại Ninh Kiều nên chọn cửa cuốn nhôm công nghệ Đức — thẩm mỹ cao, vận hành êm, không gỉ sét và bền 20–30 năm. Với quán ăn hoặc shop gần sông thì cửa cuốn inox SUS 304 là lựa chọn tối ưu nhờ khả năng chống ẩm tuyệt đối.",
+      "Nhà phố mặt tiền tại Ninh Kiều nên chọn cửa cuốn nhôm công nghệ Đức — thẩm mỹ cao, vận hành êm, không gỉ sét và bền 20–30 năm. Với quán ăn hoặc shop gần sông thì cửa cuốn inox SUS 304 là lựa chọn tối ưu vì chịu ẩm.",
   },
   {
     question: "Lắp cửa cuốn tại Ninh Kiều có mất phí đi lại không?",

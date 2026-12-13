@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const types = [
   {
     name: "Lan Can Cầu Thang Nhôm Kính",
-    desc: "Tay vịn nhôm anod kết hợp tấm kính cường lực 8–12mm — an toàn tuyệt đối, tạo cảm giác rộng thoáng cho cầu thang nhà phố.",
+    desc: "Tay vịn nhôm anod kết hợp tấm kính cường lực 8–12mm — tạo cảm giác rộng thoáng cho cầu thang nhà phố.",
     tag: "Phổ biến",
   },
   {
@@ -55,7 +55,7 @@ const advantages = [
   {
     icon: ShieldCheck,
     title: "Kính cường lực — con bạn leo cũng không lo",
-    desc: "Kính cường lực 8–12mm chịu lực gấp 5 lần kính thường. Khi vỡ (rất hiếm) không tạo mảnh sắc — an toàn tuyệt đối cho trẻ em và người cao tuổi.",
+    desc: "Kính cường lực 8–12mm chịu lực gấp 5 lần kính thường. Khi vỡ (rất hiếm) không tạo mảnh sắc — hợp với nhà có trẻ em và người cao tuổi.",
   },
   {
     icon: Sparkles,

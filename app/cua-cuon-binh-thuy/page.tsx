@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const products = [
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức",
-    desc: "Thanh nhôm định hình nhập khẩu — vận hành êm tuyệt đối, bền 20+ năm, phù hợp nhà phố và garage cao cấp Bình Thủy.",
+    desc: "Thanh nhôm định hình nhập khẩu — vận hành êm, bền 20+ năm, phù hợp nhà phố và garage cao cấp Bình Thủy.",
     tag: "Cao cấp",
   },
   {

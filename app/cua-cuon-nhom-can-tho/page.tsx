@@ -14,7 +14,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
 export const metadata: Metadata = {
   title: "Cửa Cuốn Nhôm Cần Thơ — Công Nghệ Đức",
   description:
-    "Cửa cuốn nhôm tại Cần Thơ — công nghệ Đức, nhôm đùn dày 0.8–1.2mm, vận hành êm tuyệt đối. Lắp đặt trọn gói, bảo hành chính hãng. Báo giá miễn phí: 0974 387 181.",
+    "Cửa cuốn nhôm tại Cần Thơ — công nghệ Đức, nhôm đùn dày 0.8–1.2mm, vận hành êm. Lắp đặt trọn gói, bảo hành chính hãng. Báo giá miễn phí: 0974 387 181.",
   alternates: { canonical: `${siteUrl}/cua-cuon-nhom-can-tho` },
   openGraph: {
     type: "website",
@@ -184,7 +184,7 @@ export default function CuaCuonNhomCanTho() {
           <div className="container text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-white/85 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Cửa cuốn nhôm — Êm tuyệt đối, bền 20+ năm, không gỉ
+              Cửa cuốn nhôm — Chạy êm, bền 20+ năm, không gỉ
             </span>
             <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-white md:text-5xl">
               Cửa Cuốn Nhôm Cần Thơ —{" "}
