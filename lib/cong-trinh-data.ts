@@ -557,6 +557,20 @@ export const CONG_TRINH: CongTrinh[] = [
     ]
   },
   {
+    "slug": "p109-cua-cuon-khe-thoang-kem",
+    "title": "Cửa cuốn khe thoáng màu kem, đo thứ 6, lắp thứ 2",
+    "category": "cua_cuon",
+    "categoryLabel": "Cửa cuốn",
+    "location": "",
+    "date": "14/12/2026",
+    "description": "Công trình này lắp bộ cửa cuốn khe thoáng màu kem, hoàn thiện ngày 14/12/2026. Bên em đo đạc hôm thứ 6, đến thứ 2 lắp xong trọn bộ.\n\nBộ cửa gắn đủ motor, remote, chống xô và chống xổ lô. Lắp xong, thợ chạy thử đóng mở để kiểm tra từng hàng khe thoáng khép mở trước khi bàn giao.\n\nChỉ cọc 30%, lắp xong chạy thử mới trả phần còn lại. Anh chị cần báo giá cửa cuốn, cứ gửi hình ô cửa qua Zalo 0974 387 181 hoặc 0963 021 639. Bên em báo giá trong 30 phút (giờ làm việc).",
+    "cover": "/cong-trinh/p109-cua-cuon-khe-thoang-kem/01.jpg",
+    "images": [
+      "/cong-trinh/p109-cua-cuon-khe-thoang-kem/01.jpg",
+      "/cong-trinh/p109-cua-cuon-khe-thoang-kem/02.jpg"
+    ]
+  },
+  {
     "slug": "p12-xuong-cc-trang-gach",
     "title": "Cửa cuốn công nghệ Úc kéo tay, nhà xưởng",
     "category": "cua_cuon",
