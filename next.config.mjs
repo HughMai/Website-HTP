@@ -9,6 +9,9 @@ const legacyHost = (value) => [{ type: "host", value }];
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    // 558 local images in public/ exhaust Vercel Hobby's 5,000 monthly transformations
+    // (returning 402 Payment Required on /_next/image). Serve pre-compressed static files directly.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "picsum.photos" },
