@@ -4,14 +4,16 @@ import {
   MOTOR,
   NAN_DUC,
   NHOM_KINH,
+  PHU_KIEN,
   SONG_NGANG,
   TAM_LIEN,
   TOLE_THEM,
   type Gia,
 } from "@/lib/bang-gia-data";
-import { KEO_NHOM_DAY, NAN_SPECS, PHU_KIEN_DUNG_CHO, formatGia } from "@/lib/bang-gia-specs";
-import { CONG_TRINH } from "@/lib/cong-trinh-data";
-import { REVIEWS, type Review } from "@/lib/reviews";
+import { KEO_NHOM_DAY, NAN_SPECS, NHOM_DAY_GOI_Y, PHU_KIEN_DUNG_CHO, formatGia } from "@/lib/bang-gia-specs";
+import { CONG_TRINH, type CongTrinhCategory } from "@/lib/cong-trinh-data";
+import type { LpPendingKey } from "@/lib/lp-pending";
+import { CUSTOMER_REVIEWS, type Review } from "@/lib/reviews";
 import { SITE, WARRANTY_TERMS } from "@/lib/site-data";
 
 /*
@@ -67,6 +69,58 @@ export type LpForm = { title: string; submitLabel: string; note?: string };
 /** One sentence from a real Google review, shown right under the ask. */
 export type LpProof = { quote: string; name: string };
 
+/**
+ * One FAQ entry. `pending`: a fact Hughie hasn't confirmed (lib/lp-pending.ts), shown as a box
+ * under the answer on the preview. An entry without `a` is a question still waiting for its whole
+ * answer: it shows on the preview only, never on the production site.
+ */
+export type LpFaq = { q: string; a: string; pending?: LpPendingKey } | { q: string; a?: undefined; pending: LpPendingKey };
+
+// The three optional blocks below are the 17/12/2026 draft of the landing-page report
+// (report.md §6; Sett asked for the designs). They sit after the shop section, before 3 ĐÚNG.
+// `options` and `rows` print one "từ" price per option, size or thickness: that is the report's
+// Phương án B, a departure from Hughie's 13/11/2026 rule of one "từ" price per family and no price
+// table on the ad pages. Sett and Hughie decide; leaving a page's field out restores the rule there.
+
+/** "Chọn loại": named options, each with what it is for and its "từ" prices, then what the price includes. */
+export type LpOptions = {
+  title: string;
+  lead: string;
+  items: { name: string; use?: string; prices: string[]; pending?: LpPendingKey }[];
+  note: string;
+  pending?: LpPendingKey;
+};
+
+/**
+ * Prices by size or thickness, three short columns. Every figure is written "từ …", and the rows
+ * are list items, not a <table>, so they fit a 360px phone.
+ */
+export type LpPriceRows = {
+  title: string;
+  lead: string;
+  columns: [string, string, string];
+  rows: [string, string, string][];
+  /** Under the rows: what the price includes, VAT, warranty. */
+  notes: string[];
+  /** Worked examples, set larger than the rows: the figure a visitor remembers. A total depends
+   *  on what the rate includes, so production hides them while `pending` has entries. */
+  examples?: string[];
+  pending?: LpPendingKey[];
+};
+
+/**
+ * The worry this door raises, answered with what the visitor can check or should know. Only
+ * confirmed items print; each unconfirmed one is a `pending` box until Hughie answers.
+ */
+export type LpAssurance = {
+  title: string;
+  lead: string;
+  items: { title: string; body: string }[];
+  pending?: LpPendingKey[];
+  /** The consequence, one line under the items. */
+  closer?: string;
+};
+
 export type AdLandingPage = {
   slug: LpSlug;
   /** The ad group's search term. Opens the H1 and the <title>. */
@@ -88,8 +142,10 @@ export type AdLandingPage = {
   /** The proof wall's headline: what a customer actually said, not "khách nói gì". */
   wallQuote: LpProof;
   reviews: Review[];
-  /** `title` labels the job photos (the proof wall's eyebrow). */
-  photos: { title: string; items: LpPhoto[] };
+  /** The job count beside the Google score, counted for the page's door type (jobsShown). */
+  jobs: string;
+  /** `title` labels the job photos (the proof wall's eyebrow). `pending`: a box under the photos. */
+  photos: { title: string; items: LpPhoto[]; pending?: LpPendingKey };
   /** The Zalo-number form, top of the page and again at the end. Left off the repair
    *  page: a broken door is an emergency, and an emergency calls. */
   form?: LpForm;
@@ -98,13 +154,18 @@ export type AdLandingPage = {
   steps: { title: string; body: string }[];
   /** States the answer the visitor most wants, rather than "Câu hỏi khách hay hỏi". */
   faqTitle: string;
-  faq: { q: string; a: string }[];
+  faq: LpFaq[];
   closing: string;
+  /** The 17/12/2026 draft blocks (see above LpOptions), shown in this order after the shop section. */
+  options?: LpOptions;
+  rows?: LpPriceRows;
+  assurance?: LpAssurance;
 };
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
 const perM2 = (n: number) => `${formatGia(n)}đ/m²`;
+const lowerFirst = (s: string) => `${s.charAt(0).toLowerCase()}${s.slice(1)}`;
 
 /** Lowest listed price. Throws at build time if a group lost all its prices. */
 function lowest(xs: Gia[], what: string): number {
@@ -113,10 +174,22 @@ function lowest(xs: Gia[], what: string): number {
   return Math.min(...v);
 }
 
+/** A customer's review. The family's own (lib/reviews.ts FAMILY_REVIEWERS) is not in the list, so it can't be picked. */
 function review(name: string): Review {
-  const r = REVIEWS.find((x) => x.name === name);
+  const r = CUSTOMER_REVIEWS.find((x) => x.name === name);
   if (!r) throw new Error(`lp-data: no review by "${name}"`);
   return r;
+}
+
+/**
+ * The start of a real review, cut after `upTo` and marked "…" (the whole review stays on Google
+ * Maps, one tap away under the wall). Throws at build time if the review no longer says it.
+ */
+function reviewUpTo(name: string, upTo: string): Review {
+  const r = review(name);
+  const at = r.body.indexOf(upTo);
+  if (at < 0) throw new Error(`lp-data: review by "${name}" does not contain "${upTo}"`);
+  return { ...r, body: `${r.body.slice(0, at + upTo.length)}…` };
 }
 
 /** A sentence lifted from a real review. Throws at build time if the review no longer says it. */
@@ -125,6 +198,25 @@ function quote(name: string, sentence: string): LpProof {
     throw new Error(`lp-data: review by "${name}" does not contain "${sentence}"`);
   }
   return { quote: sentence, name };
+}
+
+/**
+ * "72 công trình cửa cuốn đã đăng ảnh": the jobs of one door type in the công trình library
+ * (/cong-trinh), counted at build time, so the number grows with every job posted. Falls back to
+ * the library's total if the type has none.
+ */
+function jobsShown(name: string, category: CongTrinhCategory): string {
+  const n = CONG_TRINH.filter((p) => p.category === category).length;
+  return n > 0 ? `${n} công trình ${name} đã đăng ảnh` : `${CONG_TRINH.length} công trình đã đăng ảnh`;
+}
+
+/** "Long Hòa, Bình Thủy · 10/2025": a job's place and month, from its công trình record. Throws if either is missing. */
+function jobWhere(slug: string): string {
+  const p = CONG_TRINH.find((x) => x.slug === slug);
+  const place = (p?.location ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const month = (p?.date ?? "").match(/^\d{1,2}\/(\d{1,2}\/\d{4})$/)?.[1];
+  if (place.length < 2 || !month) throw new Error(`lp-data: no place or date for công trình "${slug}"`);
+  return `${place.slice(-2).join(", ")} · ${month}`;
 }
 
 /** A photo from the công trình library. Throws at build time if the folder was renamed. */
@@ -167,6 +259,29 @@ function nhomKinh(group: string, prefix?: string): number {
   return lowest(rows.map((r) => r.gia), `${group} ${prefix ?? ""}`);
 }
 
+/** One row's price ("Nhôm Nhập", "Cửa đi 2.0ly"). Throws at build time if the row is gone or unpriced. */
+function nkRow(group: string, mau: string): number {
+  const gia = NHOM_KINH.find((x) => x.group === group)?.rows.find((r) => r.mau === mau)?.gia;
+  if (gia == null) throw new Error(`lp-data: no price for NHOM_KINH "${group}" "${mau}"`);
+  return gia;
+}
+
+/** "1.2, 1.4 và 2.0 ly": the bar thicknesses a group lists, with a price, for one kind of door. */
+function thicknesses(group: string, prefix: string): string {
+  const ly = (NHOM_KINH.find((x) => x.group === group)?.rows ?? [])
+    .filter((r) => r.mau.startsWith(prefix) && r.gia !== null)
+    .map((r) => r.mau.slice(prefix.length).trim().replace(/ly$/, ""));
+  if (!ly.length) throw new Error(`lp-data: no "${prefix}" rows in NHOM_KINH "${group}"`);
+  return ly.length === 1 ? `${ly[0]} ly` : `${ly.slice(0, -1).join(", ")} và ${ly[ly.length - 1]} ly`;
+}
+
+/** What a bar thickness suits, in the nhôm kính price page's words, first letter lowered. */
+function nhomDay(day: string): string {
+  const g = NHOM_DAY_GOI_Y.find((x) => x.day === day);
+  if (!g) throw new Error(`lp-data: no NHOM_DAY_GOI_Y "${day}"`);
+  return lowerFirst(g.goiY);
+}
+
 // ── shared copy ──────────────────────────────────────────────────────────────
 
 // The three fears the customer research names (.agents/product-marketing.md): being
@@ -185,8 +300,10 @@ const THREE_DUNG = {
       body: "Thợ đo tận nơi, báo giá rõ từng mục trước khi làm. Giá đã chốt thì không phát sinh. Đặt cọc 30%, lắp xong nghiệm thu mới thanh toán phần còn lại.",
     },
     {
+      // 17/12/2026: "Mỗi bộ cửa có CO/CQ chứng nhận xuất xứ" left until Hughie confirms a paper
+      // comes with every door, cửa kéo sắt and nhôm Việt included (report R5; LP_PENDING.coCq).
       title: "Đúng vật tư",
-      body: "Mỗi bộ cửa có CO/CQ chứng nhận xuất xứ. Sai vật tư đã cam kết, Hưng Thành Phát bồi thường 100% giá trị hợp đồng.",
+      body: "Vật tư nào ghi trên báo giá thì lắp đúng vật tư đó. Sai vật tư đã cam kết, Hưng Thành Phát bồi thường 100% giá trị hợp đồng.",
     },
     {
       title: "Đúng hẹn",
@@ -265,12 +382,25 @@ const REPAIR_CHECKS_PAY = [
 // Every real review, on every page: stacked proof, nothing rationed or hidden in a
 // carousel. Phan Thị Hồng Nhung's stays off, as before: it repeats Cương Trương Kim's
 // sentences nearly word for word, and a sharp-eyed visitor would read both as one.
-const INSTALL_REVIEWS: Review[] = [review("Cương Trương Kim"), review("Nhiên Nguyễn"), review("Thắng Võ Minh"), review("Tien My Vo")];
-const REPAIR_REVIEWS: Review[] = [review("Tien My Vo"), review("Thắng Võ Minh"), review("Cương Trương Kim"), review("Nhiên Nguyễn")];
+// 17/12/2026 (report R6): reviews about the work, the crew and the schedule come first. Nhiên
+// Nguyễn's goes last and stops before "rẻ hơn chỗ khác gần 1 triệu": a customer's comparison
+// with other shops, which an ad may not make (copy-skill, "No comparison with other businesses").
+const NHIEN_CUT = reviewUpTo("Nhiên Nguyễn", "giá lại rẻ nữa");
+const INSTALL_REVIEWS: Review[] = [review("Cương Trương Kim"), review("Thắng Võ Minh"), review("Tien My Vo"), NHIEN_CUT];
+const REPAIR_REVIEWS: Review[] = [review("Tien My Vo"), review("Thắng Võ Minh"), review("Cương Trương Kim"), NHIEN_CUT];
 
 // "Đúng tiến độ" is ĐÚNG HẸN in a customer's own words.
 const INSTALL_WALL = quote("Cương Trương Kim", "Đúng tiến độ, dọn dẹp sạch sẽ sau khi hoàn thành");
 const REPAIR_WALL = quote("Tien My Vo", "Cần sửa chữa cũng nhanh chóng");
+
+// The job count beside the Google score (17/12/2026, report R1): the jobs of the page's door
+// type posted at /cong-trinh, in place of "500+ công trình" (STATS), which the repo can't show.
+// A repair page counts the door type it repairs; the nhà xưởng page counts cửa cuốn, the
+// door its photos show (the nha_xuong category holds two empty factory shells).
+const JOBS_CUON = jobsShown("cửa cuốn", "cua_cuon");
+const JOBS_KEO = jobsShown("cửa kéo", "cua_keo");
+const JOBS_NK = jobsShown("nhôm kính", "nhom_kinh");
+const JOBS_LAN_CAN = jobsShown("lan can", "lan_can");
 
 /** Step 1 on the install pages is the same ask as the form at the top. */
 const stepOne = (detail: string) => ({
@@ -283,9 +413,11 @@ const FAQ_DEPOSIT = {
   a: "Không. Anh/chị đặt cọc 30% khi chốt hợp đồng. Phần còn lại thanh toán sau khi lắp xong, chạy thử và nghiệm thu.",
 };
 
-const FAQ_MATERIALS = {
+// 17/12/2026: the CO/CQ sentence waits for Hughie (report R5), as in THREE_DUNG.
+const FAQ_MATERIALS: LpFaq = {
   q: "Làm sao biết bên em dùng đúng vật tư như báo giá?",
-  a: "Mỗi bộ cửa có CO/CQ chứng nhận xuất xứ để anh/chị đối chiếu. Sai vật tư đã cam kết, Hưng Thành Phát bồi thường 100% giá trị hợp đồng.",
+  a: "Báo giá ghi rõ từng mục trước khi làm. Lắp xong, anh chị đối chiếu cửa với báo giá rồi mới trả phần còn lại. Sai vật tư đã cam kết, Hưng Thành Phát bồi thường 100% giá trị hợp đồng.",
+  pending: "coCq",
 };
 
 const faqWarranty = (what: string) => ({
@@ -451,6 +583,7 @@ const NK = {
   vach: nhomKinh("Nhôm Việt", "Vách kính"),
   so: nhomKinh("Nhôm Việt", "Cửa sổ"),
   di: nhomKinh("Nhôm Việt", "Cửa đi"),
+  nhapDi: nhomKinh("Nhôm Nhập", "Cửa đi"),
 };
 
 // The repair rows of /sua-chua-cua-cuon-can-tho. Only their lower bounds are printed (the
@@ -533,9 +666,18 @@ export const FAQ_KEO_PRICE = {
   a: `Cửa kéo thép tính theo m² diện tích cửa (rộng × cao), từ ${perM2(KEO_TU)}; giá tăng theo độ dày và loại có lá hay không lá, đã gồm vật tư và công lắp đặt, chưa VAT. Bảng giá từng độ dày gửi qua Zalo. Cửa kéo nhôm và inox báo giá theo mẫu.`,
 };
 
+// 17/12/2026 draft: where KEO_ROWS is on the page, the price of each thickness is already on
+// screen above the FAQ. If the rows go (Phương án A), put FAQ_KEO_PRICE back.
+const FAQ_KEO_PRICE_ROWS = {
+  q: FAQ_KEO_PRICE.q,
+  a: `Cửa kéo thép tính theo m² diện tích cửa (rộng × cao), từ ${perM2(KEO_TU)}; giá theo độ dày thanh U và loại có lá hay không lá, ghi ở bảng giá phía trên. Đã gồm vật tư và công lắp đặt, chưa VAT. Cửa kéo nhôm và inox báo giá theo mẫu.`,
+};
+
+// 17/12/2026 (report R5): "Đội kỹ thuật có mặt trong ngày tại tất cả quận, huyện Cần Thơ" left: a
+// promise of capacity nothing on the site backs, in the district names abolished in 2025.
 const FAQ_KEO_TIME = {
   q: "Lắp cửa kéo mất bao lâu?",
-  a: "Lắp đặt cửa kéo tiêu chuẩn mất 3–5 giờ. Đội kỹ thuật có mặt trong ngày tại tất cả quận, huyện Cần Thơ.",
+  a: "Lắp đặt cửa kéo tiêu chuẩn mất 3–5 giờ. Ngày lắp ghi trong hợp đồng.",
 };
 
 const FAQ_KEO_LA = {
@@ -553,9 +695,13 @@ export const FAQ_NK_PRICE = {
   a: `Theo bảng giá áp dụng từ ${APPLIED_FROM}, nhôm Việt: vách kính từ ${perM2(NK.vach)}, cửa sổ từ ${perM2(NK.so)}, cửa đi từ ${perM2(NK.di)}. Nhôm nhập và Maxpro cao hơn; bảng giá đầy đủ gửi qua Zalo. Giá đã gồm công lắp đặt, cửa nhôm đã gồm kính trắng 8 ly, chưa VAT.`,
 };
 
+// 17/12/2026 (report R5): what the catalog shows, in place of "Nhôm nhập có bề mặt xử lý tốt hơn,
+// ít cong vênh hơn", which had no source. "Cứng, chịu va đập, ít cong vênh" belongs to the 2.0 ly
+// bar (NHOM_DAY_GOI_Y), not to where the aluminium comes from: nhôm Việt comes in 2.0 ly too.
+// Also the answer on the product page /cua-nhom-kinh-can-tho.
 export const FAQ_NK_VIET_NHAP = {
   q: "Nhôm Việt và nhôm nhập khác nhau thế nào?",
-  a: "Nhôm nhập có bề mặt xử lý tốt hơn, ít cong vênh hơn. Nhôm Việt giá thấp hơn, hợp công trình không đòi hỏi cao. Cả hai đều có nhiều độ dày; thợ tư vấn loại hợp ngân sách khi đến đo.",
+  a: `Theo bảng giá, cửa đi nhôm Việt có thanh ${thicknesses("Nhôm Việt", "Cửa đi")}, từ ${perM2(NK.di)}; cửa đi nhôm nhập có thanh ${thicknesses("Nhôm Nhập", "Cửa đi")}, từ ${perM2(NK.nhapDi)}. Thanh 2.0 ly hợp ${nhomDay("Nhôm 2.0 ly")}. Thợ tư vấn loại hợp ngân sách khi đến đo.`,
 };
 
 const FAQ_NK_TIME = {
@@ -592,9 +738,154 @@ const REPAIR = {
   faqTitle: "Sửa cả cửa nơi khác lắp, và những câu khách hay hỏi",
 };
 
+// ── the 17/12/2026 draft blocks (report.md §6; Phương án B, see LpOptions) ─────
+// Every figure comes from bang-gia-data.ts and is written "từ …", as on the rest of the site.
+// What Hughie hasn't confirmed is a `pending` box, never page copy (lib/lp-pending.ts).
+
+/** Nhôm kính: the catalog's three systems, each at the bar thickness the price page suggests for a door. */
+const NK_OPTIONS: LpOptions = {
+  title: "Nhôm Việt, nhôm nhập hay Maxpro: giá theo m²",
+  lead: `Theo bảng giá áp dụng từ ${APPLIED_FROM}. Thợ tư vấn hệ nhôm hợp ngân sách khi đến đo.`,
+  items: [
+    {
+      name: "Nhôm Việt 1.4 ly",
+      use: `Thanh 1.4 ly: ${nhomDay("Nhôm 1.4 ly")}.`,
+      prices: [
+        `Cửa đi từ ${perM2(nkRow("Nhôm Việt", "Cửa đi 1.4ly"))}`,
+        `Cửa sổ từ ${perM2(nkRow("Nhôm Việt", "Cửa sổ 1.4ly"))}`,
+        `Vách kính từ ${perM2(nkRow("Nhôm Việt", "Vách kính 1.4ly"))}`,
+      ],
+    },
+    {
+      // "Cứng, chịu va đập, ít cong vênh" is what NHOM_DAY_GOI_Y says of the 2.0 ly bar, so the
+      // line names the bar. The catalog lists nhôm nhập cửa sổ and vách kính in 1.4 ly only.
+      name: "Nhôm Nhập 2.0 ly",
+      use: `Thanh 2.0 ly: ${nhomDay("Nhôm 2.0 ly")}.`,
+      prices: [
+        `Cửa đi từ ${perM2(nkRow("Nhôm Nhập", "Cửa đi 2.0ly"))}`,
+        `Cửa sổ (thanh 1.4 ly) từ ${perM2(nkRow("Nhôm Nhập", "Cửa sổ 1.4ly"))}`,
+        `Vách kính (thanh 1.4 ly) từ ${perM2(nkRow("Nhôm Nhập", "Vách kính 1.4ly"))}`,
+      ],
+      pending: "nkNhap",
+    },
+    {
+      name: "Nhôm Maxpro hệ 55, 65, 83",
+      prices: ["Hệ 55", "Hệ 65", "Hệ 83"].map((he) => `${he} từ ${perM2(nkRow("Nhôm Maxpro", he))}`),
+      pending: "maxproUse",
+    },
+  ],
+  // FAQ_NK_PRICE and the bảng giá nhôm kính price page, in one line; the kính mờ surcharge
+  // stays unprinted (one "từ" figure per line, as everywhere below the hero).
+  note: "Giá đã gồm công lắp đặt; cửa nhôm đã gồm kính trắng 8 ly; chưa VAT. Kính mờ (nhôm Việt) tính thêm theo m²; kính cường lực, kính hộp báo giá riêng, ghi rõ trước khi làm.",
+  pending: "nkIncluded",
+};
+
+// Nhôm kính's fear is materials swapped where they can't be seen (report §5.2). Only what the
+// customer can do without a tool prints; the caliper, the glass label, the fittings' brand and
+// the water test wait for Hughie.
+const NK_ASSURANCE: LpAssurance = {
+  title: "Lúc nhận cửa, anh chị kiểm rồi mới trả phần còn lại",
+  lead: "Cọc 30% khi chốt hợp đồng. Phần còn lại trả sau khi lắp xong, chạy thử và nghiệm thu.",
+  items: [
+    {
+      title: "Đối chiếu với báo giá",
+      body: "Báo giá ghi rõ từng mục: hệ nhôm, độ dày thanh, loại kính. Cửa lắp phải đúng từng mục đó.",
+    },
+    {
+      title: "Chạy thử từng cánh",
+      body: "Đóng mở từng cánh, khóa thử từng ổ khóa trước khi nghiệm thu.",
+    },
+  ],
+  pending: ["caliper", "fittingsBrand", "glassLabel", "waterTest"],
+  closer: "Sai vật tư so với báo giá, Hưng Thành Phát bồi thường 100% giá trị hợp đồng.",
+};
+
+/** The khóa ngang price for tole or Úc doors. Throws at build time if the row is gone. */
+function khoa(key: "khoa_tole" | "khoa_uc"): number {
+  const k = PHU_KIEN.find((x) => x.key === key);
+  if (!k) throw new Error(`lp-data: no PHU_KIEN "${key}"`);
+  return k.gia;
+}
+
+/** Cửa cuốn: motor by door area, from the catalog (the CRM's rule, as in FAQ_MOTOR_TIER). */
+const MOTOR_ROWS: LpPriceRows = {
+  title: "Motor chọn theo diện tích cửa",
+  lead: "Cửa càng rộng, càng cao thì cánh càng nặng, nên tải motor chọn theo diện tích cửa. Motor kèm remote, tính theo bộ, ngoài giá cửa theo m².",
+  columns: ["Diện tích cửa", "Motor", "Giá (đ/bộ)"],
+  rows: MOTOR.map((m): [string, string, string] => [
+    m.sucNang ? m.dienTich.replace(/^Cửa\s+(\S)/, (_, c: string) => c.toUpperCase()) : m.dienTich,
+    m.sucNang ?? "Motor riêng",
+    `từ ${formatGia(m.gia)}`,
+  ]),
+  notes: [
+    `Khóa ngang từ ${formatGia(khoa("khoa_tole"))}đ/cái (cửa Úc từ ${formatGia(khoa("khoa_uc"))}đ/cái). Bình lưu điện tính riêng. Giá chưa VAT 10%.`,
+    `${WARRANTY_TERMS.cuaCuon}.`,
+  ],
+  pending: ["motorBrand", "batteryPrice"],
+};
+
+/** The catalog's bình line after its dash: "cúp điện cửa vẫn đóng mở được (thường 5–10 lần, …)". */
+const BINH_KHI_CUP_DIEN = (() => {
+  const after = PHU_KIEN_DUNG_CHO.binh.split(" — ")[1];
+  if (!after) throw new Error('lp-data: PHU_KIEN_DUNG_CHO.binh has no " — "');
+  return after;
+})();
+
+// Cửa cuốn's two fears with nothing on the page until now (report §5.3): a power cut, and a child
+// under a closing door. Written as a fitter's advice, without alarm (report §6.2 d). The bình line
+// is the catalog's own; what the fitters do at handover waits for Hughie.
+const CUON_ASSURANCE: LpAssurance = {
+  title: "Khi cúp điện, khi nhà có trẻ nhỏ",
+  lead: "Hai điều nên biết trước khi lắp cửa cuốn có motor.",
+  items: [
+    {
+      title: "Cúp điện: lắp thêm bình lưu điện",
+      body: `Có bình lưu điện, ${BINH_KHI_CUP_DIEN}. Bình tính riêng, ngoài giá cửa.`,
+    },
+    {
+      // F1 (CafeF, 17/11/2026, report §5.3): watch the door down, keep the remote away from children.
+      title: "Nhà có trẻ nhỏ",
+      body: "Khi bấm đóng, nhìn cửa cho đến khi cửa xuống hết. Để remote ở chỗ trẻ không với tới.",
+    },
+  ],
+  pending: ["manualOpen", "buttonHeight", "obstacleStop", "batteryTest"],
+};
+
+/** A CUA_KEO row with both prices listed. Throws at build time if it is gone or unpriced. */
+function keoRow(mau: string) {
+  const r = CUA_KEO.find((x) => x.mau === mau);
+  if (!r || r.coLa === null || r.khongLa === null) throw new Error(`lp-data: no priced CUA_KEO row "${mau}"`);
+  return { label: r.label, coLa: r.coLa, khongLa: r.khongLa };
+}
+const KEO_8ZEM = keoRow("8zem");
+const KEO_1LY = keoRow("1ly");
+
+/**
+ * Cửa kéo: the catalog's rows by U-bar thickness, and two doors worked out from them (report
+ * §6.3, where the report suggests trying Phương án B first). The examples multiply the listed
+ * rate by the area and nothing else, so they wait on keoIncluded.
+ */
+const KEO_ROWS: LpPriceRows = {
+  title: "Giá cửa kéo theo độ dày thanh U",
+  lead: "Tính theo m² diện tích cửa (rộng × cao), đã gồm vật tư và công lắp đặt.",
+  columns: ["Thanh U", "Có lá (đ/m²)", "Không lá (đ/m²)"],
+  rows: CUA_KEO.map((r): [string, string, string] => [
+    r.label,
+    r.coLa === null ? "Liên hệ" : `từ ${formatGia(r.coLa)}`,
+    r.khongLa === null ? "Liên hệ" : `từ ${formatGia(r.khongLa)}`,
+  ]),
+  notes: [`Theo bảng giá áp dụng từ ${APPLIED_FROM}, chưa VAT 10%. ${KEO_NOTE}`],
+  examples: [
+    `Cửa rộng 3 m, cao 3 m (9 m²), thanh ${KEO_8ZEM.label} có lá: từ ${formatGia(9 * KEO_8ZEM.coLa)}đ, chưa VAT. Không lá: từ ${formatGia(9 * KEO_8ZEM.khongLa)}đ.`,
+    `Mặt tiền cửa hàng rộng 5 m, cao 3 m (15 m²), đóng mở hằng ngày, thanh ${KEO_1LY.label} có lá: từ ${formatGia(15 * KEO_1LY.coLa)}đ, chưa VAT.`,
+  ],
+  pending: ["keoIncluded"],
+};
+
 // ── the ten sitelink pages ───────────────────────────────────────────────────
 // H1 = the sitelink text + its description line. No price table (13/11): the hero's "từ"
-// price and the form ("nhận bảng giá đầy đủ") answer a "Bảng giá" sitelink.
+// price and the form ("nhận bảng giá đầy đủ") answer a "Bảng giá" sitelink. Bảng giá cửa kéo
+// carries the 17/12/2026 draft rows (KEO_ROWS).
 
 const SITELINK_PAGES: AdLandingPage[] = [
   {
@@ -612,6 +903,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
       "Cửa cuốn màu kem lắp cho mặt tiền nhà phố"
     ),
     ...INSTALL,
+    jobs: JOBS_CUON,
     photos: {
       title: "Cửa cuốn bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -636,6 +928,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
     zaloLabel: "Nhắn Zalo — gửi ảnh mặt tiền",
     hero: job("p01-cc-nan-bac", "Cửa cuốn nan nhôm khe thoáng", "Cửa cuốn nan nhôm màu bạc có khe thoáng oval"),
     ...INSTALL,
+    jobs: JOBS_CUON,
     photos: {
       title: "Cửa cuốn khe thoáng bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -672,6 +965,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
     zaloLabel: "Nhắn Zalo — gửi ảnh, kích thước cửa",
     hero: job("p31-xuong-cc-xanh", "Cửa cuốn xanh nhà xưởng", "Cửa cuốn tole xanh khổ lớn lắp cho nhà xưởng"),
     ...INSTALL,
+    jobs: JOBS_CUON,
     photos: {
       title: "Cửa cuốn nhà xưởng bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -720,6 +1014,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
     zaloLabel: "Nhắn Zalo — gửi ảnh mặt tiền",
     hero: job("p23-keo-xanh-vlxd-linh", "Cửa kéo xanh mặt tiền", "Cửa kéo thép màu xanh lắp cho mặt tiền cửa hàng"),
     ...INSTALL,
+    jobs: JOBS_KEO,
     photos: {
       title: "Cửa kéo bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -733,6 +1028,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
     steps: keoSteps(in30("ảnh mặt tiền và kích thước")),
     faq: [FAQ_KEO_CALC, FAQ_KEO_LA, FAQ_KEO_DAY, FAQ_KEO_TIME, FAQ_DEPOSIT, FAQ_LATE, faqWarranty("cửa kéo"), FAQ_MIEN_TAY],
     closing: "Bảng giá cửa kéo Cần Thơ — biết giá trước khi làm",
+    rows: KEO_ROWS,
   },
   {
     // The sitelink says "Cửa kéo thép Đài Loan"; nothing the site shows calls its cửa kéo
@@ -746,6 +1042,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
     zaloLabel: "Nhắn Zalo — gửi ảnh mặt tiền",
     hero: job("p56-keo-xanh-via-he", "Cửa kéo thép mặt tiền", "Hai bộ cửa kéo thép lắp cho mặt tiền nhà phố"),
     ...INSTALL,
+    jobs: JOBS_KEO,
     photos: {
       title: "Cửa kéo thép bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -788,6 +1085,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
       "Cầu thang xoắn lan can kính tay vịn gỗ do Hưng Thành Phát lắp"
     ),
     ...INSTALL,
+    jobs: JOBS_LAN_CAN,
     photos: {
       title: "Lan can kính bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -838,6 +1136,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
     zaloLabel: "Nhắn Zalo — gửi ảnh, kích thước",
     hero: job("nk23-cua-nhom-kinh-doi-xam", "Cửa đi nhôm kính 2 cánh", "Cửa đi nhôm kính 2 cánh khung xám, tay nắm vàng"),
     ...INSTALL,
+    jobs: JOBS_NK,
     photos: {
       title: "Cửa nhôm kính bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -876,6 +1175,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
     priceTeaser: `Chỉnh ray từ ${rangeFrom(KEO_REPAIR_ROWS[0])} · thay con lăn từ ${rangeFrom(KEO_REPAIR_ROWS[1])}`,
     zaloLabel: "Nhắn Zalo — gửi video cửa",
     hero: job("p57-keo-kem-cong-do", "Cửa kéo kem — thợ Hưng Thành Phát tại công trình", "Thợ Hưng Thành Phát bên bộ cửa kéo màu kem"),
+    jobs: JOBS_KEO,
     photos: {
       title: "Thợ và cửa kéo của Hưng Thành Phát",
       items: [
@@ -915,6 +1215,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
       "Cửa cuốn kem lắp trong nhà",
       "Cửa cuốn màu kem lắp trong nhà, motor gắn ở đầu trục cuốn"
     ),
+    jobs: JOBS_CUON,
     photos: {
       title: "Thợ và công trình của Hưng Thành Phát",
       items: [
@@ -956,6 +1257,7 @@ const SITELINK_PAGES: AdLandingPage[] = [
       "Thợ Hưng Thành Phát hoàn thiện cửa cuốn",
       "Hai thợ Hưng Thành Phát trên thang, hoàn thiện cửa cuốn màu kem trong nhà"
     ),
+    jobs: JOBS_CUON,
     photos: {
       title: "Thợ và công trình của Hưng Thành Phát",
       items: [
@@ -1000,6 +1302,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
       "Cửa cuốn màu kem lắp cho mặt tiền nhà phố"
     ),
     ...INSTALL,
+    jobs: JOBS_CUON,
     photos: {
       title: "Cửa cuốn bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -1011,40 +1314,57 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     },
     form: AD_FORM,
     steps: cuonSteps(in30("ảnh mặt tiền và kích thước")),
+    // 17/12/2026 (report §6.2): what a motorised door adds to the price, the power cut, the
+    // motor, then the rest. "Trễ hẹn" and "vật tư" left the list: 3 ĐÚNG says both on the page.
+    // FAQ_MIEN_TAY stays (on every install page, Hughie 14/11/2026).
     faq: [
       FAQ_CUON_PRICE,
+      {
+        ...FAQ_CUON_EXTRA,
+        a: `${FAQ_CUON_EXTRA.a} Motor kèm remote từ ${formatGia(MOTOR_FROM)}đ/bộ, theo diện tích cửa.`,
+      },
+      {
+        q: "Cúp điện thì cửa có mở được không?",
+        a: `Có, nếu lắp thêm bình lưu điện: ${BINH_KHI_CUP_DIEN}. Bình tính riêng, ngoài giá cửa.`,
+      },
+      FAQ_MOTOR_TIER,
       // 6 of 40 cửa cuốn search terms ask for "kéo tay"; facts from /bang-gia-phu-kien-can-tho
       // ("Không lắp motor được không?") and FAQ_CUON_EXTRA (khóa ngang is extra).
       {
         q: "Có làm cửa cuốn kéo tay không?",
         a: `Có. Cửa cuốn không gắn motor vẫn kéo tay được, khóa bằng khóa ngang. Tole Đài Loan từ ${perM2(CUON.daiLoan)}, đã gồm vật tư và công lắp, chưa VAT; khóa ngang tính riêng. Phần lớn khách chọn lắp motor cho tiện sử dụng.`,
       },
-      FAQ_DEPOSIT,
-      FAQ_MATERIALS,
-      FAQ_LATE,
+      // Compared by price and use (report §6.2). "Với khí hậu ẩm ở Cần Thơ, nhôm thường bền hơn
+      // về lâu dài" left: nothing on the site backs it.
       {
         q: "Nên chọn cửa cuốn nhôm hay thép?",
-        a: "Cửa cuốn nhôm công nghệ Đức nhẹ hơn, không gỉ sét, vận hành êm — hợp nhà phố và garage. Cửa cuốn thép sơn tĩnh điện chịu va đập tốt hơn với chi phí thấp hơn — hợp nhà kinh doanh và kho hàng. Với khí hậu ẩm ở Cần Thơ, nhôm thường bền hơn về lâu dài.",
+        a: `Cửa cuốn nhôm công nghệ Đức nhẹ hơn, không gỉ sét, vận hành êm, hợp nhà phố và garage: nan nhôm từ ${perM2(CUON.nhomDuc)}. Cửa cuốn thép (tole) chịu va đập tốt, giá thấp hơn, hợp nhà kinh doanh và kho hàng: tole Đài Loan từ ${perM2(CUON.daiLoan)}.`,
       },
+      FAQ_DEPOSIT,
       FAQ_WARRANTY_CUON,
       FAQ_MIEN_TAY,
     ],
     closing: "Cửa cuốn Cần Thơ — biết giá trước khi làm",
+    rows: MOTOR_ROWS,
+    assurance: CUON_ASSURANCE,
   },
   {
     // Brand searches ("cửa cuốn mitadoor"), the keyword's own final URL in Werich › Cua cuon
     // (Hughie, 24/11/2026). The dealer line is the shop sign's wording, live in ShopStory and
     // confirmed by Hughie. No job record names a nan's brand, so the photo captions never say
-    // Mitadoor; the sub uses only lines the site already states (mẫu thật, báo giá, CO/CQ).
+    // Mitadoor; the sub uses only lines the site already states (mẫu thật, báo giá). CO/CQ left
+    // on 17/12/2026 until Hughie confirms it (report R5, LP_PENDING.coCq); a photo of the dealer
+    // paper waits too (report R9, LP_PENDING.mitadoorPaper).
     slug: "cua-cuon-mitadoor-can-tho",
     keyword: "Cửa Cuốn Mitadoor Cần Thơ",
     promise: "Đại Lý Ủy Quyền, Sai Nan Đền 100%",
-    description: `Đại lý phân phối ủy quyền Mitadoor tại Cần Thơ: ${MITA.length} mẫu nan Mitadoor và Kovidoor, giá từ ${perM2(MITA_ALL_TU)}, đã gồm vật tư và công lắp. Mỗi bộ cửa có CO/CQ; sai vật tư, đền 100% giá trị hợp đồng.`,
-    sub: "Mẫu nan thật có ở cửa hàng để xem trước khi chọn. Báo giá rõ từng mục, cửa có CO/CQ chứng nhận xuất xứ để anh/chị đối chiếu.",
+    description: `Đại lý phân phối ủy quyền Mitadoor tại Cần Thơ: ${MITA.length} mẫu nan Mitadoor và Kovidoor, giá từ ${perM2(MITA_ALL_TU)}, đã gồm vật tư và công lắp. Báo giá rõ từng mục; sai vật tư, đền 100% giá trị hợp đồng.`,
+    sub: "Mẫu nan thật có ở cửa hàng để xem trước khi chọn. Báo giá ghi rõ từng mục để anh chị đối chiếu lúc lắp.",
     priceTeaser: `${MITA.length} mẫu nan Mitadoor, Kovidoor · từ ${perM2(MITA_ALL_TU)}`,
     zaloLabel: "Nhắn Zalo — gửi ảnh mặt tiền",
     hero: job("p01-cc-nan-bac", "Cửa cuốn nan nhôm khe thoáng", "Cửa cuốn nan nhôm màu bạc có khe thoáng oval"),
     ...INSTALL,
+    jobs: JOBS_CUON,
     photos: {
       title: "Cửa cuốn nan nhôm bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -1066,6 +1386,8 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
         a: `Theo bảng giá áp dụng từ ${APPLIED_FROM}: nan Mitadoor từ ${perM2(MITA_TU)}, Kovidoor từ ${perM2(KOVI_TU)}, tùy mẫu nan. Giá đã gồm vật tư và công lắp đặt, chưa VAT; motor và bình tích điện tính riêng. Thợ đo tận nơi và báo giá đúng kích thước, miễn phí nội thành Cần Thơ.`,
       },
       FAQ_MATERIALS,
+      // Preview only until Hughie answers: a question with no answer yet never reaches the live page.
+      { q: "Có giấy ủy quyền đại lý của Mitadoor không?", pending: "mitadoorPaper" },
       FAQ_NAN_DAY,
       FAQ_DEPOSIT,
       FAQ_LATE,
@@ -1087,6 +1409,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     zaloLabel: "Nhắn Zalo — gửi ảnh mặt tiền",
     hero: job("p23-keo-xanh-vlxd-linh", "Cửa kéo xanh mặt tiền", "Cửa kéo thép màu xanh lắp cho mặt tiền cửa hàng"),
     ...INSTALL,
+    jobs: JOBS_KEO,
     photos: {
       title: "Cửa kéo bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
@@ -1099,11 +1422,13 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     form: AD_FORM,
     steps: keoSteps(in30("ảnh mặt tiền và kích thước")),
     faq: [
-      FAQ_KEO_PRICE,
+      FAQ_KEO_PRICE_ROWS,
       FAQ_DEPOSIT,
+      // 17/12/2026 (report R5): "giá cao hơn 20–30%" left, with the comparisons around it: the
+      // catalog has no cửa kéo nhôm row to back a figure.
       {
         q: "Cửa kéo sắt hay cửa kéo nhôm?",
-        a: "Cửa kéo nhôm nhẹ hơn, không gỉ sét nhưng giá cao hơn 20–30%. Cửa kéo sắt bền hơn về cơ học, giá thấp hơn, phụ kiện phổ biến dễ thay. Cả hai đều hợp mặt tiền kinh doanh.",
+        a: `Bảng giá có sẵn là cửa kéo sắt theo độ dày thanh U, từ ${perM2(KEO_TU)}. Cửa kéo nhôm và inox báo giá theo mẫu.`,
       },
       FAQ_KEO_TIME,
       FAQ_MATERIALS,
@@ -1112,6 +1437,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
       FAQ_MIEN_TAY,
     ],
     closing: "Cửa kéo Cần Thơ — biết giá trước khi làm",
+    rows: KEO_ROWS,
   },
   {
     slug: "cua-nhom-kinh-can-tho",
@@ -1119,32 +1445,45 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     promise: "Lắp Xong, Chạy Thử Mới Trả Tiền",
     description: `Cửa đi, cửa sổ, vách kính, lan can — đo tận nơi, gia công tại xưởng Bình Thủy. Vách kính từ ${perM2(NK.vach)}, cửa sổ từ ${perM2(NK.so)}. Đặt cọc 30%, lắp xong mới thanh toán.`,
     sub: "Chỉ cọc 30%. Đo tận nơi, gia công tại xưởng Bình Thủy theo đúng số đo. Báo giá bao nhiêu, lắp xong trả đúng bấy nhiêu.",
-    priceTeaser: `Vách kính từ ${perM2(NK.vach)} · cửa sổ từ ${perM2(NK.so)}`,
+    // 17/12/2026 (report §6.1): cửa đi, the door most asked about, joins the price line; the
+    // cửa sổ price moved to the option cards below.
+    priceTeaser: `Cửa đi từ ${perM2(NK.di)} · vách kính từ ${perM2(NK.vach)}`,
     zaloLabel: "Nhắn Zalo — gửi ảnh, kích thước",
     hero: job("nk23-cua-nhom-kinh-doi-xam", "Cửa đi nhôm kính 2 cánh", "Cửa đi nhôm kính 2 cánh khung xám, tay nắm vàng"),
     ...INSTALL,
+    jobs: JOBS_NK,
+    // Place and month from each job's record (jobWhere). nk38 has neither on record. Only four
+    // nhôm kính jobs record both, and nk01's photo shows another business's sign and numbers.
     photos: {
       title: "Cửa nhôm kính bên em đã giao và lắp đặt khắp các tỉnh miền Tây",
       items: [
-        job("nk05-nguyen-thi-tao-binh-thuy", "Cửa nhôm — Long Hòa, Bình Thủy · 28/10/2025"),
-        job("nk06-duong-1b-cai-rang", "Cửa sổ nhôm — Hưng Thạnh, Cái Răng · 28/10/2025"),
-        job("nk04-nhom-gia-go-hau-giang", "Cửa nhôm giả gỗ — Châu Thành A, Hậu Giang · 06/01/2026"),
+        job("nk05-nguyen-thi-tao-binh-thuy", `Cửa nhôm — ${jobWhere("nk05-nguyen-thi-tao-binh-thuy")}`),
+        job("nk06-duong-1b-cai-rang", `Cửa sổ nhôm — ${jobWhere("nk06-duong-1b-cai-rang")}`),
+        job("nk04-nhom-gia-go-hau-giang", `Cửa nhôm giả gỗ — ${jobWhere("nk04-nhom-gia-go-hau-giang")}`),
         job("nk38-cua-nhom-4-canh-xam", "Cửa đi nhôm kính 4 cánh"),
       ],
+      pending: "nkPhotoSpecs",
     },
     form: AD_FORM,
     steps: nkSteps(in30("ảnh và kích thước ô cửa")),
+    // 17/12/2026 (report §6.1): the price question moved to the option cards; "đã gồm gì" and the
+    // bar thickness take its place. FAQ_MATERIALS (CO/CQ) and FAQ_LATE left: 3 ĐÚNG covers both.
     faq: [
-      FAQ_NK_PRICE,
-      FAQ_DEPOSIT,
+      { q: "Giá đã gồm gì, chưa gồm gì?", a: NK_OPTIONS.note },
+      {
+        q: "Làm sao biết nhôm đúng độ dày?",
+        a: "Báo giá ghi độ dày từng loại thanh nhôm. Sai vật tư so với báo giá, Hưng Thành Phát bồi thường 100% giá trị hợp đồng.",
+        pending: "coCq",
+      },
       FAQ_NK_VIET_NHAP,
       FAQ_NK_TIME,
-      FAQ_MATERIALS,
-      FAQ_LATE,
+      FAQ_DEPOSIT,
       faqWarranty("cửa nhôm kính"),
       FAQ_MIEN_TAY,
     ],
     closing: "Cửa nhôm kính Cần Thơ — biết giá trước khi làm",
+    options: NK_OPTIONS,
+    assurance: NK_ASSURANCE,
   },
   {
     slug: "sua-cua-cuon-can-tho",
@@ -1157,6 +1496,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     zaloLabel: "Nhắn Zalo — gửi video cửa đang lỗi",
     hero: job("p19-cc-trang-san-da", "Cửa cuốn trắng — thợ đang hoàn thiện", "Thợ đứng thang hoàn thiện cửa cuốn trắng trong nhà"),
     ...REPAIR,
+    jobs: JOBS_CUON,
     photos: {
       title: "Thợ và công trình của Hưng Thành Phát",
       items: [

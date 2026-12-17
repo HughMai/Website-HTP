@@ -3,7 +3,9 @@ import { ChevronDown, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { H2 } from "@/components/bang-gia/parts";
 import { LeadForm } from "@/components/LeadForm";
 import { BrandBar } from "@/components/lp/BrandBar";
+import { DoorDetails } from "@/components/lp/DoorDetails";
 import { LpStickyBar } from "@/components/lp/LpStickyBar";
+import { Pending, PendingTag, SHOW_PENDING } from "@/components/lp/Pending";
 import { ZaloQuoteCard } from "@/components/ZaloQuoteCard";
 import { Checks, ProofLine, Stars } from "@/components/lp/Proof";
 import { QuoteButton } from "@/components/lp/QuoteSheet";
@@ -11,7 +13,7 @@ import { ShopStory } from "@/components/lp/ShopStory";
 import { type AdLandingPage, type LpPhoto } from "@/lib/lp-data";
 import type { Review } from "@/lib/reviews";
 import { GOOGLE_RATING, GOOGLE_REVIEWS_URL } from "@/lib/reviews";
-import { SITE, STATS, ZALO_URL } from "@/lib/site-data";
+import { SITE, ZALO_URL } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 /*
@@ -41,9 +43,14 @@ import { cn } from "@/lib/utils";
  * No price table (Hughie, 13/11): the hero's teaser keeps one "từ" price and the full list
  * goes out by Zalo from the form. A call button is on screen the whole way down: in the
  * brand bar, then in CompactBar once the brand bar scrolls away.
+ * Draft, 17/12/2026 (landing-page report §6, for Sett and Hughie to decide): the cửa cuốn,
+ * cửa kéo, bảng giá cửa kéo and nhôm kính pages add DoorDetails after the shop section:
+ * options with "từ" prices, prices by size or thickness, and what to know or check. That is
+ * the report's Phương án B, not the 13/11 rule. Unconfirmed facts are Pending boxes, shown on
+ * the preview only (components/lp/Pending.tsx, lib/lp-pending.ts).
  *
  * Order: brand bar (logo, trust line, Google score, call) → hero → proof wall → the shop
- * and its sign → 3 ĐÚNG →
+ * and its sign → [draft blocks, where a page has them] → 3 ĐÚNG →
  * 3 steps → FAQ → final ask + showroom → NAP. No site menu, no footer link farm,
  * no map iframe, no floating rail: every link that isn't a way to reach the shop is a
  * paid click leaving.
@@ -56,7 +63,6 @@ const HOTLINE = SITE.hotlines[0];
 const TEL = `tel:${HOTLINE.replace(/\s/g, "")}`;
 const FORM_ID = "nhan-bao-gia";
 const ADDRESS = SITE.address.replace(/,\s*Vietnam$/, "");
-const JOBS = STATS.find((s) => s.label === "Dự Án Hoàn Thành")?.value ?? "500+";
 
 function KeepCityTogether({ text }: { text: string }) {
   const m = text.match(/^(.*?)\s*(Cần Thơ)$/);
@@ -338,10 +344,11 @@ function ProofWall({ page }: { page: AdLandingPage }) {
           <Stars />
           <span>
             <strong className="font-semibold text-brand">{GOOGLE_RATING.score}</strong> trên Google · {GOOGLE_RATING.count}{" "}
-            đánh giá · {JOBS} công trình. Ảnh chụp tại công trình, không phải ảnh mẫu.
+            đánh giá · {page.jobs}. Ảnh chụp tại công trình, không phải ảnh mẫu.
           </span>
         </p>
         <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">{tiles}</ul>
+        {page.photos.pending && <Pending id={page.photos.pending} className="mt-4 max-w-3xl" />}
         <a
           href={GOOGLE_REVIEWS_URL}
           target="_blank"
@@ -391,18 +398,27 @@ function Faq({ page }: { page: AdLandingPage }) {
           {page.faqTitle}
         </h2>
         <div className="mt-6 divide-y divide-brand/10 rounded-2xl border border-brand/10 bg-white">
-          {page.faq.map((f) => (
-            <details key={f.q} className="group">
-              <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-base font-semibold text-brand [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <ChevronDown
-                  className="mt-1 h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
-                  aria-hidden
-                />
-              </summary>
-              <p className="px-5 pb-5 text-base leading-relaxed text-slate-700">{f.a}</p>
-            </details>
-          ))}
+          {/* A question still waiting for its whole answer (no `a`) is on the preview only. */}
+          {page.faq
+            .filter((f) => f.a || SHOW_PENDING)
+            .map((f) => (
+              <details key={f.q} className="group">
+                <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-base font-semibold text-brand [&::-webkit-details-marker]:hidden">
+                  <span>
+                    {f.q}
+                    {f.pending && <PendingTag />}
+                  </span>
+                  <ChevronDown
+                    className="mt-1 h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
+                    aria-hidden
+                  />
+                </summary>
+                <div className="px-5 pb-5">
+                  {f.a && <p className="text-base leading-relaxed text-slate-700">{f.a}</p>}
+                  {f.pending && <Pending id={f.pending} className={f.a ? "mt-3" : undefined} />}
+                </div>
+              </details>
+            ))}
         </div>
       </div>
     </section>
@@ -501,9 +517,12 @@ export function AdLanding({ page }: { page: AdLandingPage }) {
       <main id="main">
         <Hero page={page} />
         {/* Proof first: it is what makes every promise below believable. No price table
-            (Hughie, 13/11): the hero's "từ" price is the only figure on the page. */}
+            (Hughie, 13/11). The draft blocks after the shop (DoorDetails, 17/12/2026) print
+            "từ" prices per option, size or thickness: report Phương án B, for Sett and Hughie
+            to decide. Pages without those fields keep the hero's price as the only figure. */}
         <ProofWall page={page} />
         <ShopStory />
+        <DoorDetails page={page} />
         <Promises page={page} />
         <Steps page={page} />
         <Faq page={page} />
