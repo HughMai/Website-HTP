@@ -12,7 +12,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
 export const metadata: Metadata = {
   title: "Motor Cửa Cuốn Nào Tốt Nhất 2026? So Sánh 5 Hãng",
   description:
-    "Motor cửa cuốn nào tốt nhất? So sánh Somfy, CAME, Nice, B&D và motor Đài Loan — độ bền, giá thành, độ ồn, bảo hành. Tư vấn từ 21 năm kinh nghiệm lắp đặt tại Cần Thơ.",
+    "Motor cửa cuốn nào tốt nhất? So sánh Somfy, CAME, Nice, B&D và motor Đài Loan — độ bền, giá thành, độ ồn. Tư vấn từ 21 năm kinh nghiệm lắp đặt tại Cần Thơ.",
   alternates: { canonical: `${siteUrl}/blog/motor-cua-cuon-tot-nhat` },
   openGraph: {
     type: "article",
@@ -33,9 +33,8 @@ const motors = [
     priceRange: "từ 3.500.000đ",
     noiseLevel: "Cực kỳ êm",
     durability: "15–20 năm",
-    warranty: "3–5 năm",
     bestFor: "Nhà phố, biệt thự, văn phòng cao cấp",
-    pros: ["Chạy rất êm", "Độ bền cực cao", "Điều khiển thông minh (MyLink)", "Bảo hành dài"],
+    pros: ["Chạy rất êm", "Độ bền cực cao", "Điều khiển thông minh (MyLink)"],
     cons: ["Giá cao nhất", "Cần kỹ thuật viên chính hãng để sửa chữa"],
     verdict: "premium",
   },
@@ -45,7 +44,6 @@ const motors = [
     priceRange: "từ 2.800.000đ",
     noiseLevel: "Rất êm",
     durability: "12–18 năm",
-    warranty: "2–3 năm",
     bestFor: "Nhà phố, căn hộ, showroom",
     pros: ["Chất lượng châu Âu", "Nhiều model cho nhiều loại cửa", "Hệ sinh thái phụ kiện phong phú"],
     cons: ["Phụ tùng thay thế không phổ biến bằng Somfy", "Giá cao"],
@@ -57,10 +55,9 @@ const motors = [
     priceRange: "từ 1.800.000đ",
     noiseLevel: "Êm",
     durability: "10–15 năm",
-    warranty: "2 năm",
     bestFor: "Nhà phố, mặt tiền kinh doanh, garage",
     pros: ["Giá/chất lượng tốt trong phân khúc", "Phổ biến tại Việt Nam — dễ tìm thợ sửa", "Nhiều lựa chọn công suất"],
-    cons: ["Không êm bằng Somfy hay CAME", "Bảo hành ngắn hơn"],
+    cons: ["Không êm bằng Somfy hay CAME"],
     verdict: "midrange",
   },
   {
@@ -69,9 +66,8 @@ const motors = [
     priceRange: "từ 2.200.000đ",
     noiseLevel: "Rất êm",
     durability: "12–15 năm",
-    warranty: "3 năm",
     bestFor: "Garage nhà phố, khu dân cư cao cấp",
-    pros: ["Nổi tiếng với dòng garage", "Công nghệ chống ồn tốt", "Bảo hành chính hãng"],
+    pros: ["Nổi tiếng với dòng garage", "Công nghệ chống ồn tốt"],
     cons: ["Ít phổ biến tại miền Tây", "Khó tìm thợ bảo trì ở tỉnh"],
     verdict: "midrange",
   },
@@ -81,10 +77,9 @@ const motors = [
     priceRange: "từ 600.000đ",
     noiseLevel: "Có tiếng ồn nhẹ",
     durability: "5–8 năm",
-    warranty: "1 năm",
     bestFor: "Kho hàng, nhà xưởng, mặt tiền bình dân",
     pros: ["Giá thấp", "Phụ tùng dễ tìm", "Lắp đặt đơn giản"],
-    cons: ["Độ bền thấp hơn", "Ồn hơn các dòng châu Âu", "Bảo hành ngắn"],
+    cons: ["Độ bền thấp hơn", "Ồn hơn các dòng châu Âu"],
     verdict: "budget",
   },
 ];
@@ -244,7 +239,7 @@ export default function MotorCuaCuonTotNhat() {
                       </span>
                     </div>
                     <div className="p-5">
-                      <div className="grid grid-cols-2 gap-3 mb-4 sm:grid-cols-4">
+                      <div className="grid grid-cols-3 gap-3 mb-4">
                         <div>
                           <p className="text-xs text-muted-foreground mb-1">Giá</p>
                           <p className="text-sm font-semibold">{m.priceRange}</p>
@@ -256,10 +251,6 @@ export default function MotorCuaCuonTotNhat() {
                         <div>
                           <p className="text-xs text-muted-foreground mb-1">Độ bền</p>
                           <p className="text-sm font-semibold">{m.durability}</p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-muted-foreground mb-1">Bảo hành</p>
-                          <p className="text-sm font-semibold">{m.warranty}</p>
                         </div>
                       </div>
                       <p className="text-sm text-muted-foreground mb-3">
