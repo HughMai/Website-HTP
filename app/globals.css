@@ -129,6 +129,66 @@
   }
 }
 
+/* Desktop contact rail (components/FloatingContact). Three rings ripple out of each button,
+   staggered by inline animation-delay, and the phone icon gives a short shake every ~3s. CSS
+   rather than framer-motion so the rail costs no JavaScript on pages that never show it. */
+.htp-rail-pulse {
+  animation: htp-rail-pulse 2s ease-out infinite both;
+}
+@keyframes htp-rail-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+/* 0.65s shake, then 2.5s still: the shake fills the first 20.6% of a 3.15s cycle. */
+.htp-rail-ring {
+  animation: htp-rail-ring 3.15s linear infinite;
+}
+@keyframes htp-rail-ring {
+  0% { transform: rotate(0deg); }
+  2.95% { transform: rotate(-14deg); }
+  5.9% { transform: rotate(14deg); }
+  8.85% { transform: rotate(-9deg); }
+  11.8% { transform: rotate(9deg); }
+  14.7% { transform: rotate(-4deg); }
+  17.65% { transform: rotate(4deg); }
+  20.6%, 100% { transform: rotate(0deg); }
+}
+
+/* Navbar (components/sections/Navbar): the bar slides down on load, and a desktop dropdown
+   fades up when it opens. Plain CSS so those pages need no animation library. */
+.htp-nav-enter {
+  animation: htp-nav-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes htp-nav-enter {
+  from {
+    transform: translateY(-32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.htp-nav-drop {
+  animation: htp-nav-drop 0.16s ease-out both;
+}
+@keyframes htp-nav-drop {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 /* Bảng giá pages: scroll entrances. Everything is visible by default; components/bang-gia/Rise
    only lowers elements still below the fold, then raises each once as it enters. The lowered
    state stays readable (60% opacity), so a fast scroll or a missed observer never shows a hole. */

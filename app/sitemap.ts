@@ -1,11 +1,11 @@
 import { MetadataRoute } from "next";
-import { CONG_TRINH } from "@/lib/cong-trinh-data";
+import { CONG_TRINH } from "@/lib/cong-trinh";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
 
 // One entry per công trình detail page. Generated rather than hand-listed so
-// adding installs to cong-trinh-data.ts keeps the sitemap correct on its own.
+// adding installs to cong-trinh-data.ts (read through lib/cong-trinh.ts) keeps the sitemap correct on its own.
 const congTrinhEntries: MetadataRoute.Sitemap = CONG_TRINH.map((p) => ({
   url: `${siteUrl}/cong-trinh/${p.slug}`,
   lastModified: new Date("2026-08-04"),

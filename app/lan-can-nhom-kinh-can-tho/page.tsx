@@ -14,7 +14,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
 export const metadata: Metadata = {
   title: "Lan Can Nhôm Kính Cần Thơ — Cầu Thang, Ban Công",
   description:
-    "Lan can nhôm kính Cần Thơ — cầu thang, ban công, sân thượng. Kính cường lực an toàn, khung nhôm bền bỉ, thẩm mỹ cao. Lắp đặt trọn gói, bảo hành chính hãng. Gọi: 0974 387 181.",
+    `Lan can nhôm kính Cần Thơ — cầu thang, ban công, sân thượng. Kính cường lực, khung nhôm, lắp đặt trọn gói, bảo hành chính hãng. Gọi: ${SITE.hotlines[0]}.`,
   alternates: { canonical: `${siteUrl}/lan-can-nhom-kinh-can-tho` },
   openGraph: {
     type: "website",

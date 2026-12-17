@@ -24,7 +24,7 @@ const ROWS = PRODUCT_CATEGORIES.filter((c) => !KINH_IDS.has(c.id));
 const LINES = [...ROWS, ...SAN_PHAM_KINH];
 
 export const metadata: Metadata = {
-  title: "Sản Phẩm Cửa",
+  title: "Sản Phẩm Cửa Cuốn, Cửa Kéo, Nhôm Kính Cần Thơ",
   // Since 13–14/11/2026: rows show only a "từ" price (the full list goes out by Zalo), HTP
   // installs across miền Tây, and free measuring is Cần Thơ only, so no "khảo sát miễn phí".
   description: `Cửa cuốn, cửa kéo, nhôm kính, lan can kính, motor & phụ kiện từ xưởng ở Cần Thơ, lắp khắp miền Tây. Cửa cuốn ${CUA_CUON.priceFrom}, chỉ cọc 30%, lắp xong mới trả tiền.`,

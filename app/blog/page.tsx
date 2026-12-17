@@ -9,7 +9,8 @@ import { SITE } from "@/lib/site-data";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
 
 export const metadata: Metadata = {
-  title: "Blog Tư Vấn Cửa — Hưng Thành Phát Door Cần Thơ",
+  // The template already adds the brand; the freed space goes to the door words.
+  title: "Blog Tư Vấn Cửa Cuốn, Nhôm Kính, Cửa Kéo",
   description:
     "Kiến thức về cửa cuốn, cửa nhôm kính, cửa kéo — so sánh chất liệu, hướng dẫn bảo trì, mẹo chọn cửa phù hợp cho nhà phố và nhà xưởng tại Cần Thơ.",
   alternates: { canonical: `${siteUrl}/blog` },

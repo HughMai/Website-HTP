@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import {
   AppWindow,
   Blinds,
@@ -89,8 +88,15 @@ export function Navbar({ overBrandBand = false }: { overBrandBand?: boolean } = 
   const [openMenu, setOpenMenu] = React.useState<string | null>(null);
   const pathname = usePathname();
 
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  // A passive scroll listener rather than framer-motion's useScroll: the Navbar is on every
+  // page but the homepage is the only one that animates anything else, so importing the
+  // library here shipped it to ~150 pages that never needed it.
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   React.useEffect(() => {
     if (!overBrandBand) return;
@@ -120,12 +126,11 @@ export function Navbar({ overBrandBand = false }: { overBrandBand?: boolean } = 
   const primaryHotline = SITE.hotlines[0];
 
   return (
-    <motion.header
-      initial={{ y: -32, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        // htp-nav-enter (globals.css): the slide-down entrance, in CSS so it also runs, and
+        // ends visible, without JavaScript.
+        "htp-nav-enter fixed inset-x-0 top-0 z-50 transition-all duration-300",
         // Phones: clear, so the band's logo can sit beside the menu button. md and up the bar
         // carries the links, so it is solid white over the band (its content starts below the
         // bar's row) and the band never scrolls underneath readable text.
@@ -188,14 +193,7 @@ export function Navbar({ overBrandBand = false }: { overBrandBand?: boolean } = 
                 >
                   {item.label}
                   {active && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className={cn(
-                        "absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full",
-                        scrolled ? "bg-amber-400" : "bg-amber-400"
-                      )}
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
+                    <span className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-amber-400" />
                   )}
                 </Link>
               );
@@ -224,21 +222,14 @@ export function Navbar({ overBrandBand = false }: { overBrandBand?: boolean } = 
                     aria-hidden
                   />
                   {active && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-amber-400"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
+                    <span className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-amber-400" />
                   )}
                 </Link>
 
                 {isOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.16 }}
+                  <div
                     className={cn(
-                      "absolute left-0 top-full pt-2",
+                      "htp-nav-drop absolute left-0 top-full pt-2",
                       // 680px still ends inside a 1024px window from where Sản Phẩm sits.
                       hasThumbnails(item) ? "w-[680px]" : "min-w-[248px]"
                     )}
@@ -286,7 +277,7 @@ export function Navbar({ overBrandBand = false }: { overBrandBand?: boolean } = 
                         </li>
                       ))}
                     </ul>
-                  </motion.div>
+                  </div>
                 )}
               </div>
             );
@@ -413,6 +404,6 @@ export function Navbar({ overBrandBand = false }: { overBrandBand?: boolean } = 
           </Sheet>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

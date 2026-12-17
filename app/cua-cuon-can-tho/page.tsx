@@ -18,7 +18,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
 // sản phẩm page clean"): the types, why-HTP, price, process, district and FAQ sections are gone.
 export const metadata: Metadata = {
   title: "Cửa Cuốn Cần Thơ — Xưởng Sản Xuất Từ 2005",
-  description: `Cửa cuốn Cần Thơ — xưởng sản xuất tại Bình Thủy từ 2005, hơn 500 công trình, lắp khắp miền Tây. Nhôm công nghệ Đức, công nghệ Úc, tấm liền, song ngang, inox. Chỉ cọc 30%, lắp xong chạy thử mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
+  description: `Cửa cuốn Cần Thơ — xưởng tại Bình Thủy từ 2005, 500+ công trình. Nhôm Đức, Úc, tấm liền, song ngang, inox. Cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
   alternates: { canonical: `${siteUrl}/cua-cuon-can-tho` },
   openGraph: {
     type: "website",

@@ -103,6 +103,9 @@ test.describe("Locked copy rules", () => {
     const offenders: string[] = [];
     // "bảo hành ... <n> năm" within one sentence.
     const re = /b[ảa]o h[àa]nh[^.\n]{0,120}?\b\d{1,2}\s*n[ăa]m/giu;
+    // A data field such as `warranty: "3–5 năm"`, whose label ("Bảo hành") is rendered from
+    // another line. The motor blog showed five such counts this way (fixed 17/12/2026).
+    const fieldRe = /\b(warranty|baoHanh)\w*\s*:\s*["'`][^"'`\n]*\b\d{1,2}\s*n[ăa]m/giu;
 
     for (const file of files) {
       const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
@@ -110,7 +113,8 @@ test.describe("Locked copy rules", () => {
         let rest = line.toLowerCase();
         for (const a of allowed) rest = rest.split(a).join(" ");
         re.lastIndex = 0;
-        if (re.test(rest)) offenders.push(`${file}:${i + 1}  ${line.trim().slice(0, 120)}`);
+        fieldRe.lastIndex = 0;
+        if (re.test(rest) || fieldRe.test(rest)) offenders.push(`${file}:${i + 1}  ${line.trim().slice(0, 120)}`);
       });
     }
 

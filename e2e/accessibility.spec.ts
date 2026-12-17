@@ -64,7 +64,11 @@ test.describe("Tap targets at 390x844", () => {
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await page.waitForTimeout(1200);
 
-      const undersized = await page.evaluate((min) => {
+      // Sections below the fold fade up into place as they load. Measured mid-animation, a
+      // moving 44px link can read just under 44px, so the check is repeated until the page settles
+      // (it failed on the first try and passed on the retry in CI). A target that really is
+      // too small never settles below 44 and still fails once the wait runs out.
+      const measure = () => page.evaluate((min) => {
         const bad: string[] = [];
         const nodes = document.querySelectorAll<HTMLElement>(
           "button, a[href], [role='button']"
@@ -78,17 +82,16 @@ test.describe("Tap targets at 390x844", () => {
           if (el.closest(".skip-link")) return;
           if (r.height < min) {
             bad.push(
-              `${el.tagName}.${el.className.toString().slice(0, 40)} h=${Math.round(r.height)}`
+              `${el.tagName}.${el.className.toString().slice(0, 40)} h=${r.height.toFixed(2)}`
             );
           }
         });
         return bad;
       }, PRIMARY);
 
-      expect(
-        undersized,
-        `undersized primary targets on ${route}:\n${undersized.join("\n")}`
-      ).toEqual([]);
+      await expect
+        .poll(measure, { message: `undersized primary targets on ${route}`, timeout: 10_000 })
+        .toEqual([]);
     });
   }
 });

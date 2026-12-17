@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CONG_TRINH, CONG_TRINH_CATEGORIES } from "@/lib/cong-trinh-data";
+import { CONG_TRINH, CONG_TRINH_CATEGORIES } from "@/lib/cong-trinh";
 
 // Commercial priority, not data order — cửa cuốn is the P1 keyword and the
 // highest-volume product, so it leads and is the tab that opens by default.
