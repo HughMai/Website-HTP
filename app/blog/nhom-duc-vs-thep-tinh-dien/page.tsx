@@ -147,7 +147,7 @@ export default function NhomDucVsThepTinhDien() {
             {/* Intro */}
             <div className="prose prose-slate max-w-none mb-12">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Khi lắp cửa cuốn, hai lựa chọn phổ biến nhất tại Cần Thơ là <strong>cửa cuốn nhôm công nghệ Đức</strong> và <strong>cửa cuốn thép sơn tĩnh điện</strong>. Cả hai đều phổ biến, nhưng phù hợp với những nhu cầu khác nhau. Bài viết này so sánh 6 tiêu chí thực tế để bạn ra quyết định đúng.
+                Khi lắp cửa cuốn, hai lựa chọn thường gặp tại Cần Thơ là <strong>cửa cuốn nhôm công nghệ Đức</strong> và <strong>cửa cuốn thép sơn tĩnh điện</strong>. Cả hai đều phổ biến, nhưng phù hợp với những nhu cầu khác nhau. Bài viết này so sánh 6 tiêu chí thực tế để bạn ra quyết định đúng.
               </p>
             </div>
 

@@ -31,8 +31,8 @@ export const metadata: Metadata = {
 const types = [
   {
     name: "Lan Can Cầu Thang Nhôm Kính",
-    desc: "Tay vịn nhôm anod kết hợp tấm kính cường lực 8–12mm — an toàn tuyệt đối, tạo cảm giác rộng thoáng cho cầu thang nhà phố.",
-    tag: "Phổ biến nhất",
+    desc: "Tay vịn nhôm anod kết hợp tấm kính cường lực 8–12mm — tạo cảm giác rộng thoáng cho cầu thang nhà phố.",
+    tag: "Phổ biến",
   },
   {
     name: "Lan Can Ban Công Nhôm Kính",
@@ -55,7 +55,7 @@ const advantages = [
   {
     icon: ShieldCheck,
     title: "Kính cường lực — con bạn leo cũng không lo",
-    desc: "Kính cường lực 8–12mm chịu lực gấp 5 lần kính thường. Khi vỡ (rất hiếm) không tạo mảnh sắc — an toàn tuyệt đối cho trẻ em và người cao tuổi.",
+    desc: "Kính cường lực 8–12mm chịu lực gấp 5 lần kính thường. Khi vỡ (rất hiếm) không tạo mảnh sắc — hợp với nhà có trẻ em và người cao tuổi.",
   },
   {
     icon: Sparkles,
@@ -80,7 +80,7 @@ const advantages = [
   {
     icon: Banknote,
     title: "Đẹp không kém inox — giá thấp hơn 20–30%",
-    desc: "Lan can nhôm kính có thẩm mỹ ngang inox nhưng chi phí thấp hơn đáng kể. Tối ưu cho nhà phố muốn đẹp mà ngân sách có hạn.",
+    desc: "Lan can nhôm kính có thẩm mỹ ngang inox nhưng chi phí thấp hơn đáng kể. Hợp với nhà phố muốn đẹp mà ngân sách có hạn.",
   },
 ];
 
@@ -106,7 +106,7 @@ const faqItems = [
   {
     question: "Kính lan can có an toàn không khi bị va đập mạnh?",
     answer:
-      "Chúng tôi dùng kính cường lực 8–12mm đạt tiêu chuẩn an toàn — chịu lực gấp 5 lần kính thường. Khi vỡ (rất hiếm xảy ra), kính vỡ thành hạt nhỏ tròn không sắc nhọn, không gây thương tích. Hoàn toàn an toàn cho gia đình có trẻ nhỏ.",
+      "Chúng tôi dùng kính cường lực 8–12mm đạt tiêu chuẩn an toàn — chịu lực gấp 5 lần kính thường. Khi vỡ (rất hiếm xảy ra), kính vỡ thành hạt nhỏ, ít gây thương tích. Hợp với gia đình có trẻ nhỏ.",
   },
   {
     question: "Lan can nhôm kính có cần bảo trì không?",

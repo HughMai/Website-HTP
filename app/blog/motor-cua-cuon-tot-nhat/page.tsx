@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/blog/motor-cua-cuon-tot-nhat`,
     title: "Motor Cửa Cuốn Nào Tốt Nhất 2026? So Sánh 5 Thương Hiệu Phổ Biến",
     description:
-      "So sánh 5 thương hiệu motor cửa cuốn phổ biến nhất tại Việt Nam — giúp bạn chọn đúng loại cho nhà ở và nhà xưởng.",
+      "So sánh 5 thương hiệu motor cửa cuốn phổ biến tại Việt Nam — giúp bạn chọn đúng loại cho nhà ở và nhà xưởng.",
     siteName: "Hưng Thành Phát Door",
     images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: "Hưng Thành Phát Door" }],
   },
@@ -35,7 +35,7 @@ const motors = [
     durability: "15–20 năm",
     warranty: "3–5 năm",
     bestFor: "Nhà phố, biệt thự, văn phòng cao cấp",
-    pros: ["Êm nhất trên thị trường", "Độ bền cực cao", "Điều khiển thông minh (MyLink)", "Bảo hành dài"],
+    pros: ["Chạy rất êm", "Độ bền cực cao", "Điều khiển thông minh (MyLink)", "Bảo hành dài"],
     cons: ["Giá cao nhất", "Cần kỹ thuật viên chính hãng để sửa chữa"],
     verdict: "premium",
   },
@@ -59,7 +59,7 @@ const motors = [
     durability: "10–15 năm",
     warranty: "2 năm",
     bestFor: "Nhà phố, mặt tiền kinh doanh, garage",
-    pros: ["Giá/chất lượng tốt nhất phân khúc", "Phổ biến tại Việt Nam — dễ tìm thợ sửa", "Nhiều lựa chọn công suất"],
+    pros: ["Giá/chất lượng tốt trong phân khúc", "Phổ biến tại Việt Nam — dễ tìm thợ sửa", "Nhiều lựa chọn công suất"],
     cons: ["Không êm bằng Somfy hay CAME", "Bảo hành ngắn hơn"],
     verdict: "midrange",
   },
@@ -83,7 +83,7 @@ const motors = [
     durability: "5–8 năm",
     warranty: "1 năm",
     bestFor: "Kho hàng, nhà xưởng, mặt tiền bình dân",
-    pros: ["Giá thấp nhất", "Phụ tùng dễ tìm", "Lắp đặt đơn giản"],
+    pros: ["Giá thấp", "Phụ tùng dễ tìm", "Lắp đặt đơn giản"],
     cons: ["Độ bền thấp hơn", "Ồn hơn các dòng châu Âu", "Bảo hành ngắn"],
     verdict: "budget",
   },
@@ -93,12 +93,12 @@ const selectionGuide = [
   {
     useCase: "Nhà phố, garage, cần yên tĩnh",
     recommendation: "Somfy hoặc CAME",
-    reason: "Êm nhất, bền nhất — xứng đáng với chi phí đầu tư cao vì dùng 15–20 năm không lo.",
+    reason: "Êm, bền — xứng đáng với chi phí đầu tư cao vì dùng 15–20 năm không lo.",
   },
   {
     useCase: "Mặt tiền kinh doanh, vận hành nhiều lần/ngày",
     recommendation: "Nice hoặc CAME",
-    reason: "Tỷ lệ giá/chất lượng cao nhất, phụ tùng dễ tìm, phù hợp vận hành 30–50 lần/ngày.",
+    reason: "Tỷ lệ giá/chất lượng tốt, phụ tùng dễ tìm, phù hợp vận hành 30–50 lần/ngày.",
   },
   {
     useCase: "Kho hàng, nhà xưởng (vận hành ít)",
@@ -121,7 +121,7 @@ const faqSchema = {
       name: "Motor cửa cuốn nào tốt nhất hiện nay?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Somfy (Pháp) là motor cửa cuốn tốt nhất về độ êm và độ bền — phù hợp nhà phố và biệt thự. CAME và Nice (Ý) là lựa chọn tốt ở phân khúc trung-cao, phổ biến tại Việt Nam. Motor Đài Loan phù hợp kho xưởng cần tiết kiệm chi phí. Lựa chọn phụ thuộc vào loại cửa, tần suất vận hành và ngân sách.",
+        text: "Somfy (Pháp) chạy êm, bền 15–20 năm — phù hợp nhà phố và biệt thự. CAME và Nice (Ý) là lựa chọn tốt ở phân khúc trung-cao, phổ biến tại Việt Nam. Motor Đài Loan phù hợp kho xưởng cần tiết kiệm chi phí. Lựa chọn phụ thuộc vào loại cửa, tần suất vận hành và ngân sách.",
       },
     },
     {
@@ -172,7 +172,7 @@ const articleSchema = {
   datePublished: "2026-05-15",
   dateModified: "2026-05-15",
   url: `${siteUrl}/blog/motor-cua-cuon-tot-nhat`,
-  description: "So sánh 5 thương hiệu motor cửa cuốn phổ biến nhất tại Việt Nam.",
+  description: "So sánh 5 thương hiệu motor cửa cuốn phổ biến tại Việt Nam.",
 };
 
 const verdictColor: Record<string, string> = {
@@ -338,7 +338,7 @@ export default function MotorCuaCuonTotNhat() {
                 <Link href="/cua-cuon-nhom-can-tho" className="flex items-center justify-between rounded-xl border bg-card p-5 hover:bg-brand/5">
                   <div>
                     <p className="font-semibold text-brand">Cửa Cuốn Nhôm Đức Cần Thơ</p>
-                    <p className="text-sm text-muted-foreground">Dòng cửa dùng motor cao cấp nhất</p>
+                    <p className="text-sm text-muted-foreground">Dòng cửa dùng motor cao cấp</p>
                   </div>
                   <ArrowRight className="h-4 w-4 text-brand" />
                 </Link>

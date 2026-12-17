@@ -9,12 +9,9 @@ const legacyHost = (value) => [{ type: "host", value }];
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    // Keep each resized photo for 7 days. Files in public/ are served with max-age=0, so
-    // the default (60 seconds) had the optimizer re-make the same WebP for a visitor after
-    // every idle minute: a slower first photo and more image work billed. A photo replaced
-    // under the same file name can show the old version for up to 7 days; give a new photo
-    // a new name to see it at once.
-    minimumCacheTTL: 60 * 60 * 24 * 7,
+    // 558 local images in public/ exhaust Vercel Hobby's 5,000 monthly transformations
+    // (returning 402 Payment Required on /_next/image). Serve pre-compressed static files directly.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "picsum.photos" },
@@ -22,6 +19,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Job pages folded into the same job once the installers' Zalo posts were matched (12/12/2026).
+      ...[
+        ["p36-nha-bep-nhom-kinh", "p35-banh-kem-uyen-u"],
+        ["p41-xuong-cot-thep-ruong", "p40-xuong-cc-xanh-toys"],
+        ["p43-nt-tho-thang", "p45-soc-trang-937b"],
+        ["p44-cc-kem-tuong-xam2", "p45-soc-trang-937b"],
+      ].map(([from, to]) => ({ source: `/cong-trinh/${from}`, destination: `/cong-trinh/${to}`, permanent: true })),
       // Closest topical equivalents first — the legacy site was nhôm kính heavy.
       ...[
         ["/nhom-kinh-noi-that", "/cua-nhom-kinh-can-tho"],

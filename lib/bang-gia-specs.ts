@@ -120,7 +120,7 @@ export const NAN_SPECS: Record<string, NanSpec> = {
   OT70: {
     kieu: "Siêu kín — không lỗ thoáng",
     day: "Móc 1.0mm",
-    ketCau: "Nhôm 6063-T5 · kín hoàn toàn, che tầm nhìn từ ngoài",
+    ketCau: "Nhôm 6063-T5 · kín, che tầm nhìn từ ngoài",
     phuHop: "Nhà phố, garage, mặt tiền cần riêng tư và an ninh",
   },
 

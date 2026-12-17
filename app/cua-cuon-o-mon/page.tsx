@@ -31,12 +31,12 @@ const products = [
   {
     name: "Cửa Cuốn Thép Sơn Tĩnh Điện",
     desc: "Tole thép khổ lớn sơn bột tĩnh điện — chịu lực tốt, giá hợp lý, phù hợp nhà xưởng, kho hàng và cơ sở sản xuất tại Ô Môn.",
-    tag: "Phổ biến nhất",
+    tag: "Phổ biến",
   },
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức",
     desc: "Thanh nhôm định hình nhập khẩu — vận hành êm, bền 20–30 năm. Phù hợp nhà phố, văn phòng và showroom tại Ô Môn.",
-    tag: "Cao cấp nhất",
+    tag: "Cao cấp",
   },
   {
     name: "Cửa Cuốn Tấm Liền",
@@ -45,7 +45,7 @@ const products = [
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
-    desc: "Inox chống gỉ hoàn toàn — phù hợp cơ sở chế biến thực phẩm, xưởng sản xuất yêu cầu vệ sinh cao tại Ô Môn.",
+    desc: "Inox chống gỉ — phù hợp cơ sở chế biến thực phẩm, xưởng sản xuất yêu cầu vệ sinh cao tại Ô Môn.",
     tag: "Tiêu chuẩn vệ sinh",
   },
 ];
@@ -69,7 +69,7 @@ const localHighlights = [
   {
     icon: Trophy,
     title: "21 năm kinh nghiệm tại Cần Thơ",
-    desc: "Từ năm 2005 — đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ. Hàng trăm công trình công nghiệp và dân dụng tại Ô Môn đang được bảo hành định kỳ.",
+    desc: "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Hàng trăm công trình công nghiệp và dân dụng tại Ô Môn đang được bảo hành định kỳ.",
   },
 ];
 

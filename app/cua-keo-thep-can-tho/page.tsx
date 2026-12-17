@@ -33,7 +33,7 @@ const variants = [
     name: "Cửa Kéo Thép Công Nghệ Đức",
     desc: "Thanh thép hộp mạ kẽm, cơ cấu trượt ray dưới — cứng chắc, chịu va đập, khó phá.",
     best: "Cửa hàng, nhà kinh doanh mặt tiền",
-    highlight: "Phổ biến nhất tại Cần Thơ",
+    highlight: "Phổ biến tại Cần Thơ",
   },
   {
     name: "Cửa Kéo Thép Hoa Văn Cổ S9",
@@ -45,7 +45,7 @@ const variants = [
     name: "Cửa Kéo Inox",
     desc: "Khung và nan inox SUS 304 — không gỉ, sáng bóng lâu dài, phù hợp môi trường ẩm.",
     best: "Nhà hàng, quán ăn, mặt tiền ven sông",
-    highlight: "Bền nhất trong dòng cửa kéo",
+    highlight: "Bền, không gỉ",
   },
 ];
 

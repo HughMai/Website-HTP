@@ -51,7 +51,7 @@ export function ShopStory({ story = true }: { story?: boolean } = {}) {
               <li className="flex gap-4">
                 <span className="w-12 shrink-0 text-lg font-semibold tabular-nums text-amber-400">{SITE.foundedYear}</span>
                 <span className="text-base leading-relaxed text-white/80">
-                  Đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ, khởi nghiệp ở 105 Đường&nbsp;3/2 với một cam
+                  Bắt đầu sản xuất và lắp đặt cửa cuốn tại Cần Thơ, khởi nghiệp ở 105 Đường&nbsp;3/2 với một cam
                   kết: lắp đúng thứ đã báo giá.
                 </span>
               </li>

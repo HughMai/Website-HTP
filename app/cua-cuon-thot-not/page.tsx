@@ -31,21 +31,21 @@ const products = [
   {
     name: "Cửa Cuốn Thép Sơn Tĩnh Điện",
     desc: "Tole thép sơn bột tĩnh điện chống gỉ — tiết kiệm chi phí, bền bỉ, phù hợp nhà ở, kho hàng và mặt tiền kinh doanh tại Thốt Nốt.",
-    tag: "Phổ biến nhất",
+    tag: "Phổ biến",
   },
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức",
     desc: "Thanh nhôm định hình nhập khẩu — vận hành êm, bền 20–30 năm, thẩm mỹ cao. Phù hợp nhà phố và mặt tiền kinh doanh cao cấp tại Thốt Nốt.",
-    tag: "Cao cấp nhất",
+    tag: "Cao cấp",
   },
   {
     name: "Cửa Cuốn Tấm Liền",
-    desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt vượt trội. Phù hợp kho lạnh và garage tại khu vực Thốt Nốt.",
+    desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt tốt. Phù hợp kho lạnh và garage tại khu vực Thốt Nốt.",
     tag: "Cách nhiệt kho lạnh",
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
-    desc: "Inox chống gỉ hoàn toàn, chịu ẩm — phù hợp nhà hàng, cơ sở chế biến thủy sản và kho gần sông tại khu vực Thốt Nốt.",
+    desc: "Inox chống gỉ, chịu ẩm — phù hợp nhà hàng, cơ sở chế biến thủy sản và kho gần sông tại khu vực Thốt Nốt.",
     tag: "Chống gỉ — Ven sông",
   },
 ];
@@ -69,7 +69,7 @@ const localHighlights = [
   {
     icon: Trophy,
     title: "21 năm uy tín tại Cần Thơ",
-    desc: "Từ năm 2005 — đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ. Phục vụ khách hàng từ trung tâm đến các huyện xa — uy tín không phân biệt địa bàn.",
+    desc: "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Phục vụ khách hàng từ trung tâm đến các huyện xa — uy tín không phân biệt địa bàn.",
   },
 ];
 

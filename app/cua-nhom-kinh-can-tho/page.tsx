@@ -40,7 +40,7 @@ const systems = [
     name: "Hệ Cửa Đi Nhôm Kính",
     desc: "Cửa nhôm kính 1–4 cánh, mở quay hoặc trượt — sang trọng, cách âm tốt, phù hợp cửa chính nhà phố và biệt thự.",
     best: "Nhà phố, biệt thự, văn phòng",
-    highlight: "Phổ biến nhất",
+    highlight: "Phổ biến",
   },
   {
     name: "Hệ Cửa Sổ Nhôm Kính",
@@ -65,7 +65,7 @@ const systems = [
 const advantages = [
   {
     icon: VolumeX,
-    title: "Cách âm vượt trội",
+    title: "Cách âm tốt",
     desc: "Đường phố đông xe cộ trở thành tiếng thì thầm khi bạn đóng cửa. Kính hộp 2 lớp hoặc Low-E giảm tiếng ồn 30–40dB — giấc ngủ và sự tập trung trở lại.",
   },
   {

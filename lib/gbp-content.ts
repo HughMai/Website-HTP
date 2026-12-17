@@ -20,7 +20,7 @@ export const SERVICE_PAGES = {
   thotNot: { url: "/cua-cuon-thot-not", label: "Cửa cuốn Thốt Nốt" },
   blogNhomDuc: { url: "/blog/nhom-duc-vs-thep-tinh-dien", label: "Nhôm Đức vs Thép tĩnh điện" },
   blogBaoTri: { url: "/blog/cach-bao-tri-cua-cuon", label: "Bảo trì cửa cuốn" },
-  blogMotor: { url: "/blog/motor-cua-cuon-tot-nhat", label: "Motor cửa cuốn tốt nhất" },
+  blogMotor: { url: "/blog/motor-cua-cuon-tot-nhat", label: "So sánh 5 hãng motor cửa cuốn" },
 } as const;
 
 export type ServicePageKey = keyof typeof SERVICE_PAGES;

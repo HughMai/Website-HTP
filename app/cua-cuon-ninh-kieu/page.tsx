@@ -30,23 +30,23 @@ export const metadata: Metadata = {
 const products = [
   {
     name: "Cửa Cuốn Nhôm Công Nghệ Đức",
-    desc: "Thanh nhôm định hình nhập khẩu — vận hành êm tuyệt đối, thẩm mỹ cao. Lựa chọn số một cho nhà phố và mặt tiền kinh doanh tại Ninh Kiều.",
-    tag: "Phổ biến nhất Ninh Kiều",
+    desc: "Thanh nhôm định hình nhập khẩu — vận hành êm, thẩm mỹ cao. Hợp với nhà phố và mặt tiền kinh doanh tại Ninh Kiều.",
+    tag: "Phổ biến ở Ninh Kiều",
   },
   {
     name: "Cửa Cuốn Thép Sơn Tĩnh Điện",
     desc: "Tole thép sơn bột tĩnh điện chống gỉ — giá hợp lý, độ bền cao. Phù hợp kho chứa hàng và mặt tiền kinh doanh cần tiết kiệm chi phí.",
-    tag: "Giá tốt nhất",
+    tag: "Giá tốt",
   },
   {
     name: "Cửa Cuốn Inox SUS 304",
-    desc: "Inox chống gỉ hoàn toàn, sáng bóng — lý tưởng cho nhà hàng, quán ăn và spa trong khu trung tâm Ninh Kiều.",
+    desc: "Inox chống gỉ, sáng bóng — lý tưởng cho nhà hàng, quán ăn và spa trong khu trung tâm Ninh Kiều.",
     tag: "Sang trọng — Trung tâm",
   },
   {
     name: "Cửa Cuốn Tấm Liền",
-    desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt vượt trội. Lý tưởng cho garage và phòng điều hòa trung tâm.",
-    tag: "Cách âm tốt nhất",
+    desc: "Tấm nhôm liền khối không khe hở — cách âm, cách nhiệt tốt. Lý tưởng cho garage và phòng điều hòa trung tâm.",
+    tag: "Cách âm tốt",
   },
 ];
 
@@ -69,7 +69,7 @@ const localHighlights = [
   {
     icon: Trophy,
     title: "21 năm uy tín tại Cần Thơ",
-    desc: "Từ năm 2005 — đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ. Hàng nghìn công trình tại trung tâm thành phố. Uy tín được kiểm chứng qua thời gian.",
+    desc: "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Hàng nghìn công trình tại trung tâm thành phố. Uy tín được kiểm chứng qua thời gian.",
   },
 ];
 
@@ -89,7 +89,7 @@ const faqItems = [
   {
     question: "Nhà phố mặt tiền Ninh Kiều nên chọn cửa cuốn gì?",
     answer:
-      "Nhà phố mặt tiền tại Ninh Kiều nên chọn cửa cuốn nhôm công nghệ Đức — thẩm mỹ cao, vận hành êm, không gỉ sét và bền 20–30 năm. Với quán ăn hoặc shop gần sông thì cửa cuốn inox SUS 304 là lựa chọn tối ưu nhờ khả năng chống ẩm tuyệt đối.",
+      "Nhà phố mặt tiền tại Ninh Kiều nên chọn cửa cuốn nhôm công nghệ Đức — thẩm mỹ cao, vận hành êm, không gỉ sét và bền 20–30 năm. Với quán ăn hoặc shop gần sông thì cửa cuốn inox SUS 304 là lựa chọn hợp lý vì chịu ẩm.",
   },
   {
     question: "Lắp cửa cuốn tại Ninh Kiều có mất phí đi lại không?",

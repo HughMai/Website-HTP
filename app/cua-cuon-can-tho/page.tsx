@@ -87,7 +87,7 @@ export default function CuaCuonCanTho() {
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-balance text-base text-white/80 md:text-lg">
-              Đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ. 21+ năm, hơn 500 công trình.
+              Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ 2005. 21+ năm, hơn 500 công trình.
               Cửa cắt đúng kích thước ngay tại xưởng Bình Thủy — không chờ hàng chuyển từ TP.HCM.
             </p>
             <p className="mx-auto mt-3 max-w-2xl text-balance text-sm font-semibold text-amber-200 md:text-base">

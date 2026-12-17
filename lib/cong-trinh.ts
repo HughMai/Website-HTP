@@ -23,7 +23,6 @@ const FIXES: Record<string, Fix> = {
   // A door note was sitting in the place field. It moves into the title; the place is filled
   // only where the title itself names one.
   "nk22-dinh-hoi-truong-vang": { title: "Đình/hội trường vàng (cửa gỗ, cửa sổ nhôm)", location: "" },
-  "p11-nha-nhom-kinh-nt": { title: "Nhà (cửa, cửa sổ nhôm kính nội thất)", location: "" },
   "p51-vinh-long-tx-binh-minh": { title: "Cửa cuốn xám, TX. Bình Minh", location: "TX. Bình Minh, Vĩnh Long" },
   "p50-vinh-long-binh-minh-keo-vang": { title: "Cửa kéo vàng, H. Bình Minh", location: "H. Bình Minh, Vĩnh Long" },
   "p59-service-cc-xanh": { title: "SERVICE (cửa cuốn xanh)", location: "" },
@@ -32,13 +31,11 @@ const FIXES: Record<string, Fix> = {
   // The title is the address, so it is also the place.
   "nk08-218-dong-van-cong": { location: "218 Đồng Văn Cống, An Thới, Bình Thủy" },
   "nk09-hem-577-30-4-hung-loi": { location: "14 Hẻm 577 Đường 30/4, Hưng Lợi, Ninh Kiều" },
-  "p15-431-mau-than": { location: "431 Mậu Thân, P. Xuân Khánh, Cần Thơ" },
   "p46-luong-dinh-cua": { location: "8 & 10 Lương Định Của, Cần Thơ" },
   "p48-nguyen-van-linh": { location: "Nguyễn Văn Linh, Cần Thơ" },
 
   // The folder name says cửa cuốn and the colour; the export only turned it into a title.
   "project-01-cua-cuon-kem-so-534": { title: "Cửa cuốn kem, số 534", category: "cua_cuon" },
-  "project-02-cua-cuon-xam-gop-icloud": { title: "Cửa cuốn xám", category: "cua_cuon" },
 };
 
 const LABEL = Object.fromEntries(CONG_TRINH_CATEGORIES.map((c) => [c.key, c.label])) as Record<

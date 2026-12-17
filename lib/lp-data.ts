@@ -988,7 +988,7 @@ export const AD_LANDING_PAGES: AdLandingPage[] = [
     // The deposit is the first words of `sub`, so the H1 can't mislead.   keeps
     // "Lắp Xong", "Chạy Thử" and "Trả Tiền" whole on a 360px phone.
     promise: "Lắp Xong, Chạy Thử Mới Trả Tiền",
-    description: `Đơn vị đầu tiên sản xuất và lắp đặt cửa cuốn tại Cần Thơ, từ 2005. Giá niêm yết từ ${perM2(CUON.daiLoan)}, báo giá rõ từng mục trước khi làm. Đặt cọc 30%, lắp xong mới thanh toán.`,
+    description: `Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ 2005. Giá niêm yết từ ${perM2(CUON.daiLoan)}, báo giá rõ từng mục trước khi làm. Đặt cọc 30%, lắp xong mới thanh toán.`,
     sub: "Chỉ cọc 30%. Cửa cắt tại xưởng Bình Thủy, thợ của xưởng mang đến lắp. Báo giá bao nhiêu, lắp xong trả đúng bấy nhiêu.",
     priceTeaser: `Giá niêm yết từ ${perM2(CUON.daiLoan)} — đã gồm vật tư và công lắp`,
     zaloLabel: "Nhắn Zalo — gửi ảnh mặt tiền",
