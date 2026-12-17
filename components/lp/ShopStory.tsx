@@ -22,10 +22,12 @@ const SHOP_NAME = "Hưng Thành Phát";
  * already tells the 2005 → 2022 story there, so this section keeps only the visit.
  */
 export function ShopStory({ story = true }: { story?: boolean } = {}) {
+  // "Cửa hàng mở cửa", not a bare "Mở cửa": the ad pages also say "Nghe máy {SITE.phoneHours}",
+  // and the two hours differ (report R3), so each names what it is for.
   const visit = (
     <>
-      Cửa hàng và xưởng ở 235–237 Võ&nbsp;Văn&nbsp;Kiệt, Bình Thủy, có mẫu thật để xem trước khi chọn. Mở
-      cửa <span className="whitespace-nowrap">{SITE.workingHours}</span>.
+      Cửa hàng và xưởng ở 235–237 Võ&nbsp;Văn&nbsp;Kiệt, Bình Thủy, có mẫu thật để xem trước khi chọn. Cửa
+      hàng mở cửa <span className="whitespace-nowrap">{SITE.workingHours}</span>.
     </>
   );
   return (

@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
-import { GOOGLE_REVIEWS_URL, REVIEWS as reviews, type Review } from "@/lib/reviews";
+// Customers only: the family's own review ("Mai Hugh") stays off the marquee, as on the ad pages.
+import { CUSTOMER_REVIEWS as reviews, GOOGLE_REVIEWS_URL, type Review } from "@/lib/reviews";
 
 function GoogleIcon() {
   return (

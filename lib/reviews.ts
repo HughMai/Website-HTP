@@ -63,6 +63,18 @@ export const REVIEWS: Review[] = [
   },
 ];
 
+/**
+ * Reviews written by the family. They stay in REVIEWS because they are on the Maps listing,
+ * but a family member's review is not customer proof, so no page shows them as such.
+ */
+export const FAMILY_REVIEWERS: readonly string[] = ["Mai Hugh"];
+
+/**
+ * Customers' reviews only: what every page that shows reviews as proof uses (the homepage
+ * marquee and the ad pages, lib/lp-data.ts).
+ */
+export const CUSTOMER_REVIEWS: Review[] = REVIEWS.filter((r) => !FAMILY_REVIEWERS.includes(r.name));
+
 /** The listing's reviews tab on Google Maps. */
 export const GOOGLE_REVIEWS_URL =
   "https://www.google.com/maps/place/H%C6%B0ng+Th%C3%A0nh+Ph%C3%A1t+Door/@10.0485097,105.7548479,17z/data=!4m8!3m7!1s0x31a08946f6a96a07:0xb1d3630ae8534a1b!8m2!3d10.0485044!4d105.7574228!9m1!1b1!16s%2Fg%2F11lwgjdghy?entry=ttu";

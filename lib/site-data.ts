@@ -111,7 +111,11 @@ export const MAIN_NAV: NavItem[] = [
         href: "/cua-nhom-kinh-can-tho",
         label: "Nhôm Kính",
         icon: "nhom-kinh",
-        desc: "Cửa đi, cửa sổ, lan can, mặt dựng — từ 1.200.000đ/m²",
+        // The cửa đi figure, not vách kính's lower 1.200.000đ: this line lists cửa đi first,
+        // and a vách kính price beside it reads as bait (landing-page report R11, 17/12/2026).
+        // Keep in step with NHOM_KINH "Nhôm Việt", Cửa đi 1.2 ly, in lib/bang-gia-data.ts; not
+        // imported, so the price rows stay out of the navbar's client bundle.
+        desc: "Cửa đi, cửa sổ, lan can, mặt dựng — cửa đi nhôm từ 2.100.000đ/m²",
       },
       {
         href: "/san-pham#tu-nhom-canh-kinh",
