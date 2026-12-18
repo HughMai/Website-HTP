@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { HOTLINE_ROLES, ZALO_URL } from "../lib/site-data";
 
 /**
  * Mobile is the majority of this site's traffic — a Cần Thơ homeowner finds the
@@ -204,6 +205,29 @@ test.describe("Mobile navigation", () => {
 
     await close.click();
     await expect(sheet).toBeHidden();
+  });
+
+  // Audit 18/12/2026: two identical number buttons and no Zalo at the foot of the menu.
+  test("the menu says what each number is for, offers Zalo, and lan can opens its page", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Mở menu" }).click();
+    const sheet = page.getByRole("dialog");
+    await expect(sheet).toBeVisible();
+
+    for (const { role, number } of HOTLINE_ROLES) {
+      await expect(sheet.locator(`a[href="tel:${number.replace(/\s/g, "")}"]`)).toContainText(role);
+    }
+    const zalo = sheet.getByRole("link", { name: "Chat Zalo", exact: true });
+    await expect(zalo).toHaveAttribute("href", ZALO_URL);
+    const b = (await zalo.boundingBox())!;
+    expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(MIN_TAP);
+
+    await expect(sheet.getByRole("link", { name: "Lan Can Cầu Thang Kính", exact: true })).toHaveAttribute(
+      "href",
+      "/lan-can-nhom-kinh-can-tho"
+    );
   });
 
   test("the sticky call bar keeps all three actions thumb-sized", async ({

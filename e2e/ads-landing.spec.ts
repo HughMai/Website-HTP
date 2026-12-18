@@ -476,33 +476,77 @@ test.describe("Site landing pages", () => {
     });
   }
 
-  test("past the hero card, the Zalo field bar takes over from the call bar", async ({ page }) => {
-    await page.goto("/cua-cuon-can-tho");
-    const callBar = page.locator('[data-track="sticky_bar"]');
-    const zaloBar = page.locator('[data-track="sticky_zalo"]');
-    await expect(callBar).toBeVisible();
-    await expect(zaloBar).toHaveAttribute("aria-hidden", "true");
-
-    await page.evaluate(() => {
-      const card = document.querySelector("[data-zalo-card]")!;
-      window.scrollTo(0, card.getBoundingClientRect().bottom + window.scrollY + 200);
-    });
-    await expect(zaloBar).not.toHaveAttribute("aria-hidden", "true");
-    await expect(zaloBar.getByPlaceholder("Số Zalo anh/chị")).toBeInViewport();
-    await expect(zaloBar.locator('a[href^="tel:"]')).toBeInViewport();
-    await expect(callBar).toBeHidden();
-
-    // Back up to the card: the bar gets out of the way again.
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(zaloBar).toHaveAttribute("aria-hidden", "true");
-    await expect(callBar).toBeVisible();
-  });
-
   test("the repair page stays call-first: no form in its hero", async ({ page }) => {
     await page.goto("/sua-chua-cua-cuon-can-tho");
     const hero = page.locator("section", { has: page.locator("h1") }).first();
     await expect(hero.locator("form")).toHaveCount(0);
     await expect(hero.locator('a[href^="tel:"]').first()).toBeVisible();
+  });
+});
+
+// The phone's bottom bar on the site's own pages, at CLAUDE.md's phone size. Past the hero's
+// Zalo card the bar used to swap Gọi · Chat Zalo · Bản đồ for a number field that could not
+// be closed (audit 18/12/2026). Now the three stay, and "Nhận giá" opens the field above them.
+test.describe("Site landing pages: the bottom bar on a 390×844 phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("past the hero card, call, Zalo and map stay in the bar; Nhận giá opens the field, X closes it", async ({
+    page,
+  }) => {
+    await page.goto("/cua-cuon-can-tho");
+    const callBar = page.locator('[data-track="sticky_bar"]');
+    const field = page.locator('[data-track="sticky_zalo"]');
+    await expect(callBar).toBeVisible();
+    await expect(field).toBeHidden();
+
+    await page.evaluate(() => {
+      const card = document.querySelector("[data-zalo-card]")!;
+      window.scrollTo(0, card.getBoundingClientRect().bottom + window.scrollY + 200);
+    });
+    await expect(callBar.locator('a[href^="tel:"]')).toBeInViewport();
+    await expect(callBar.locator('a[href*="zalo.me"]')).toBeInViewport();
+    await expect(callBar.locator('a[href*="google.com/maps"]')).toBeInViewport();
+    // Nothing pops up by itself.
+    await expect(field).toBeHidden();
+
+    const open = callBar.getByRole("button", { name: "Nhận giá" });
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await open.click();
+    await expect(open).toHaveAttribute("aria-expanded", "true");
+    const input = field.getByPlaceholder("Số Zalo anh/chị");
+    await expect(input).toBeInViewport();
+    await expect(input).toBeFocused();
+    // Above the bar, never over it: Zalo and the map are still one tap away.
+    await expect
+      .poll(async () => {
+        const f = (await field.boundingBox())!;
+        const b = (await callBar.boundingBox())!;
+        return f.y + f.height - b.y;
+      })
+      .toBeLessThanOrEqual(1);
+    await expect(callBar.locator('a[href*="zalo.me"]')).toBeInViewport();
+    await expect(callBar.locator('a[href*="google.com/maps"]')).toBeInViewport();
+
+    // Closable before sending.
+    await field.getByRole("button", { name: "Đóng" }).click();
+    await expect(field).toBeHidden();
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await expect(callBar).toBeVisible();
+  });
+
+  test("at the end of the page the bar sits right under the footer, never over it", async ({ page }) => {
+    await page.goto("/cua-cuon-can-tho");
+    const footer = page.locator("footer").last();
+    const bar = page.locator('[data-track="sticky_bar"]');
+    // The room under the footer is the bar's measured height, not a guess.
+    const gap = async () => {
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      const f = (await footer.boundingBox())!;
+      const b = (await bar.boundingBox())!;
+      return b.y - (f.y + f.height);
+    };
+    await expect.poll(gap).toBeLessThanOrEqual(1.5);
+    expect(await gap()).toBeGreaterThanOrEqual(-0.5);
   });
 });
 

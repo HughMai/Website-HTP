@@ -91,7 +91,8 @@ test.describe("/san-pham on a phone", () => {
   });
 });
 
-// The Sản Phẩm menu sends lan can to its photos on /san-pham; the homepage must too (24/11/2026).
+// The homepage sends lan can to its photos on /san-pham (Hughie, 24/11/2026). The Sản Phẩm menu
+// has opened /lan-can-nhom-kinh-can-tho instead since 18/12/2026 (lib/site-data.ts).
 test("the homepage's lan can links open the lan can photos on /san-pham", async ({ page }) => {
   await page.goto("/");
   const main = page.locator("main");

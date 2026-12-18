@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
  * the visitor leaves a Zalo number, the CRM's Zalo bot sends the catalog to it, and the
  * family is pinged to call. Under the button: the Google rating and one real review
  * sentence, because that is where the visitor hesitates. Once the card scrolls away,
- * the same field follows the visitor as a bar at the bottom of the screen (ZaloStickyBar).
+ * the same field stays at hand at the bottom of the screen (ZaloStickyBar): on a phone,
+ * behind "Nhận giá" in the call bar; on the ad pages, as a bar of its own.
  *
  * Used in the hero of the ad pages (/lp/*), the product and district pages, and the
  * price pages. `source` tags the lead in the CRM, so make it say which page and spot;
@@ -33,7 +34,7 @@ export function ZaloQuoteCard({
   form?: LpForm;
   /** Risk reversals ticked directly under the button (the ad pages). */
   checks?: string[];
-  /** Also pin the field to the bottom of the screen once this card scrolls away. */
+  /** Also keep the field at the bottom of the screen once this card scrolls away. */
   sticky?: boolean;
   className?: string;
 }) {
@@ -64,7 +65,12 @@ export function ZaloQuoteCard({
         <ProofLine proof={proof} tone="light" className="mt-4 border-t border-brand/10 pt-3" />
       </section>
       {sticky && (
-        <ZaloStickyBar source={`${source.replace(/ · đầu trang$/, "")} · thanh dưới`} watch="[data-zalo-card]" />
+        <ZaloStickyBar
+          source={`${source.replace(/ · đầu trang$/, "")} · thanh dưới`}
+          watch="[data-zalo-card]"
+          title={form.title}
+          note={form.note}
+        />
       )}
     </>
   );
