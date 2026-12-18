@@ -88,8 +88,8 @@ export function CongTrinhShowcase() {
           {items.map((p, i) => (
             <motion.article
               key={p.slug}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 14 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
               className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-brand/10 transition-shadow hover:shadow-lg"

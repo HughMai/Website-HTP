@@ -11,10 +11,11 @@ const container = {
   },
 };
 
+// Only Y moves, as in Hero: an opacity-0 start left this block blank until JavaScript ran and
+// the observer fired (audit 18/12/2026, C4), and blank for good when it never did.
 const item = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 24 },
   visible: {
-    opacity: 1,
     y: 0,
     transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },

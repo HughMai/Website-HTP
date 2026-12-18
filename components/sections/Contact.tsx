@@ -46,10 +46,10 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
+// Only Y moves, as in Hero: the form is on screen before JavaScript runs.
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 24 },
   visible: (i: number = 0) => ({
-    opacity: 1,
     y: 0,
     transition: { duration: 0.55, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] },
   }),

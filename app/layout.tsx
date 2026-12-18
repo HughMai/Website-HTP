@@ -232,12 +232,10 @@ export default function RootLayout({
       <head>
         {/* Dark background so the first paint never flashes white behind the navy hero. */}
         <style dangerouslySetInnerHTML={{ __html: `html{background:#080b16}` }} />
-        {/* Undo framer-motion's SSR'd hidden state: About/Process/Testimonials/Liên hệ
-            animate in on scroll, so without JS their content is real, present in the
-            DOM, and permanently invisible. */}
-        <noscript>
-          <style dangerouslySetInnerHTML={{ __html: `#gioi-thieu *,#quy-trinh *,#danh-gia *,#lien-he *{opacity:1!important;transform:none!important}` }} />
-        </noscript>
+        {/* No <noscript> override for the homepage sections: their scroll entrance only moves
+            them, so they are visible in the server HTML without JavaScript
+            (e2e/performance.spec.ts). The old override also forced their faint grid overlays to
+            full opacity. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

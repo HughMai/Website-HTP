@@ -171,8 +171,8 @@ export function Hero() {
 
           {/* ── Arch-framed product shots (the one visual idea borrowed) ── */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 28 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="hidden grid-cols-2 gap-4 lg:grid"
             aria-hidden
@@ -206,8 +206,8 @@ export function Hero() {
 
         {/* Quick jump into the catalog — mirrors Mitadoor's category entry points */}
         <motion.nav
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-12 flex flex-wrap gap-2 border-t border-white/10 pt-6"
           aria-label="Danh mục sản phẩm nhanh"

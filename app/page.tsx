@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 // Server-side only — reading the length here keeps the 95KB project library
@@ -33,7 +34,7 @@ const ShopStory = dynamic(() => import("@/components/lp/ShopStory").then((m) => 
 
 export default function HomePage() {
   return (
-    <>
+    <MotionProvider>
       <div id="page-root">
       <Navbar overBrandBand />
       <main id="main">
@@ -55,6 +56,6 @@ export default function HomePage() {
       </main>
       <Footer />
       </div>
-    </>
+    </MotionProvider>
   );
 }
