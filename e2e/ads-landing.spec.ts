@@ -542,14 +542,23 @@ test.describe("Site landing pages: the bottom bar on a 390×844 phone", () => {
     const footer = page.locator("footer").last();
     const bar = page.locator('[data-track="sticky_bar"]');
     // The room under the footer is the bar's measured height, not a guess.
+    // globals.css sets `scroll-behavior: smooth`, so a plain scrollTo animates and a
+    // box read straight after it is mid-scroll. Jump instantly, and wait for the gap
+    // to settle inside both bounds rather than accept the first small reading.
     const gap = async () => {
-      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.evaluate(() =>
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+      );
       const f = (await footer.boundingBox())!;
       const b = (await bar.boundingBox())!;
       return b.y - (f.y + f.height);
     };
-    await expect.poll(gap).toBeLessThanOrEqual(1.5);
-    expect(await gap()).toBeGreaterThanOrEqual(-0.5);
+    await expect
+      .poll(async () => {
+        const g = await gap();
+        return g >= -0.5 && g <= 1.5 ? "ok" : g;
+      })
+      .toBe("ok");
   });
 });
 
