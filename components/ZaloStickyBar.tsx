@@ -9,7 +9,7 @@ import { CheckCircle2, Loader2, MessageCircle, Phone, Send, X } from "lucide-rea
 import { leadSchema, type LeadInput, type LeadValues } from "@/components/LeadForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { LEAD_SENT_EVENT, LeadHoneypot, LeadTurnstile, useLeadSubmit } from "@/hooks/useLeadSubmit";
+import { LEAD_SENT_EVENT, LeadHoneypot, useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { SITE, ZALO_URL } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +28,10 @@ import { cn } from "@/lib/utils";
 export function ZaloStickyBar({ source, watch }: { source: string; watch: string }) {
   const hotline = SITE.hotlines[0];
   const tel = `tel:${hotline.replace(/\s/g, "")}`;
-  const { status, errorMessage, isSubmitting, submit, dismissError, honeypotRef, turnstile } =
+  // No Turnstile widget here: a check box popping up in a bar at the bottom of a phone
+  // screen costs leads. Leads from the bar go out without a token and arrive flagged as
+  // unverified (audit 18/12/2026).
+  const { status, errorMessage, isSubmitting, submit, dismissError, honeypotRef } =
     useLeadSubmit(source);
 
   const barRef = React.useRef<HTMLDivElement>(null);
@@ -229,7 +232,6 @@ export function ZaloStickyBar({ source, watch }: { source: string; watch: string
               Nhận giá
             </Button>
           </div>
-          <LeadTurnstile turnstile={turnstile} className="mt-2" />
         </form>
       )}
     </div>,
