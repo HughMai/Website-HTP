@@ -5,6 +5,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { CallForPrice, PriceGate } from "@/components/PriceGate";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { PRICE_FORM } from "@/lib/lp-data";
 import { Button } from "@/components/ui/button";
 import { SITE, ZALO_URL } from "@/lib/site-data";
 
@@ -148,7 +149,7 @@ const steps = [
   {
     num: "01",
     title: "Gọi hoặc nhắn tin báo sự cố",
-    desc: "Mô tả triệu chứng — kỹ thuật viên tư vấn sơ bộ qua điện thoại và ước tính chi phí ngay lập tức.",
+    desc: "Mô tả triệu chứng hoặc gửi ảnh cửa qua Zalo — kỹ thuật viên tư vấn sơ bộ và ước tính chi phí trong giờ làm việc.",
   },
   {
     num: "02",
@@ -347,8 +348,8 @@ export default function SuaChuaCuaCanTho() {
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-balance text-base text-white/80 md:text-lg">
-              Motor cháy lúc tối, cửa kẹt buổi sáng không mở được, kính vỡ cần thay gấp
-              — Hưng Thành Phát có mặt trong ngày. Báo giá trước khi sửa, sửa xong mới thanh toán.
+              Motor cháy, cửa kẹt không mở được, kính vỡ cần thay — Hưng Thành Phát có mặt trong
+              ngày, trong giờ làm việc. Báo giá trước khi sửa, sửa xong mới thanh toán.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a href={`tel:${SITE.hotlines[0].replace(/\s/g, "")}`}>
@@ -523,6 +524,7 @@ export default function SuaChuaCuaCanTho() {
           title="Cửa bị sự cố? Cần thợ kiểm tra ngay?"
           subtitle="Gửi số Zalo hoặc gọi hotline — thợ kỹ thuật tư vấn bắt bệnh và báo giá trước khi sửa."
           paymentLine="Báo giá trước khi sửa, sửa xong mới thanh toán"
+          form={PRICE_FORM}
         />
 
         {/* FAQ */}

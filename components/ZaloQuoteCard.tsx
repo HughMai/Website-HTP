@@ -1,13 +1,14 @@
 import { LeadForm } from "@/components/LeadForm";
 import { Checks, ProofLine } from "@/components/lp/Proof";
 import { ZaloStickyBar } from "@/components/ZaloStickyBar";
-import { INSTALL_FORM, INSTALL_PROOF, type LpForm, type LpProof } from "@/lib/lp-data";
+import { INSTALL_PROOF, LP_FORM, type LpForm, type LpProof } from "@/lib/lp-data";
 import { cn } from "@/lib/utils";
 
 /**
- * "Ghi số Zalo để nhận báo giá ngay lập tức" as a white card, for the top of a page:
- * the visitor leaves a Zalo number, the CRM's Zalo bot sends the catalog to it, and the
- * family is pinged to call. Under the button: the Google rating and one real review
+ * The Zalo-number form as a white card, for the top of a page ("Ghi số Zalo, 30 phút có
+ * giá trọn gói cho cửa nhà mình" unless the page passes another LpForm): the visitor
+ * leaves a Zalo number, the CRM's Zalo bot sends the catalog to it, and the family is
+ * pinged to call. Under the button: the Google rating and one real review
  * sentence, because that is where the visitor hesitates. Once the card scrolls away,
  * the same field stays at hand at the bottom of the screen (ZaloStickyBar): on a phone,
  * behind "Nhận giá" in the call bar; on the ad pages, as a bar of its own.
@@ -21,7 +22,7 @@ export function ZaloQuoteCard({
   id,
   track = "hero_form",
   proof = INSTALL_PROOF,
-  form = INSTALL_FORM,
+  form = LP_FORM,
   checks,
   sticky = true,
   className,
@@ -30,7 +31,7 @@ export function ZaloQuoteCard({
   id?: string;
   track?: string;
   proof?: LpProof;
-  /** Title and button label. The price ad pages say "bảng giá" instead of "báo giá". */
+  /** Title, note, button label and after-hours line. The price pages pass PRICE_FORM. */
   form?: LpForm;
   /** Risk reversals ticked directly under the button (the ad pages). */
   checks?: string[];
@@ -59,6 +60,7 @@ export function ZaloQuoteCard({
           source={source}
           tone="light"
           submitLabel={form.submitLabel}
+          afterHoursNote={form.afterHours}
           className="mt-3"
           belowButton={checks && <Checks items={checks} tone="light" className="mt-3" />}
         />
@@ -70,6 +72,7 @@ export function ZaloQuoteCard({
           watch="[data-zalo-card]"
           title={form.title}
           note={form.note}
+          afterHoursNote={form.afterHours}
         />
       )}
     </>

@@ -449,20 +449,21 @@ test.describe("Gated prices", () => {
 test.describe("Site landing pages", () => {
   test.use({ viewport: PHONE, isMobile: true, hasTouch: true });
 
-  // The card's title per page. Since 16/11/2026 the product pages carry the 14/11 offer: the
-  // 30-minute total on the install pages, the price list on phụ kiện (a motor is priced after
-  // the door is weighed). The other pages keep the site-wide form (lib/lp-data.ts INSTALL_FORM).
+  // The card's title per page. One set of promises since 18/12/2026 (lib/lp-data.ts): the
+  // 30-minute total in working hours wherever the form asks for a price for the visitor's own
+  // door (LP_FORM), the price list in 1–2 minutes on the price pages and phụ kiện, where a motor
+  // is priced after the door is weighed (PRICE_FORM). The "ngay lập tức" form is gone.
   const IN_30 = "Ghi số Zalo, 30 phút có giá trọn gói cho cửa nhà mình";
-  const SITE_WIDE = "Ghi số Zalo để nhận báo giá ngay lập tức";
+  const PRICE_LIST = "Ghi số Zalo, nhận bảng giá đầy đủ trong 1–2 phút";
   const WITH_CARD: [string, string][] = [
     ["/cua-cuon-can-tho", IN_30],
     ["/cua-keo-can-tho", IN_30],
     ["/cua-nhom-kinh-can-tho", IN_30],
-    ["/cua-cuon-ninh-kieu", SITE_WIDE],
-    ["/lap-dat-cua-cuon-can-tho", SITE_WIDE],
-    ["/phu-kien-cua-cuon-can-tho", "Ghi số Zalo, nhận bảng giá đầy đủ trong 1–2 phút"],
-    ["/bang-gia-cua-keo-can-tho", SITE_WIDE],
-    ["/bao-gia-cua-cuon-can-tho", SITE_WIDE],
+    ["/cua-cuon-ninh-kieu", IN_30],
+    ["/lap-dat-cua-cuon-can-tho", IN_30],
+    ["/phu-kien-cua-cuon-can-tho", PRICE_LIST],
+    ["/bang-gia-cua-keo-can-tho", PRICE_LIST],
+    ["/bao-gia-cua-cuon-can-tho", PRICE_LIST],
   ];
   for (const [path, title] of WITH_CARD) {
     test(`${path}: the Zalo card is in the hero, and the new logo is in the navbar`, async ({ page }) => {
@@ -473,6 +474,8 @@ test.describe("Site landing pages", () => {
       await expect(page.locator('img[src*="logo-htp-door"]').first()).toBeVisible();
       // The one-line privacy notice is back under every Zalo form (Hughie, 14/11/2026).
       await expect(hero).toContainText("Gửi số là đồng ý nhận báo giá qua Zalo");
+      // No other response time anywhere on the page, the bottom bar's field included.
+      await expect(page.locator("body")).not.toContainText(/ngay lập tức|gọi lại trong (15|ít) phút/i);
     });
   }
 

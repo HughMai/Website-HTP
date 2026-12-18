@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, MessageCircle, Phone, Send, X } from "lucide-react";
 
+import { AfterHoursNote } from "@/components/AfterHoursNote";
 import { leadSchema, type LeadInput, type LeadValues } from "@/components/LeadForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -50,12 +51,15 @@ export function ZaloStickyBar({
   watch,
   title,
   note,
+  afterHoursNote,
 }: {
   source: string;
   watch: string;
   /** The card's title and note, repeated at the top of the field. */
   title?: string;
   note?: string;
+  /** The card's after-hours line, under the field while the phones are closed. */
+  afterHoursNote?: string;
 }) {
   const hotline = SITE.hotlines[0];
   const tel = `tel:${hotline.replace(/\s/g, "")}`;
@@ -319,6 +323,7 @@ export function ZaloStickyBar({
               </a>
               .
             </p>
+            {afterHoursNote && <AfterHoursNote text={afterHoursNote} className="mt-1 text-amber-800" />}
             {/* The bot can't find about half of the numbers on Zalo; the customer opening the chat always works. */}
             <a
               href={ZALO_URL}
@@ -369,6 +374,7 @@ export function ZaloStickyBar({
             {field}
             {sendButton}
           </div>
+          {afterHoursNote && <AfterHoursNote text={afterHoursNote} className="mt-2 text-amber-800" />}
           {/* The one-line privacy notice that sits under every Zalo form (Hughie, 14/11/2026). */}
           <p className="mt-2 text-sm leading-snug text-slate-500">
             Gửi số là đồng ý nhận báo giá qua Zalo ·{" "}

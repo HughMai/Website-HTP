@@ -63,8 +63,8 @@ const localHighlights = [
   },
   {
     icon: Wrench,
-    title: "Sửa chữa khẩn cấp tại trung tâm",
-    desc: "Cửa hỏng giữa giờ kinh doanh? Đội kỹ thuật hỗ trợ khẩn cấp tại toàn bộ Ninh Kiều — ưu tiên xử lý nhanh để bạn không mất doanh thu.",
+    title: "Cửa hỏng? Gửi ảnh qua Zalo",
+    desc: "Chụp ảnh cửa hỏng gửi qua Zalo — trong giờ làm việc, chúng tôi trả lời và hẹn lịch sửa tại Ninh Kiều.",
   },
   {
     icon: Trophy,

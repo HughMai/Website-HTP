@@ -4,6 +4,7 @@ import * as React from "react";
 import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import { MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { useAfterHours } from "@/hooks/useAfterHours";
 import {
   QUOTE_OPENER_ID,
   QUOTE_PANEL_ID,
@@ -23,6 +24,11 @@ import { cn } from "@/lib/utils";
  * On a page with the Zalo card (ZaloQuoteCard), a fourth button, "Nhận giá", opens
  * the card's field just above this bar (ZaloStickyBar), until a lead is in. The bar
  * itself never steps aside (audit 18/12/2026).
+ *
+ * While the phones are closed (SITE.phoneCloses to SITE.phoneOpens, Cần Thơ time) the
+ * call button says when someone answers instead of "Gọi ngay", and Zalo, which takes a
+ * message at any hour, becomes the filled button. The clock is read in the browser after
+ * hydration; until then the call label names no time.
  */
 export function StickyCallBar() {
   const primaryHotline = SITE.hotlines[0];
@@ -30,6 +36,7 @@ export function StickyCallBar() {
   // which repeats that page's one ask and has no map button sending a paid visitor away.
   const shown = hasCallBar(usePathname());
   const { ready, open } = useQuotePanel();
+  const afterHours = useAfterHours();
   const barRef = React.useRef<HTMLDivElement>(null);
 
   // The bar's real height, for the room kept under the page (the spacer below) and for
@@ -71,19 +78,25 @@ export function StickyCallBar() {
           <a
             href={`tel:${primaryHotline.replace(/\s/g, "")}`}
             className={cell}
-            aria-label={`Gọi hotline ${primaryHotline}`}
+            aria-label={
+              afterHours
+                ? `Gọi hotline ${primaryHotline}, nghe máy từ ${SITE.phoneOpens}`
+                : `Gọi hotline ${primaryHotline}`
+            }
           >
             <Phone className="h-5 w-5 text-red-500" aria-hidden />
-            <span className="text-xs font-bold">Gọi ngay</span>
+            <span className="text-xs font-bold">
+              {afterHours === null ? "Gọi điện" : afterHours ? `Gọi từ ${SITE.phoneOpens}` : "Gọi ngay"}
+            </span>
           </a>
           <a
             href={ZALO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={cell}
+            className={cn(cell, afterHours && "bg-[#0068FF] text-white active:bg-[#0057D6]")}
             aria-label="Nhắn tin qua Zalo"
           >
-            <MessageCircle className="h-5 w-5 text-[#0068FF]" aria-hidden />
+            <MessageCircle className={cn("h-5 w-5", afterHours ? "text-white" : "text-[#0068FF]")} aria-hidden />
             <span className="text-xs font-bold">Chat Zalo</span>
           </a>
           {/* Google Maps listing, not a directions deep link — it opens the

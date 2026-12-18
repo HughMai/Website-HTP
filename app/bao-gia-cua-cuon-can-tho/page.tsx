@@ -3,6 +3,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { ClosingBand } from "@/components/bang-gia/ClosingBand";
 import { ZaloQuoteCard } from "@/components/ZaloQuoteCard";
+import { PRICE_FORM } from "@/lib/lp-data";
 import { FaqCards } from "@/components/bang-gia/FaqCards";
 import { NanCatalogue } from "@/components/bang-gia/NanCatalogue";
 import { toNanCardModel } from "@/components/bang-gia/NanCard";
@@ -220,7 +221,7 @@ export default function BaoGiaCuaCuonCanTho() {
               { href: "/bang-gia-cua-nhom-kinh-can-tho", label: "Nhôm kính" },
             ]}
           />
-          <ZaloQuoteCard source="Báo giá cửa cuốn · đầu trang" className="mt-8 max-w-md" />
+          <ZaloQuoteCard source="Báo giá cửa cuốn · đầu trang" form={PRICE_FORM} className="mt-8 max-w-md" />
           <HeroActions className="mt-5" />
         </PriceHero>
 

@@ -59,12 +59,12 @@ const localHighlights = [
   {
     icon: Zap,
     title: "Hỗ trợ nhanh — không để dây chuyền đứng",
-    desc: "Cửa xưởng hỏng là dây chuyền sản xuất đứng. Đội kỹ thuật ưu tiên xử lý khẩn cấp tại Ô Môn — phản hồi nhanh nhất có thể để khôi phục hoạt động.",
+    desc: "Cửa xưởng hỏng là dây chuyền sản xuất đứng. Chụp ảnh cửa gửi qua Zalo — trong giờ làm việc, chúng tôi trả lời và ưu tiên hẹn lịch sửa tại Ô Môn.",
   },
   {
     icon: Wrench,
-    title: "Lắp đặt ngoài giờ sản xuất",
-    desc: "Để không gián đoạn hoạt động nhà máy, chúng tôi linh hoạt lắp đặt vào ca đêm, cuối tuần hoặc ngày nghỉ — theo lịch phù hợp với kế hoạch sản xuất của bạn.",
+    title: "Lắp đặt theo lịch sản xuất",
+    desc: "Để không gián đoạn hoạt động nhà máy, chúng tôi hẹn lịch lắp đặt phù hợp với kế hoạch sản xuất của bạn, kể cả cuối tuần — trong giờ làm việc.",
   },
   {
     icon: Trophy,

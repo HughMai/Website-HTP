@@ -181,7 +181,7 @@ export default function SanPhamPage() {
           </div>
         </section>
 
-        {/* The default subtitle ("gửi số điện thoại, thợ gọi lại") predates the Zalo flow. */}
+        {/* Its own title and subtitle: a visitor here is still choosing a door line. */}
         <CtaBand
           source="Trang sản phẩm"
           title="Chưa biết chọn dòng cửa nào?"

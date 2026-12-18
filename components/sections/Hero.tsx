@@ -7,6 +7,7 @@ import { BadgeCheck, Hammer, Phone, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/LeadForm";
 import { HomeBrandBand } from "@/components/sections/HomeBrandBand";
+import type { LpForm } from "@/lib/lp-data";
 import { SITE, ZALO_URL } from "@/lib/site-data";
 
 const fadeUp = {
@@ -41,7 +42,8 @@ const heroShots = [
   },
 ];
 
-export function Hero() {
+/** `form`: lib/lp-data.ts LP_FORM, passed in by the page so lp-data stays out of the browser bundle. */
+export function Hero({ form }: { form: LpForm }) {
   const primaryHotline = SITE.hotlines[0];
 
   // The brand band opens the page (Hughie, 14/11/2026), so the hero no longer sits under the
@@ -114,11 +116,14 @@ export function Hero() {
             <motion.div variants={fadeUp} custom={3} className="mt-7">
               {/* The ad pages' offer (Hughie, 14/11/2026): the catalog arrives at once, and
                   Hughie sends the total for their door himself within 30 minutes in working
-                  hours. */}
-              <p className="mb-2 text-sm font-semibold text-white">
-                Ghi số Zalo, 30 phút có giá trọn gói cho cửa nhà mình:
-              </p>
-              <LeadForm source="Hero trang chủ" tone="dark" submitLabel="Nhận giá trọn gói" />
+                  hours. The line under the form carries the hours, so form.note isn't repeated. */}
+              <p className="mb-2 text-sm font-semibold text-white">{form.title}:</p>
+              <LeadForm
+                source="Hero trang chủ"
+                tone="dark"
+                submitLabel={form.submitLabel}
+                afterHoursNote={form.afterHours}
+              />
               <p className="mt-2 text-sm text-white/55">
                 Nghe máy {SITE.phoneHours}. Hoặc gọi thẳng {primaryHotline} — miễn phí tư vấn, không ép chốt.
               </p>

@@ -1,3 +1,9 @@
+// When someone answers the phones, every day of the week (Hughie, 14/11/2026). The
+// after-hours notes under the quote forms and the call bar's label read these two,
+// so changing them here moves every one of those lines with them.
+const PHONE_OPENS = "7:30";
+const PHONE_CLOSES = "17:30";
+
 export const SITE = {
   brand: "Hưng Thành Phát Door",
   // Registered name as it appears on the Võ Văn Kiệt storefront signage. Emitted as
@@ -18,7 +24,9 @@ export const SITE = {
   workingHours: "08:00 - 17:30 (Thứ 2 - Thứ 7)",
   // When someone answers the phones (Hughie, 14/11/2026). The shop's opening hours,
   // which also feed the JSON-LD, stay in workingHours until they change too.
-  phoneHours: "7:30–17:30 mỗi ngày",
+  phoneOpens: PHONE_OPENS,
+  phoneCloses: PHONE_CLOSES,
+  phoneHours: `${PHONE_OPENS}–${PHONE_CLOSES} mỗi ngày`,
   // The line under the logo on the ad pages (Hughie, 14/11/2026); 2005 → 2026 is 21 năm.
   // Non-breaking spaces keep "20 năm", "tin tưởng" and "miền Tây" on one line.
   trustLine: "Hơn 20 năm được tin tưởng khắp miền Tây",

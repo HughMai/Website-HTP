@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Phone } from "lucide-react";
 
 import { LeadForm } from "@/components/LeadForm";
+import type { LpForm } from "@/lib/lp-data";
 import { SITE } from "@/lib/site-data";
 
 // ─── Animation ────────────────────────────────────────────────────────────────
@@ -20,7 +21,8 @@ const fadeUp = {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function QuoteAndContact() {
+/** `form`: lib/lp-data.ts LP_FORM, passed in by the page so lp-data stays out of the browser bundle. */
+export function QuoteAndContact({ form }: { form: LpForm }) {
   return (
     <section
       id="lien-he"
@@ -55,7 +57,7 @@ export function QuoteAndContact() {
             id="contact-heading"
             className="mt-3 text-balance text-2xl font-semibold tracking-tight text-white md:text-3xl"
           >
-            Để lại số — chúng tôi gọi lại trong 15 phút.
+            {form.title}
           </h2>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             {SITE.hotlines.map((hotline) => (
@@ -84,14 +86,13 @@ export function QuoteAndContact() {
           <div className="rounded-2xl bg-white text-brand shadow-2xl">
             <div className="p-6 md:p-8">
               <h3 className="text-xl font-semibold text-brand">Yêu cầu báo giá miễn phí</h3>
-              <p className="mt-1 text-sm text-brand/65">
-                Ghi số Zalo để nhận báo giá &amp; catalog ngay lập tức:
-              </p>
+              {form.note && <p className="mt-1 text-sm text-brand/65">{form.note}</p>}
               <div className="mt-5">
                 <LeadForm
                   source="Form báo giá chân trang chủ"
                   tone="light"
-                  submitLabel="Nhận báo giá"
+                  submitLabel={form.submitLabel}
+                  afterHoursNote={form.afterHours}
                 />
               </div>
             </div>
