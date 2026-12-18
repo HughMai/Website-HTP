@@ -231,10 +231,13 @@
   }
 }
 
-/* Printing never fires the scroll observers that reveal these sections, so a
-   printed or PDF'd page loses their content entirely. Force them visible. */
+/* Printing never fires the scroll observers that move these into place, so print them where
+   they end up. The homepage sections only slide (no opacity), so they need no opacity override. */
 @media print {
-  #gioi-thieu *, #quy-trinh *, #danh-gia *, #lien-he *, [data-rise][data-rise-hidden] {
+  #gioi-thieu *, #quy-trinh *, #danh-gia *, #lien-he * {
+    transform: none !important;
+  }
+  [data-rise][data-rise-hidden] {
     opacity: 1 !important;
     transform: none !important;
   }

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import type { CongTrinh } from "@/lib/cong-trinh";
+import { photoSources } from "@/lib/image-thumbs";
 
 export function CongTrinhCard({ p }: { p: CongTrinh }) {
   const meta = [p.location, p.date].filter(Boolean).join(" · ");
@@ -10,10 +11,9 @@ export function CongTrinhCard({ p }: { p: CongTrinh }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-[0_10px_40px_-24px_rgba(10,37,64,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_-22px_rgba(10,37,64,0.4)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-brand-50">
-        <Image
-          src={p.cover}
+        <ResponsiveImage
+          photo={photoSources(p.cover)}
           alt={p.title}
-          fill
           sizes="(min-width:1024px) 360px, (min-width:640px) 45vw, 92vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />

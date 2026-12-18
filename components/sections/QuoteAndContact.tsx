@@ -9,10 +9,10 @@ import { SITE } from "@/lib/site-data";
 
 // ─── Animation ────────────────────────────────────────────────────────────────
 
+// Only Y moves, as in Hero: the form is on screen before JavaScript runs (audit 18/12/2026, C4).
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 24 },
   visible: (i: number = 0) => ({
-    opacity: 1,
     y: 0,
     transition: { duration: 0.55, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] },
   }),

@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { BadgeCheck, MapPin } from "lucide-react";
 import { H2 } from "@/components/bang-gia/parts";
 import { Stars } from "@/components/lp/Proof";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { photoSources } from "@/lib/image-thumbs";
 import { SHOP_QUOTE } from "@/lib/lp-data";
 import { SITE } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
@@ -32,13 +33,14 @@ export function ShopStory({ story = true }: { story?: boolean } = {}) {
     <section className="bg-brand py-12 text-white md:py-16" aria-labelledby="lp-cua-hang">
       <div className="container grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
         {/* Phones: a wide crop from the top, so the signboard fills the frame instead of a
-            quarter of it. Beside the text on desktop: the whole front, sign to shutters. */}
+            quarter of it. Beside the text on desktop: the whole front, sign to shutters.
+            Phones get an 800px copy at most; from 768px the original is offered too. */}
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white/5 lg:aspect-[6/5]">
-          <Image
-            src="/cua-hang-bang-hieu.jpg"
+          <ResponsiveImage
+            photo={photoSources("/cua-hang-bang-hieu.jpg")}
             alt={`Bảng hiệu cửa hàng ${SHOP_NAME}, đại lý ủy quyền Mitadoor, trên đường Võ Văn Kiệt, Bình Thủy, Cần Thơ`}
-            fill
-            sizes="(min-width: 1024px) 45vw, 100vw"
+            sizes="100vw"
+            wide={{ media: "(min-width: 768px)", sizes: "(min-width: 1024px) 45vw, 100vw" }}
             className="object-cover object-top"
           />
         </div>

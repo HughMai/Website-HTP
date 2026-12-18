@@ -61,9 +61,10 @@ function ReviewCard({ name, initial, color, date, stars, body }: Review) {
   );
 }
 
+// Only Y moves, as in Hero: content never waits for JavaScript to become visible.
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { y: 20 },
+  visible: { y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 };
 
 export function Testimonials() {

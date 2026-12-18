@@ -1,11 +1,11 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { photoSources } from "@/lib/image-thumbs";
 import { GALLERY_IMAGES } from "@/lib/site-data";
 
+// A server component: the strip moves by CSS alone (animate-marquee), and the photos' srcsets
+// come from lib/image-thumbs.ts, whose list stays out of the browser's bundle this way.
 const tiles = [...GALLERY_IMAGES, ...GALLERY_IMAGES];
 
 export function Gallery({
@@ -46,7 +46,7 @@ export function Gallery({
         className="relative mt-12 overflow-hidden mask-fade-x pause-on-hover"
         aria-label="Bộ sưu tập hình ảnh công trình thực tế"
       >
-        <motion.div
+        <div
           className="flex w-max gap-5 animate-marquee will-change-transform"
           aria-hidden
         >
@@ -55,10 +55,9 @@ export function Gallery({
               key={`${t.label}-${i}`}
               className="group relative h-56 w-80 shrink-0 overflow-hidden rounded-2xl border border-brand/10 shadow-[0_10px_40px_-22px_rgba(10,37,64,0.35)] md:h-64 md:w-96"
             >
-              <Image
-                src={t.image}
+              <ResponsiveImage
+                photo={photoSources(t.image)}
                 alt={t.label}
-                fill
                 sizes="(min-width: 768px) 384px, 320px"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
@@ -67,7 +66,7 @@ export function Gallery({
               </figcaption>
             </figure>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* The homepage's only in-body path into the project library. */}

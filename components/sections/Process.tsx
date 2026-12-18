@@ -34,10 +34,10 @@ const steps = [
   },
 ];
 
+// Only Y moves, as in Hero: content never waits for JavaScript to become visible.
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 24 },
   visible: (i: number = 0) => ({
-    opacity: 1,
     y: 0,
     transition: { duration: 0.5, delay: 0.1 * i, ease: [0.22, 1, 0.36, 1] },
   }),
