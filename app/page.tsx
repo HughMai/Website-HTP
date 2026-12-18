@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { LP_FORM } from "@/lib/lp-data";
 // Server-side only — reading the length here keeps the 95KB project library
 // out of Gallery's client bundle.
 import { CONG_TRINH } from "@/lib/cong-trinh";
@@ -37,7 +38,7 @@ export default function HomePage() {
       <div id="page-root">
       <Navbar overBrandBand />
       <main id="main">
-        <Hero />
+        <Hero form={LP_FORM} />
         <About />
         <Products />
         <CtaBand source="Sau mục sản phẩm" />
@@ -47,11 +48,11 @@ export default function HomePage() {
         <ShopStory story={false} />
         <CtaBand
           title="Xem xong rồi — giờ cần con số cụ thể?"
-          subtitle="Để lại số điện thoại — thợ khảo sát gọi lại và báo giá chính xác theo công trình của bạn."
+          subtitle="Để lại số Zalo — báo giá chính xác theo công trình của bạn."
           source="Trước mục báo giá"
         />
         <ServiceAreas />
-        <QuoteAndContact />
+        <QuoteAndContact form={LP_FORM} />
       </main>
       <Footer />
       </div>

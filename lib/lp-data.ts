@@ -61,8 +61,12 @@ export type LpSlug =
 
 export type LpPhoto = { src: string; alt: string; caption: string };
 
-/** `note`: one short line under the title (what the promise depends on). */
-export type LpForm = { title: string; submitLabel: string; note?: string };
+/**
+ * `note`: one short line under the title (what the promise depends on). `afterHours`: a line
+ * under the form while the phones are closed (components/AfterHoursNote.tsx), on the site's
+ * own pages only.
+ */
+export type LpForm = { title: string; submitLabel: string; note?: string; afterHours?: string };
 
 /** One sentence from a real Google review, shown right under the ask. */
 export type LpProof = { quote: string; name: string };
@@ -200,15 +204,6 @@ const FAQ_LATE = {
   a: "Ngày lắp được ghi trong hợp đồng. Nếu bên em lắp trễ so với ngày đó, Hưng Thành Phát giảm 1% giá trị hợp đồng cho mỗi ngày trễ, tối đa 10%. Không tính những ngày mưa bão, thiên tai.",
 };
 
-// Every form on the site is now the one-field Zalo form (components/LeadForm.tsx):
-// the CRM's Zalo bot sends the catalog the moment the number arrives. Title and button
-// only (Hughie, 12/11/2026): the card is the first thing under the headline, and the
-// headline already says what happens. Also used by components/ZaloQuoteCard.tsx.
-export const INSTALL_FORM: LpForm = {
-  title: "Ghi số Zalo để nhận báo giá ngay lập tức",
-  submitLabel: "Nhận báo giá ngay",
-};
-
 // Under the form the fear is "leave my number and they'll hound me", so the quote
 // answers that, from a real customer. (A "we won't spam you" line was not used:
 // Aagaard's tests found that word lowered sign-ups even as a reassurance.)
@@ -222,24 +217,29 @@ export const SHOP_QUOTE = quote(
   "Biết đến Hưng Thành Phát Door qua người quen giới thiệu. Cửa hàng có tiếng ở Cần Thơ về cửa cuốn và cửa nhôm kính"
 );
 
-// The ad pages' form names the time the catalog takes to arrive (the Value Equation's
-// time delay: "trong 1–2 phút", from the success message the visitor sees next), where the
-// site-wide INSTALL_FORM above says "ngay lập tức". Both say why the number is wanted.
-// 14/11/2026: the form promises a price for the visitor's own door, not the catalog. Hughie
-// sends that total himself within 30 minutes in working hours (his sign-off, 14/11). The
-// catalog still arrives in 1–2 minutes; the 3 steps say so.
-// Exported for the /san-pham hero (16/11/2026), which uses this exact wording.
+// When the price comes for a number sent after closing (Hughie, 26/11/2026): an evening
+// visitor learns when, not just that it's after hours; 2 of the first 6 ad form leads came
+// after 17:30. The ad pages print it under the title at every hour (AD_FORM); the site's own
+// pages show it under the form only while the phones are closed (LP_FORM.afterHours).
+const AFTER_HOURS_NOTE = `Gửi sau ${SITE.phoneCloses}, 9 giờ sáng mai có giá`;
+
+// The one quote promise on every form that asks for a price for the visitor's own door: the
+// ad pages, the product, district and service pages, the homepage and the CTA bands (audit
+// 18/12/2026, approved by Sett; the site-wide "ngay lập tức" form is gone). Every form is the
+// one-field Zalo form (components/LeadForm.tsx). 14/11/2026: it promises a price for the
+// visitor's own door, not the catalog. Hughie sends that total himself within 30 minutes in
+// working hours (his sign-off, 14/11). The catalog the CRM's Zalo bot sends arrives in 1–2
+// minutes at any hour; that is PRICE_FORM's promise, and the 3 steps say so.
 export const LP_FORM: LpForm = {
   title: "Ghi số Zalo, 30 phút có giá trọn gói cho cửa nhà mình",
   submitLabel: "Nhận giá trọn gói",
   note: `Trong giờ làm việc, ${SITE.phoneHours}`,
+  afterHours: AFTER_HOURS_NOTE,
 };
 
-// The ad pages only (Hughie, 26/11/2026): an evening visitor learns when the price comes, not
-// just that it's after hours; 2 of the first 6 ad form leads came after 17:30. The organic
-// pages and /san-pham keep LP_FORM's working-hours line.
-// shortcut: "17:30" repeats the end of SITE.phoneHours by hand; change both if the hours change.
-const AD_FORM: LpForm = { ...LP_FORM, note: "Gửi sau 17:30, 9 giờ sáng mai có giá" };
+// The ad pages (Hughie, 26/11/2026): the after-hours line in place of the working-hours one,
+// at every hour, so nothing on them changes with the clock.
+const AD_FORM: LpForm = { ...LP_FORM, note: AFTER_HOURS_NOTE, afterHours: undefined };
 
 // Risk reversal directly under every ask ("put the guarantee under the button"): the three
 // ĐÚNG, each a promise the site already makes. "Cọc 30%, lắp xong mới trả" moved up into
@@ -318,7 +318,9 @@ const in30 = (what: string) => `Gửi thêm ${what}: trong 30 phút (giờ làm 
 // Zalo": the longer label squeezed the field on desktop until its placeholder was cut off,
 // and the title above it already says Zalo.
 // Also the /phu-kien-cua-cuon-can-tho hero (16/11/2026): a motor is priced after the door is
-// weighed, so that page promises the price list, not a 30-minute total.
+// weighed, so that page promises the price list, not a 30-minute total. Since 18/12/2026 also
+// the site's own price pages and the CTA bands on the repair and phụ kiện pages. The bot sends
+// it at any hour, so it has no after-hours line.
 export const PRICE_FORM: LpForm = {
   title: "Ghi số Zalo, nhận bảng giá đầy đủ trong 1–2 phút",
   submitLabel: "Nhận bảng giá",

@@ -78,7 +78,7 @@ const features = [
   {
     icon: Zap,
     title: "Thi công cuối tuần — không gián đoạn sản xuất",
-    desc: "Đội kỹ thuật thi công tối thứ 7 hoặc chủ nhật theo yêu cầu — xưởng bạn tiếp tục hoạt động bình thường, thứ 2 mở cửa mới.",
+    desc: "Đội kỹ thuật thi công thứ 7 hoặc chủ nhật theo yêu cầu, trong giờ làm việc — xưởng bạn tiếp tục hoạt động bình thường, thứ 2 mở cửa mới.",
   },
   {
     icon: Wrench,
@@ -112,7 +112,7 @@ const faqItems = [
   {
     question: "Bao lâu thì lắp xong cửa cuốn nhà xưởng?",
     answer:
-      "Cửa tiêu chuẩn (dưới 6m): 1 ngày thi công. Cửa khổ lớn (6–12m): 1–2 ngày. Thời gian gia công tại xưởng thêm 3–5 ngày. Có thể thi công ngoài giờ sản xuất theo yêu cầu.",
+      "Cửa tiêu chuẩn (dưới 6m): 1 ngày thi công. Cửa khổ lớn (6–12m): 1–2 ngày. Thời gian gia công tại xưởng thêm 3–5 ngày. Có thể hẹn thi công cuối tuần, trong giờ làm việc, để không gián đoạn sản xuất.",
   },
   {
     question: "Cửa cuốn nhà xưởng bảo hành bao lâu?",
@@ -178,7 +178,8 @@ export default function CuaCuonNhaXuongCanTho() {
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-balance text-base text-white/80 md:text-lg">
               Cửa hỏng giờ cao điểm — dây chuyền dừng — thiệt hại tính theo giờ. Hưng Thành Phát
-              thi công ngoài giờ sản xuất, khổ 3–12m, motor 500–1000kg, bình lưu điện dự phòng.
+              hẹn lắp vào ngày xưởng nghỉ, trong giờ làm việc; khổ 3–12m, motor 500–1000kg, bình lưu điện
+              dự phòng.
             </p>
             <ZaloQuoteCard source="Cửa cuốn nhà xưởng · đầu trang" className="mx-auto mt-8 max-w-md" />
             <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -301,10 +302,10 @@ export default function CuaCuonNhaXuongCanTho() {
         <section className="bg-brand py-16 md:py-20">
           <div className="container text-center">
             <h2 className="text-2xl font-semibold text-white md:text-3xl">
-              Dây Chuyền Không Dừng — Lắp Ngoài Giờ Sản Xuất
+              Dây Chuyền Không Dừng — Hẹn Lắp Ngày Xưởng Nghỉ
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-white/80">
-              Khảo sát miễn phí, thi công cuối tuần hoặc ca đêm theo lịch nhà máy. Đặt cọc 30%, lắp đặt xong
+              Khảo sát miễn phí, hẹn thi công cuối tuần theo lịch nhà máy, trong giờ làm việc. Đặt cọc 30%, lắp đặt xong
               mới thanh toán — Sai vật tư đã cam kết, HTP bồi thường 100% giá trị hợp đồng.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

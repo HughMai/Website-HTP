@@ -12,6 +12,7 @@ import {
   DoorOpen,
   Fence,
   Menu,
+  MessageCircle,
   Phone,
   Refrigerator,
   Settings,
@@ -28,7 +29,14 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { MAIN_NAV, SITE, type NavChild, type NavItem } from "@/lib/site-data";
+import {
+  HOTLINE_ROLES,
+  MAIN_NAV,
+  SITE,
+  ZALO_URL,
+  type NavChild,
+  type NavItem,
+} from "@/lib/site-data";
 
 type NavItemWithChildren = NavItem & { children: NavChild[] };
 
@@ -124,6 +132,7 @@ export function Navbar({ overBrandBand = false }: { overBrandBand?: boolean } = 
     href === "/" ? pathname === "/" : pathname.startsWith(href.split("#")[0]) && href !== "/#lien-he";
 
   const primaryHotline = SITE.hotlines[0];
+  const [quoteLine, otherLine] = HOTLINE_ROLES;
 
   return (
     <header
@@ -387,18 +396,43 @@ export function Navbar({ overBrandBand = false }: { overBrandBand?: boolean } = 
                 ))}
               </nav>
 
-              <div className="sticky bottom-0 grid gap-2 border-t border-brand/10 bg-white px-3 py-4">
-                {SITE.hotlines.map((h) => (
-                  <a
-                    key={h}
-                    href={`tel:${h.replace(/\s/g, "")}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-3 text-base font-semibold text-white hover:bg-brand-600"
-                    aria-label={`Gọi hotline ${h}`}
-                  >
-                    <Phone className="h-4 w-4" />
-                    {h}
-                  </a>
-                ))}
+              {/* Each number says what it is for (HOTLINE_ROLES, as in the footer), so the
+                  caller reaches the right person first try. The quote line leads, with Zalo
+                  on the same number next to it; the second number follows. data-track:
+                  LeadClickTracker reports these taps as the menu's. */}
+              <div
+                className="sticky bottom-0 grid gap-2 border-t border-brand/10 bg-white px-3 py-4"
+                data-track="mobile_menu"
+              >
+                <a
+                  href={`tel:${quoteLine.number.replace(/\s/g, "")}`}
+                  className="flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-4 py-2 text-white hover:bg-brand-600"
+                >
+                  <Phone className="h-4 w-4 shrink-0" aria-hidden />
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="text-sm font-medium text-white/75">{quoteLine.role}</span>
+                    <span className="text-base font-semibold">{quoteLine.number}</span>
+                  </span>
+                </a>
+                <a
+                  href={ZALO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#0068FF] px-4 py-2 text-base font-semibold text-white hover:bg-[#0057D6]"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
+                  Chat Zalo
+                </a>
+                <a
+                  href={`tel:${otherLine.number.replace(/\s/g, "")}`}
+                  className="flex min-h-12 items-center justify-center gap-3 rounded-lg border border-brand/25 px-4 py-2 text-brand hover:bg-brand-50"
+                >
+                  <Phone className="h-4 w-4 shrink-0" aria-hidden />
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="text-sm font-medium text-brand/70">{otherLine.role}</span>
+                    <span className="text-base font-semibold">{otherLine.number}</span>
+                  </span>
+                </a>
               </div>
             </SheetContent>
           </Sheet>

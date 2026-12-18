@@ -418,7 +418,7 @@ export default function PhuKienCuaCuonCanTho() {
           </div>
         </section>
 
-        <CtaBand source="Phụ kiện cửa cuốn Cần Thơ" />
+        <CtaBand source="Phụ kiện cửa cuốn Cần Thơ" form={PRICE_FORM} />
       </main>
       <Footer />
     </>

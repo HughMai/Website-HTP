@@ -449,20 +449,21 @@ test.describe("Gated prices", () => {
 test.describe("Site landing pages", () => {
   test.use({ viewport: PHONE, isMobile: true, hasTouch: true });
 
-  // The card's title per page. Since 16/11/2026 the product pages carry the 14/11 offer: the
-  // 30-minute total on the install pages, the price list on phụ kiện (a motor is priced after
-  // the door is weighed). The other pages keep the site-wide form (lib/lp-data.ts INSTALL_FORM).
+  // The card's title per page. One set of promises since 18/12/2026 (lib/lp-data.ts): the
+  // 30-minute total in working hours wherever the form asks for a price for the visitor's own
+  // door (LP_FORM), the price list in 1–2 minutes on the price pages and phụ kiện, where a motor
+  // is priced after the door is weighed (PRICE_FORM). The "ngay lập tức" form is gone.
   const IN_30 = "Ghi số Zalo, 30 phút có giá trọn gói cho cửa nhà mình";
-  const SITE_WIDE = "Ghi số Zalo để nhận báo giá ngay lập tức";
+  const PRICE_LIST = "Ghi số Zalo, nhận bảng giá đầy đủ trong 1–2 phút";
   const WITH_CARD: [string, string][] = [
     ["/cua-cuon-can-tho", IN_30],
     ["/cua-keo-can-tho", IN_30],
     ["/cua-nhom-kinh-can-tho", IN_30],
-    ["/cua-cuon-ninh-kieu", SITE_WIDE],
-    ["/lap-dat-cua-cuon-can-tho", SITE_WIDE],
-    ["/phu-kien-cua-cuon-can-tho", "Ghi số Zalo, nhận bảng giá đầy đủ trong 1–2 phút"],
-    ["/bang-gia-cua-keo-can-tho", SITE_WIDE],
-    ["/bao-gia-cua-cuon-can-tho", SITE_WIDE],
+    ["/cua-cuon-ninh-kieu", IN_30],
+    ["/lap-dat-cua-cuon-can-tho", IN_30],
+    ["/phu-kien-cua-cuon-can-tho", PRICE_LIST],
+    ["/bang-gia-cua-keo-can-tho", PRICE_LIST],
+    ["/bao-gia-cua-cuon-can-tho", PRICE_LIST],
   ];
   for (const [path, title] of WITH_CARD) {
     test(`${path}: the Zalo card is in the hero, and the new logo is in the navbar`, async ({ page }) => {
@@ -473,36 +474,91 @@ test.describe("Site landing pages", () => {
       await expect(page.locator('img[src*="logo-htp-door"]').first()).toBeVisible();
       // The one-line privacy notice is back under every Zalo form (Hughie, 14/11/2026).
       await expect(hero).toContainText("Gửi số là đồng ý nhận báo giá qua Zalo");
+      // No other response time anywhere on the page, the bottom bar's field included.
+      await expect(page.locator("body")).not.toContainText(/ngay lập tức|gọi lại trong (15|ít) phút/i);
     });
   }
-
-  test("past the hero card, the Zalo field bar takes over from the call bar", async ({ page }) => {
-    await page.goto("/cua-cuon-can-tho");
-    const callBar = page.locator('[data-track="sticky_bar"]');
-    const zaloBar = page.locator('[data-track="sticky_zalo"]');
-    await expect(callBar).toBeVisible();
-    await expect(zaloBar).toHaveAttribute("aria-hidden", "true");
-
-    await page.evaluate(() => {
-      const card = document.querySelector("[data-zalo-card]")!;
-      window.scrollTo(0, card.getBoundingClientRect().bottom + window.scrollY + 200);
-    });
-    await expect(zaloBar).not.toHaveAttribute("aria-hidden", "true");
-    await expect(zaloBar.getByPlaceholder("Số Zalo anh/chị")).toBeInViewport();
-    await expect(zaloBar.locator('a[href^="tel:"]')).toBeInViewport();
-    await expect(callBar).toBeHidden();
-
-    // Back up to the card: the bar gets out of the way again.
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(zaloBar).toHaveAttribute("aria-hidden", "true");
-    await expect(callBar).toBeVisible();
-  });
 
   test("the repair page stays call-first: no form in its hero", async ({ page }) => {
     await page.goto("/sua-chua-cua-cuon-can-tho");
     const hero = page.locator("section", { has: page.locator("h1") }).first();
     await expect(hero.locator("form")).toHaveCount(0);
     await expect(hero.locator('a[href^="tel:"]').first()).toBeVisible();
+  });
+});
+
+// The phone's bottom bar on the site's own pages, at CLAUDE.md's phone size. Past the hero's
+// Zalo card the bar used to swap Gọi · Chat Zalo · Bản đồ for a number field that could not
+// be closed (audit 18/12/2026). Now the three stay, and "Nhận giá" opens the field above them.
+test.describe("Site landing pages: the bottom bar on a 390×844 phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("past the hero card, call, Zalo and map stay in the bar; Nhận giá opens the field, X closes it", async ({
+    page,
+  }) => {
+    await page.goto("/cua-cuon-can-tho");
+    const callBar = page.locator('[data-track="sticky_bar"]');
+    const field = page.locator('[data-track="sticky_zalo"]');
+    await expect(callBar).toBeVisible();
+    await expect(field).toBeHidden();
+
+    await page.evaluate(() => {
+      const card = document.querySelector("[data-zalo-card]")!;
+      window.scrollTo(0, card.getBoundingClientRect().bottom + window.scrollY + 200);
+    });
+    await expect(callBar.locator('a[href^="tel:"]')).toBeInViewport();
+    await expect(callBar.locator('a[href*="zalo.me"]')).toBeInViewport();
+    await expect(callBar.locator('a[href*="google.com/maps"]')).toBeInViewport();
+    // Nothing pops up by itself.
+    await expect(field).toBeHidden();
+
+    const open = callBar.getByRole("button", { name: "Nhận giá" });
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await open.click();
+    await expect(open).toHaveAttribute("aria-expanded", "true");
+    const input = field.getByPlaceholder("Số Zalo anh/chị");
+    await expect(input).toBeInViewport();
+    await expect(input).toBeFocused();
+    // Above the bar, never over it: Zalo and the map are still one tap away.
+    await expect
+      .poll(async () => {
+        const f = (await field.boundingBox())!;
+        const b = (await callBar.boundingBox())!;
+        return f.y + f.height - b.y;
+      })
+      .toBeLessThanOrEqual(1);
+    await expect(callBar.locator('a[href*="zalo.me"]')).toBeInViewport();
+    await expect(callBar.locator('a[href*="google.com/maps"]')).toBeInViewport();
+
+    // Closable before sending.
+    await field.getByRole("button", { name: "Đóng" }).click();
+    await expect(field).toBeHidden();
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await expect(callBar).toBeVisible();
+  });
+
+  test("at the end of the page the bar sits right under the footer, never over it", async ({ page }) => {
+    await page.goto("/cua-cuon-can-tho");
+    const footer = page.locator("footer").last();
+    const bar = page.locator('[data-track="sticky_bar"]');
+    // The room under the footer is the bar's measured height, not a guess.
+    // globals.css sets `scroll-behavior: smooth`, so a plain scrollTo animates and a
+    // box read straight after it is mid-scroll. Jump instantly, and wait for the gap
+    // to settle inside both bounds rather than accept the first small reading.
+    const gap = async () => {
+      await page.evaluate(() =>
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+      );
+      const f = (await footer.boundingBox())!;
+      const b = (await bar.boundingBox())!;
+      return b.y - (f.y + f.height);
+    };
+    await expect
+      .poll(async () => {
+        const g = await gap();
+        return g >= -0.5 && g <= 1.5 ? "ok" : g;
+      })
+      .toBe("ok");
   });
 });
 

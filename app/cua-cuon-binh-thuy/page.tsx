@@ -63,8 +63,8 @@ const localHighlights = [
   },
   {
     icon: Wrench,
-    title: "Sửa chữa khẩn cấp ngoài giờ",
-    desc: "Cửa hỏng lúc 9 giờ tối? Đội kỹ thuật hỗ trợ khẩn cấp tại Bình Thủy và lân cận — vì cửa hỏng không chờ đến sáng.",
+    title: "Cửa hỏng? Gửi ảnh qua Zalo",
+    desc: "Chụp ảnh cửa hỏng gửi qua Zalo — trong giờ làm việc, chúng tôi trả lời và hẹn lịch sửa tại Bình Thủy và lân cận.",
   },
   {
     icon: Trophy,

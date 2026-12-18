@@ -63,8 +63,8 @@ const localHighlights = [
   },
   {
     icon: Wrench,
-    title: "Hỗ trợ sửa chữa khẩn cấp",
-    desc: "Cửa kho hàng hỏng giữa mùa cao điểm? Đội kỹ thuật hỗ trợ khẩn cấp tại toàn bộ Cái Răng — xử lý nhanh để không ảnh hưởng đến hàng hóa và kinh doanh.",
+    title: "Cửa hỏng? Gửi ảnh qua Zalo",
+    desc: "Chụp ảnh cửa hỏng gửi qua Zalo — trong giờ làm việc, chúng tôi trả lời và hẹn lịch sửa tại Cái Răng.",
   },
   {
     icon: Trophy,

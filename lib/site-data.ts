@@ -1,3 +1,9 @@
+// When someone answers the phones, every day of the week (Hughie, 14/11/2026). The
+// after-hours notes under the quote forms and the call bar's label read these two,
+// so changing them here moves every one of those lines with them.
+const PHONE_OPENS = "7:30";
+const PHONE_CLOSES = "17:30";
+
 export const SITE = {
   brand: "Hưng Thành Phát Door",
   // Registered name as it appears on the Võ Văn Kiệt storefront signage. Emitted as
@@ -18,7 +24,9 @@ export const SITE = {
   workingHours: "08:00 - 17:30 (Thứ 2 - Thứ 7)",
   // When someone answers the phones (Hughie, 14/11/2026). The shop's opening hours,
   // which also feed the JSON-LD, stay in workingHours until they change too.
-  phoneHours: "7:30–17:30 mỗi ngày",
+  phoneOpens: PHONE_OPENS,
+  phoneCloses: PHONE_CLOSES,
+  phoneHours: `${PHONE_OPENS}–${PHONE_CLOSES} mỗi ngày`,
   // The line under the logo on the ad pages (Hughie, 14/11/2026); 2005 → 2026 is 21 năm.
   // Non-breaking spaces keep "20 năm", "tin tưởng" and "miền Tây" on one line.
   trustLine: "Hơn 20 năm được tin tưởng khắp miền Tây",
@@ -91,7 +99,8 @@ export const MAIN_NAV: NavItem[] = [
     href: "/san-pham",
     label: "Sản Phẩm",
     // One entry per product line, a 3×3 grid. The five glass lines (Hughie, 24/11/2026) open
-    // their product grid on /san-pham (lib/nhom-kinh-gallery.ts, ids = SAN_PHAM_KINH). The
+    // their product grid on /san-pham (lib/nhom-kinh-gallery.ts, ids = SAN_PHAM_KINH), except
+    // lan can, which opens its own page since 18/12/2026. The
     // variant pages (cửa cuốn nhôm, cửa kéo thép, nhà xưởng, the districts) stay out of the nav;
     // the footer's link groups keep them crawlable.
     children: [
@@ -120,7 +129,8 @@ export const MAIN_NAV: NavItem[] = [
         desc: "Tủ bếp, tủ trưng bày, tủ đựng đồ",
       },
       {
-        href: "/san-pham#lan-can-cau-thang",
+        // Its own page, not the photos on /san-pham (audit 18/12/2026, approved by Sett).
+        href: "/lan-can-nhom-kinh-can-tho",
         label: "Lan Can Cầu Thang Kính",
         icon: "lan-can",
         desc: "Cầu thang, lan can kính cường lực",
@@ -329,8 +339,9 @@ export const PRODUCT_CATEGORIES = [
     name: "Lan Can – Cầu Thang Kính",
     tagline: "Kính cường lực – Tay vịn gỗ hoặc nhôm – Thoáng và an toàn",
     priceFrom: "từ 1.950.000đ/m²",
-    // Hughie, 24/11/2026: a lan can click opens the old site's lan can photos on /san-pham, as
-    // the Sản Phẩm menu does. /lan-can-nhom-kinh-can-tho stays live, linked from the footer.
+    // Hughie, 24/11/2026: a lan can click opens the old site's lan can photos on /san-pham.
+    // /lan-can-nhom-kinh-can-tho stays live, linked from the footer and, since 18/12/2026,
+    // from the Sản Phẩm menu.
     pageLink: {
       href: "/san-pham#lan-can-cau-thang",
       label: "Xem Lan Can – Cầu Thang Kính",

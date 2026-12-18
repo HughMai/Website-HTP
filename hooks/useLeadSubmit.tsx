@@ -18,11 +18,17 @@ import { cn } from "@/lib/utils";
  *     │
  *     ├─ fetch rejects ─────────────► status "error", kind "network"
  *     ├─ res.status 400 ────────────► status "error", kind "invalid"
+ *     ├─ res.status 403 ────────────► status "error", kind "captcha" (a firewall
+ *     │                                refusal; a failed Turnstile check no
+ *     │                                longer answers 403, see below)
  *     ├─ res.status 502 ────────────► status "error", kind "undelivered"
  *     ├─ res.status other non-2xx ──► status "error", kind "server"
  *     └─ res.ok ────────────────────► status "success"  (form is REPLACED,
  *                                      never reset to blank — a blank form
  *                                      after submit invites a duplicate lead)
+ *
+ * On every error the form stays mounted with what the visitor typed, under the
+ * LeadError panel (hotline, Zalo, "Thử gửi lại").
  */
 
 export type LeadErrorKind = "network" | "invalid" | "captcha" | "undelivered" | "server";
@@ -49,19 +55,22 @@ export type LeadPayload = {
 };
 
 /**
- * Cloudflare Turnstile — the lock a script can't pick. Inert until
- * NEXT_PUBLIC_TURNSTILE_SITE_KEY is set (and the server only demands a token
+ * Cloudflare Turnstile — a check a script can't pass. Inert until
+ * NEXT_PUBLIC_TURNSTILE_SITE_KEY is set (and the server only checks a token
  * once TURNSTILE_SECRET_KEY is set), so this ships safely before keys exist.
  *
  * "interaction-only" keeps it invisible for almost everyone: the token is
  * fetched in the background while the customer types, and a checkbox appears
- * only when Cloudflare is unsure. If no token ever arrives, the customer gets
- * the error panel with the hotline and Zalo, never a dead end.
+ * only when Cloudflare is unsure. It never blocks a lead (audit 18/12/2026):
+ * at submit the form waits at most TURNSTILE_WAIT_MS for a token, then sends
+ * without one, and the server delivers that lead flagged as unverified
+ * (lib/lead-message.ts). Only a form that draws the widget waits at all; the
+ * bottom bar (ZaloStickyBar) never draws it.
  */
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-// Long enough to tick the checkbox if Cloudflare does ask for one.
-const TURNSTILE_WAIT_MS = 20_000;
+// A token is usually there long before the tap; this only covers one still on its way.
+const TURNSTILE_WAIT_MS = 5_000;
 
 type TurnstileApi = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string;
@@ -82,6 +91,8 @@ export type TurnstileState = {
   widgetId: string | null;
   waiter: ((token: string | null) => void) | null;
   onReset?: () => void;
+  /** LeadTurnstile is mounted for this form. A form without it sends no token. */
+  drawn?: boolean;
 };
 
 // The homepage mounts four forms; the script must load once, not four times.
@@ -169,15 +180,11 @@ export function useLeadSubmit(source: string) {
       setStatus("submitting");
       setErrorKind(null);
 
+      // No token after the short wait is no reason to stop: the lead goes without
+      // one and the server delivers it flagged as unverified.
       let token: string | null = null;
-      if (TURNSTILE_SITE_KEY) {
+      if (TURNSTILE_SITE_KEY && turnstile.current.drawn) {
         token = await turnstileToken(turnstile.current);
-        if (!token) {
-          resetTurnstile(turnstile.current);
-          setErrorKind("captcha");
-          setStatus("error");
-          return;
-        }
       }
       // One id per submission: goes to the CRM (note) and to Google Ads as the
       // conversion's transaction_id, so the two can be matched later.
@@ -277,6 +284,7 @@ export function LeadTurnstile({
     const state = turnstile.current;
     // StrictMode mounts, unmounts and remounts; only the surviving mount renders.
     let cancelled = false;
+    state.drawn = true;
 
     state.onReset = () => {
       if (!cancelled) setVerified(false);
@@ -318,6 +326,7 @@ export function LeadTurnstile({
 
     return () => {
       cancelled = true;
+      state.drawn = false;
       state.onReset = undefined;
       if (state.widgetId) {
         try {

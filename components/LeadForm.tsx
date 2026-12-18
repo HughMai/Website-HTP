@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 
+import { AfterHoursNote } from "@/components/AfterHoursNote";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -39,10 +40,11 @@ export type LeadInput = z.input<typeof leadSchema>;
 export type LeadValues = z.output<typeof leadSchema>;
 
 /**
- * "Ghi số Zalo để nhận báo giá ngay lập tức": the visitor leaves a Zalo number,
- * the CRM's Zalo bot sends the catalog to it (product/htp-crm app.py
- * _deliver_catalog), and the family is pinged to call. Transport, error copy and
- * Turnstile live in `useLeadSubmit`, shared with Contact and QuoteAndContact.
+ * The one-field Zalo form: the visitor leaves a Zalo number, the CRM's Zalo bot sends
+ * the catalog to it (product/htp-crm app.py _deliver_catalog), and the family is pinged
+ * to call. What the form promises (title, button, after-hours line) comes from
+ * lib/lp-data.ts: LP_FORM or PRICE_FORM. Transport, error copy and Turnstile live in
+ * `useLeadSubmit`, shared with Contact and QuoteAndContact.
  */
 export function LeadForm({
   source,
@@ -50,6 +52,7 @@ export function LeadForm({
   className,
   submitLabel = "Nhận báo giá",
   belowButton,
+  afterHoursNote,
   message = "Nhận catalog & báo giá qua Zalo",
 }: {
   source: string;
@@ -61,6 +64,9 @@ export function LeadForm({
   /** Directly under the button, before the consent line: the guarantee ticks on the ad
    *  pages, so the risk reversal sits next to the ask and the small print comes last. */
   belowButton?: React.ReactNode;
+  /** LpForm.afterHours: under the button while the phones are closed, and in the
+   *  thank-you that replaces the form, so an evening visitor knows when the price comes. */
+  afterHoursNote?: string;
 }) {
   const { status, errorMessage, isSubmitting, submit, dismissError, honeypotRef, turnstile } =
     useLeadSubmit(source);
@@ -81,7 +87,9 @@ export function LeadForm({
   // Success REPLACES the form. A blank form after a successful submit reads as
   // "nothing happened" and invites the same customer to send twice.
   if (status === "success") {
-    return <ZaloCatalogSent phone={sentTo} tone={tone} className={className} />;
+    return (
+      <ZaloCatalogSent phone={sentTo} tone={tone} afterHoursNote={afterHoursNote} className={className} />
+    );
   }
 
   const onSubmit = (values: LeadValues) => {
@@ -140,6 +148,12 @@ export function LeadForm({
           {submitLabel}
         </Button>
       </div>
+      {afterHoursNote && (
+        <AfterHoursNote
+          text={afterHoursNote}
+          className={cn("mt-2", dark ? "text-amber-200" : "text-amber-800")}
+        />
+      )}
       {belowButton}
       {/* Consent and the privacy policy, back in one short line (Hughie, 14/11/2026; the
           longer sentence was removed on 12/11). A phone number is personal data, so the form
@@ -171,10 +185,12 @@ export function LeadForm({
 function ZaloCatalogSent({
   phone,
   tone,
+  afterHoursNote,
   className,
 }: {
   phone: string;
   tone: "dark" | "light";
+  afterHoursNote?: string;
   className?: string;
 }) {
   const dark = tone === "dark";
@@ -212,6 +228,12 @@ function ZaloCatalogSent({
       <p className={cn("mt-2 text-center text-sm", dark ? "text-white/80" : "text-slate-700")}>
         Gửi kèm ảnh mặt tiền và kích thước cửa: trong giờ làm việc có giá trong 30 phút.
       </p>
+      {afterHoursNote && (
+        <AfterHoursNote
+          text={afterHoursNote}
+          className={cn("mt-1 text-center", dark ? "text-amber-200" : "text-amber-800")}
+        />
+      )}
       <p className={cn("mt-3 text-sm", dark ? "text-white/80" : "text-slate-600")}>
         Sau 2 phút chưa thấy tin nhắn? Có thể Zalo của anh/chị đang tắt tìm kiếm qua số điện thoại. Bấm
         nút trên để nhắn trước, hoặc gọi{" "}

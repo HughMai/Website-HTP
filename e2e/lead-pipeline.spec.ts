@@ -1,5 +1,11 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { crmReceived, resetCrm } from "./crm-mock";
+import {
+  IP_LIMIT_FLAG,
+  UNVERIFIED_FLAG,
+  escapeTelegramHtml,
+  telegramLeadText,
+} from "../lib/lead-message";
 
 const VALID = { name: "Nguyễn Văn A", phone: "0901234567" };
 
@@ -178,7 +184,11 @@ test.describe("POST /api/contact — server behaviour", () => {
     expect(await crmReceived()).toHaveLength(2);
   });
 
-  test("drops the 4th lead from one IP within the hour", async ({ request }) => {
+  test("delivers the 4th lead from one IP within the hour, flagged for a check", async ({
+    request,
+  }) => {
+    // It used to be dropped without a word, but a shop's wifi or a phone network's
+    // shared address can carry several real customers (audit 18/12/2026).
     const ip = visitor().headers;
     const send = () =>
       request.post("/api/contact", {
@@ -186,11 +196,69 @@ test.describe("POST /api/contact — server behaviour", () => {
         data: { name: VALID.name, phone: visitor().phone, renderedAt: humanTimestamp() },
       });
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       expect(await (await send()).json()).toEqual({ ok: true, delivered: 1 });
     }
-    expect(await (await send()).json()).toEqual({ ok: true });
-    expect(await crmReceived()).toHaveLength(3);
+    const got = await crmReceived<{ note: string }>();
+    expect(got).toHaveLength(4);
+    for (const lead of got.slice(0, 3)) expect(lead.note).not.toContain(IP_LIMIT_FLAG);
+    expect(got[3].note).toContain(IP_LIMIT_FLAG);
+  });
+
+  test("a lead without a Turnstile token is still delivered, flagged as unverified", async ({
+    request,
+  }) => {
+    // The test server runs with TURNSTILE_SECRET_KEY set (playwright.config.ts), so the
+    // check is on. This lead brings no token, like the bottom bar's form or a phone whose
+    // check never loaded: it used to get a 403 and was lost (audit 18/12/2026).
+    const v = visitor();
+    const res = await request.post("/api/contact", {
+      headers: v.headers,
+      data: {
+        phone: v.phone,
+        message: "Nhận catalog & báo giá qua Zalo",
+        catalog: true,
+        renderedAt: humanTimestamp(),
+      },
+    });
+    expect(res.status()).toBe(200);
+    // Delivered, so the ad conversion still counts it.
+    expect(await res.json()).toEqual({ ok: true, delivered: 1 });
+
+    const got = await crmReceived<{ phone: string; note: string }>();
+    expect(got).toHaveLength(1);
+    expect(got[0].phone).toBe(v.phone);
+    // In the CRM row's note, where whoever opens it reads it first.
+    expect(got[0].note).toContain(UNVERIFIED_FLAG);
+  });
+});
+
+test.describe("Telegram message (parse_mode HTML)", () => {
+  test("escapes <, > and & in everything the visitor sent", () => {
+    // & first: an entity someone typed is shown as typed, not decoded by Telegram.
+    expect(escapeTelegramHtml("cửa 3m<4m & kính > 2")).toBe("cửa 3m&lt;4m &amp; kính &gt; 2");
+    expect(escapeTelegramHtml("&lt;b&gt;")).toBe("&amp;lt;b&amp;gt;");
+
+    const text = telegramLeadText(
+      {
+        name: "<b>Anh Tú</b>",
+        phone: "0901234567",
+        message: "Cửa 3m<4m & kính",
+        source: "Hero <trang chủ>",
+        ip: "10.0.0.1",
+        country: "VN",
+        flags: [UNVERIFIED_FLAG, IP_LIMIT_FLAG],
+      },
+      "18/12/2026 20:15"
+    );
+    expect(text).toContain("&lt;b&gt;Anh Tú&lt;/b&gt;");
+    expect(text).toContain("Cửa 3m&lt;4m &amp; kính");
+    expect(text).toContain("Hero &lt;trang chủ&gt;");
+    expect(text).toContain("<code>0901234567</code>");
+    expect(text).toContain(`<b>${UNVERIFIED_FLAG}</b>\n<b>${IP_LIMIT_FLAG}</b>`);
+    // The only markup left is the message's own: <b> and <code>.
+    const tags = new Set([...text.matchAll(/<\/?([a-z]+)[^>]*>/g)].map((m) => m[1]));
+    expect([...tags].sort()).toEqual(["b", "code"]);
   });
 });
 
@@ -280,7 +348,9 @@ test.describe("Lead forms — every form on the site behaves the same", () => {
     });
   }
 
-  test("a 403 (failed Turnstile) shows the hotline and Zalo, not a fake thank-you", async ({
+  // A failed Turnstile check no longer answers 403 (the lead goes through, flagged); a
+  // 403 can still come from the firewall in front of the site.
+  test("a 403 shows the hotline and Zalo, not a fake thank-you", async ({
     page,
   }) => {
     await page.goto("/");

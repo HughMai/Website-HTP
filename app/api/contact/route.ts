@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { IP_LIMIT_FLAG, UNVERIFIED_FLAG, telegramLeadText } from "@/lib/lead-message";
 
 const VN_PHONE_RE = /^0(3|5|7|8|9)\d{8}$/;
 
@@ -9,7 +10,10 @@ const VN_PHONE_RE = /^0(3|5|7|8|9)\d{8}$/;
 const MIN_FILL_MS = 2500;
 
 // Spam caps. A real customer sends one lead; a script hammering the form at 3am
-// sends dozens. Silent drops past these, same as the other bot gates.
+// sends dozens. An exact re-send (same phone, same message) is dropped silently,
+// like the other bot gates: the shop already has it. Past the per-IP cap a lead
+// is still delivered, flagged (IP_LIMIT_FLAG): a shop's wifi or a phone network's
+// shared address can carry several real customers in an hour (audit 18/12/2026).
 const IP_WINDOW_MS = 60 * 60 * 1000;
 const IP_MAX_LEADS = 3;
 const REPEAT_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -17,8 +21,8 @@ const MAX_TRACKED_KEYS = 1000;
 
 // Best effort, in module memory: Vercel's Fluid compute keeps a warm instance
 // serving consecutive requests, which is exactly the burst case. A cold start
-// forgets everything — acceptable, because Turnstile (below) is the real lock
-// and these only cap the volume of whatever still gets past it.
+// forgets everything — acceptable, because these only drop exact repeats and
+// flag bursts; the honeypot and the timing gate (below) stop the scripts.
 const ipDeliveries = new Map<string, number[]>();
 const repeatDeliveries = new Map<string, number>();
 
@@ -59,7 +63,8 @@ const schema = z.object({
   // Optional here only so a missing one reaches the silent drop in POST rather
   // than a 400 that tells a script what it forgot.
   renderedAt: z.number().int().positive().optional(),
-  // Cloudflare Turnstile token. Required only when TURNSTILE_SECRET_KEY is set.
+  // Cloudflare Turnstile token. Checked only when TURNSTILE_SECRET_KEY is set; a
+  // lead without a valid one is still delivered, flagged (UNVERIFIED_FLAG).
   turnstileToken: z.string().trim().max(2048).optional(),
 }).refine((d) => d.catalog || !!d.name, { path: ["name"] });
 
@@ -95,8 +100,9 @@ type Lead = {
   lead_id?: string;
   fbclid?: string;
   landing?: string;
-  // Spam signals for the people reading the notification. The lead is still
-  // delivered — these tell the family to verify before calling a stranger.
+  // Spam signals for the people reading the notification (lib/lead-message.ts).
+  // The lead is still delivered — these tell the family to verify before calling
+  // a stranger. The CRM gets them at the front of `note`.
   ip: string;
   country?: string;
   flags: string[];
@@ -152,6 +158,9 @@ async function verifyTurnstile(
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      // A hung check must not hold the lead until the function times out: past
+      // this it counts as unverified, and the lead goes out flagged.
+      signal: AbortSignal.timeout(4000),
       body: JSON.stringify({
         secret,
         response: token,
@@ -199,16 +208,8 @@ async function notifyViaTelegram(lead: Lead): Promise<Delivery> {
     timeStyle: "short",
   });
 
-  const text =
-    `🔔 <b>YÊU CẦU BÁO GIÁ MỚI</b>\n\n` +
-    (lead.flags.length ? lead.flags.map((f) => `<b>${f}</b>`).join("\n") + "\n\n" : "") +
-    `👤 <b>Khách hàng:</b> ${lead.name}\n` +
-    `📞 <b>Điện thoại:</b> <code>${lead.phone}</code>\n` +
-    (lead.email   ? `📧 <b>Email:</b> ${lead.email}\n`     : "") +
-    (lead.message ? `💬 <b>Nhu cầu:</b> ${lead.message}\n` : "") +
-    (lead.source  ? `📍 <b>Từ trang:</b> ${lead.source}\n` : "") +
-    `\n🕐 ${now}` +
-    `\n<code>IP ${lead.ip}${lead.country ? ` · ${lead.country}` : ""}</code>`;
+  // Every typed field is escaped for parse_mode "HTML" (lib/lead-message.ts).
+  const text = telegramLeadText(lead, now);
 
   try {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -250,7 +251,10 @@ async function notifyViaCRM(lead: Lead): Promise<Delivery> {
         utm_source: lead.utm_source ?? "",
         utm_medium: lead.utm_medium ?? "",
         utm_campaign: lead.utm_campaign ?? "",
-        note: [lead.email, lead.gclid && `gclid:${lead.gclid}`,
+        // The flags go first, so whoever opens the row sees the warning before
+        // anything else. In `note`, which the CRM already stores and shows, not
+        // in a new field it might not accept.
+        note: [...lead.flags, lead.email, lead.gclid && `gclid:${lead.gclid}`,
                lead.gbraid && `gbraid:${lead.gbraid}`, lead.wbraid && `wbraid:${lead.wbraid}`,
                lead.lead_id && `lead_id:${lead.lead_id}`,
                lead.landing && `landing:${lead.landing}`]
@@ -307,28 +311,35 @@ export async function POST(req: NextRequest) {
   const now = Date.now();
   if (now - renderedAt < MIN_FILL_MS) return drop("too-fast", { elapsedMs: now - renderedAt });
 
-  // Turnstile, once keys exist. A failure is a visible 403, not a silent drop:
-  // a real customer can fail it (blocked script, expired token), and a fake
-  // "thank you" would leave them waiting for a call that never comes. The form
-  // shows the hotline and Zalo instead.
+  const key = repeatKey(phone, message);
+  if (isRepeat(key, now)) return drop("repeat");
+
+  const flags = spamFlags(new Date(now), country);
+
+  // A burst from one address: delivered, flagged. It was a silent drop, and a
+  // real customer behind a shared address was lost without a word.
+  if (recentFromIp(ip, now).length >= IP_MAX_LEADS) {
+    console.info("[contact] flagged", { reason: "ip-limit", source, ...meta });
+    flags.push(IP_LIMIT_FLAG);
+  }
+
+  // Turnstile, once keys exist. A missing or failed token no longer blocks the
+  // lead: it was a 403, and a real customer can fail the check (a blocked script,
+  // an expired token, a slow phone, or the bottom bar's form, which never draws
+  // it). The lead is delivered with a flag, so the family checks before calling.
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
   if (turnstileSecret) {
     const verified = turnstileToken
       ? await verifyTurnstile(turnstileSecret, turnstileToken, ip)
       : { ok: false, errorCodes: ["missing-token"] };
     if (!verified.ok) {
-      console.info("[contact] rejected", {
+      console.info("[contact] flagged", {
         reason: "turnstile", errorCodes: verified.errorCodes, source, ...meta,
       });
-      return NextResponse.json({ error: "Chưa xác minh được." }, { status: 403 });
+      flags.push(UNVERIFIED_FLAG);
     }
   }
 
-  const key = repeatKey(phone, message);
-  if (isRepeat(key, now)) return drop("repeat");
-  if (recentFromIp(ip, now).length >= IP_MAX_LEADS) return drop("ip-limit");
-
-  const flags = spamFlags(new Date(now), country);
   const lead: Lead = {
     name, phone, email, message, source, catalog,
     utm_source, utm_medium, utm_campaign, gclid, gbraid, wbraid, lead_id, fbclid, landing,

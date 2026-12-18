@@ -52,10 +52,12 @@ export default defineConfig({
       TELEGRAM_CHAT_ID: "",
       RESEND_API_KEY: "",
       NOTIFY_EMAIL: "",
-      // Turnstile off: a local .env with real keys must not make every test
-      // depend on Cloudflare.
+      // No Turnstile widget: a local .env with real keys must not make every test
+      // depend on Cloudflare. The server-side check is on, with a dummy secret, so
+      // a lead without a token takes the "unverified" path that production leads
+      // can take. No form or test ever sends a token, so Cloudflare is never called.
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: "",
-      TURNSTILE_SECRET_KEY: "",
+      TURNSTILE_SECRET_KEY: "e2e-dummy-secret",
     },
   },
 });

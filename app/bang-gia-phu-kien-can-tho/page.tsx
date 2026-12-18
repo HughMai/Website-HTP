@@ -4,6 +4,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { ClosingBand } from "@/components/bang-gia/ClosingBand";
 import { ZaloQuoteCard } from "@/components/ZaloQuoteCard";
+import { PRICE_FORM } from "@/lib/lp-data";
 import { FaqCards } from "@/components/bang-gia/FaqCards";
 import { MotorPicker } from "@/components/bang-gia/MotorPicker";
 import { PriceGate } from "@/components/PriceGate";
@@ -163,7 +164,7 @@ export default function BangGiaPhuKienCanTho() {
               { href: "/bang-gia-cua-nhom-kinh-can-tho", label: "Nhôm kính" },
             ]}
           />
-          <ZaloQuoteCard source="Bảng giá motor & phụ kiện · đầu trang" className="mt-8 max-w-md" />
+          <ZaloQuoteCard source="Bảng giá motor & phụ kiện · đầu trang" form={PRICE_FORM} className="mt-8 max-w-md" />
           <HeroActions className="mt-5" />
         </PriceHero>
 

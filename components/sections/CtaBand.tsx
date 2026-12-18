@@ -1,20 +1,23 @@
-"use client";
-
 import Link from "next/link";
 import { Check, MessageCircle, Phone } from "lucide-react";
 import { LeadForm } from "@/components/LeadForm";
+import { LP_FORM, type LpForm } from "@/lib/lp-data";
 import { SITE, ZALO_URL } from "@/lib/site-data";
 
 /**
  * Full-width conversion band dropped between content sections so a visitor
  * never has to scroll back to the top or all the way down to reach the shop.
+ * Its form makes the same promise as the hero card (lib/lp-data.ts LP_FORM, or
+ * PRICE_FORM where the page passes it). A server component, so lp-data stays out
+ * of the browser bundle.
  */
 export function CtaBand({
   title = "Cần báo giá cho công trình của bạn?",
-  subtitle = "Gửi số điện thoại — thợ khảo sát gọi lại trong ít phút, tư vấn miễn phí.",
+  subtitle = "Gửi số Zalo hoặc gọi hotline — tư vấn miễn phí.",
   source,
   id,
   paymentLine = "Đặt cọc 30%, lắp đặt xong mới thanh toán",
+  form = LP_FORM,
 }: {
   title?: string;
   subtitle?: string;
@@ -23,8 +26,12 @@ export function CtaBand({
   paymentLine?: string;
   /** Set when something on the same page links down to this band. */
   id?: string;
+  /** What the form promises. The repair and phụ kiện pages pass PRICE_FORM. */
+  form?: LpForm;
 }) {
   const primaryHotline = SITE.hotlines[0];
+  // "Hoặc ghi số Zalo, …": the form is the second way in, after the call and Zalo buttons.
+  const leadIn = `Hoặc ${form.title.charAt(0).toLowerCase()}${form.title.slice(1)}:`;
 
   return (
     <section id={id} className="relative scroll-mt-20 overflow-hidden bg-brand py-12 md:py-16">
@@ -61,10 +68,15 @@ export function CtaBand({
           </div>
 
           <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-5 backdrop-blur md:p-6">
-            <p className="mb-3 text-sm font-semibold text-white">
-              Hoặc ghi số Zalo để nhận báo giá ngay lập tức:
-            </p>
-            <LeadForm source={source} tone="dark" />
+            <p className="text-sm font-semibold text-white">{leadIn}</p>
+            {form.note && <p className="mt-1 text-sm text-white/60">{form.note}</p>}
+            <LeadForm
+              source={source}
+              tone="dark"
+              submitLabel={form.submitLabel}
+              afterHoursNote={form.afterHours}
+              className="mt-3"
+            />
             <p className="mt-3 text-sm text-white/55">
               Khảo sát và báo giá miễn phí trong nội ô Cần Thơ.
             </p>
