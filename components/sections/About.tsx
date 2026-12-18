@@ -2,7 +2,18 @@
 
 import { motion } from "framer-motion";
 import { Award, MapPin, Sparkles, Wrench } from "lucide-react";
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import type { PhotoSources } from "@/lib/image-thumbs";
+
+// showroom.jpg (1280×960) and its copies from scripts/make-thumbs.mjs, written out rather than
+// read from lib/image-thumbs.ts so the copy list stays out of this client component's bundle.
+const SHOWROOM: PhotoSources = {
+  src: "/showroom-800.webp",
+  srcSet: "/showroom-400.webp 400w, /showroom-800.webp 800w",
+  original: "/showroom.jpg 1280w",
+  width: 1280,
+  height: 960,
+};
 
 const container = {
   hidden: {},
@@ -71,12 +82,12 @@ export function About() {
 
           {/* Zone 2: showroom photo — between heading and body on mobile */}
           <motion.div variants={item} className="about-zone-photo relative overflow-hidden rounded-2xl shadow-lg">
-            <Image
-              src="/showroom.jpg"
+            <ResponsiveImage
+              photo={SHOWROOM}
               alt="Showroom Hưng Thành Phát Door tại 235-237 Võ Văn Kiệt, Bình Thủy, Cần Thơ"
-              fill
               className="object-cover object-top"
-              sizes="(max-width: 767px) 100vw, 50vw"
+              sizes="100vw"
+              wide={{ media: "(min-width: 768px)", sizes: "50vw" }}
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand/70 to-transparent px-5 pb-4 pt-10">
               <p className="flex items-center gap-1.5 text-sm font-medium text-white/90">

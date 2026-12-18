@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Camera } from "lucide-react";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { cn } from "@/lib/utils";
 import { getCongTrinh } from "@/lib/cong-trinh";
+import { photoSources } from "@/lib/image-thumbs";
 import type { PRODUCT_CATEGORIES } from "@/lib/site-data";
 
 type Category = (typeof PRODUCT_CATEGORIES)[number];
@@ -118,11 +119,11 @@ export function ProductCategoryRow({
                   card.contain ? "bg-white p-4" : "bg-brand-50"
                 )}
               >
-                <Image
-                  src={card.image}
+                {/* The card is 44vw up to 220px wide until lg, then a quarter of the row. */}
+                <ResponsiveImage
+                  photo={photoSources(card.image)}
                   alt={`${card.label} — Hưng Thành Phát thi công tại Cần Thơ`}
-                  fill
-                  sizes="(min-width: 1024px) 22vw, 45vw"
+                  sizes="(min-width: 1024px) 22vw, (min-width: 500px) 220px, 44vw"
                   className={cn(
                     "transition-transform duration-500 group-hover:scale-[1.04]",
                     card.contain ? "object-contain" : "object-cover"

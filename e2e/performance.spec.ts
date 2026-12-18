@@ -1,10 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Audit 18/12/2026, item 4: the homepage shows its content without waiting for JavaScript.
+ * Audit 18/12/2026, item 4: the homepage shows its content without waiting for JavaScript, and a
+ * phone downloads photos sized for its screen.
  */
 
 const PHONE = { width: 390, height: 844 };
+/** iPhone 13 metrics, as in mobile.spec.ts: a 3× screen asks for the widest copies. */
+const IPHONE = { viewport: PHONE, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
+/** The most a phone may download for one photo. The originals run to 650 KB. */
+const MAX_PHOTO_BYTES = 300 * 1024;
 
 /** The homepage sections that used to start at opacity 0 and fade in on scroll (audit C4). */
 const SECTIONS = ["#gioi-thieu", "#quy-trinh", "#danh-gia", "#lien-he"];
@@ -61,5 +66,55 @@ test.describe("Homepage with JavaScript", () => {
   test("sections below the first screen are opaque before they are scrolled to", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     expect(await faded(page, SECTIONS), "nothing waits for a scroll to become visible").toEqual([]);
+  });
+});
+
+/** Every image the page downloads, by URL, with its size in bytes (NaN if unreadable). */
+function recordImages(page: Page) {
+  const bytes = new Map<string, Promise<number>>();
+  page.on("response", (res) => {
+    if (res.request().resourceType() !== "image" || bytes.has(res.url())) return;
+    bytes.set(
+      res.url(),
+      res.body().then(
+        (b) => b.length,
+        () => Number.NaN
+      )
+    );
+  });
+  return bytes;
+}
+
+test.describe("Homepage photos on a phone", () => {
+  test.use(IPHONE);
+
+  test("product cards load one of their own copies, none over 300 KB", async ({ page }) => {
+    const downloaded = recordImages(page);
+    await page.goto("/");
+
+    const photos = page.locator("#san-pham ul img");
+    const count = await photos.count();
+    expect(count, "the product rows show job photos").toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+      const img = photos.nth(i);
+      // Scrolls the page and the row, which slides sideways on a phone.
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+        .toBe(true);
+      const { srcset, current } = await img.evaluate((el: HTMLImageElement) => ({
+        srcset: el.srcset,
+        current: el.currentSrc,
+      }));
+      expect(srcset, `photo ${i + 1} lists its copies by width`).toMatch(/\.webp \d+w/);
+      const copies = srcset
+        .split(",")
+        .map((candidate) => new URL(candidate.trim().split(/\s+/)[0], page.url()).href);
+      expect(copies.every((url) => url.endsWith(".webp")), srcset).toBe(true);
+      expect(copies, "the photo shown is one of its copies").toContain(current);
+      const size = await downloaded.get(current);
+      expect(size, `${current} was downloaded`).toBeDefined();
+      expect(size!, current).toBeLessThanOrEqual(MAX_PHOTO_BYTES);
+    }
   });
 });
