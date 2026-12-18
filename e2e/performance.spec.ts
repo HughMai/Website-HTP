@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 const PHONE = { width: 390, height: 844 };
 /** iPhone 13 metrics, as in mobile.spec.ts: a 3× screen asks for the widest copies. */
 const IPHONE = { viewport: PHONE, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
-/** The most a phone may download for one photo. The originals run to 650 KB. */
+/** The most a phone may download for one photo. Some originals run past 1 MB. */
 const MAX_PHOTO_BYTES = 300 * 1024;
 
 /** The homepage sections that used to start at opacity 0 and fade in on scroll (audit C4). */
@@ -69,6 +69,17 @@ test.describe("Homepage with JavaScript", () => {
   });
 });
 
+/** Scroll the whole page, so every lazy photo gets its turn to load. */
+async function scrollThrough(page: Page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 40));
+    }
+  });
+  await page.waitForTimeout(300);
+}
+
 /** Every image the page downloads, by URL, with its size in bytes (NaN if unreadable). */
 function recordImages(page: Page) {
   const bytes = new Map<string, Promise<number>>();
@@ -115,6 +126,47 @@ test.describe("Homepage photos on a phone", () => {
       const size = await downloaded.get(current);
       expect(size, `${current} was downloaded`).toBeDefined();
       expect(size!, current).toBeLessThanOrEqual(MAX_PHOTO_BYTES);
+    }
+  });
+
+  test("the hero's desktop-only shots download nothing", async ({ page }) => {
+    const requested: string[] = [];
+    page.on("request", (req) => {
+      if (req.resourceType() === "image") requested.push(req.url());
+    });
+    await page.goto("/");
+    await scrollThrough(page);
+
+    const shots = page.locator("#trang-chu picture img");
+    expect(await shots.count(), "the hero has its shots").toBeGreaterThan(0);
+    for (const src of await shots.evaluateAll((els: HTMLImageElement[]) => els.map((el) => el.currentSrc))) {
+      expect(src, "below 1024px a shot keeps its blank inline image").toMatch(/^(data:|$)/);
+    }
+    // A preload, or a shot that picked a copy, fetches a job photo that no <img> on the page shows.
+    const shown = new Set(
+      await page.locator("img").evaluateAll((els: HTMLImageElement[]) => els.map((el) => el.currentSrc))
+    );
+    const unshown = requested.filter((url) => new URL(url).pathname.startsWith("/cong-trinh/") && !shown.has(url));
+    expect(unshown, "job photos downloaded but shown nowhere").toEqual([]);
+  });
+});
+
+test.describe("Homepage hero on a desktop", () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test("both shots show a WebP copy, the first at high priority", async ({ page }) => {
+    await page.goto("/");
+    const shots = page.locator("#trang-chu picture img");
+    await expect(shots.first()).toHaveAttribute("fetchpriority", "high");
+    const count = await shots.count();
+    expect(count, "the hero has its shots").toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+      const shot = shots.nth(i);
+      // Wider than 1px: a copy, not the blank image phones keep.
+      await expect
+        .poll(() => shot.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 1))
+        .toBe(true);
+      expect(await shot.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/-\d+\.webp$/);
     }
   });
 });

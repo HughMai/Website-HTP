@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BadgeCheck, Hammer, Phone, ShieldCheck } from "lucide-react";
@@ -26,6 +25,15 @@ const trustChips = [
   { icon: Hammer, label: "500+ công trình đã bàn giao" },
   { icon: BadgeCheck, label: "Thợ của xưởng, không qua thầu phụ" },
 ];
+
+// The shots below show from lg only, so each is a <picture>: from 1024px the browser picks a
+// WebP copy (scripts/make-thumbs.mjs) from the <source>; below it nothing matches and the <img>
+// keeps this inline blank GIF, so a phone downloads neither shot. next/image's `priority` used
+// to preload the full-size first shot (322 KB) on every screen, phones included.
+const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+/** A shot's 400px and 800px copies as a srcset (both shots are 960px wide, so both exist). */
+const copiesOf = (src: string) =>
+  [400, 800].map((w) => `${src.replace(/\.[^./]+$/, `-${w}.webp`)} ${w}w`).join(", ");
 
 // Real installs from the công trình library — the arch frames echo a door
 // opening. These must never be catalogue stock: the supplier photos that used
@@ -185,20 +193,20 @@ export function Hero() {
                   (i === 1 ? "mt-10" : "")
                 }
               >
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  fill
-                  sizes="(min-width: 1024px) 22vw, 0px"
-                  className="object-cover"
-                  // Only the first shot gets the preload. This grid is
-                  // `hidden ... lg:grid`, so below 1024px neither image renders
-                  // and the LCP is the H1 text — preloading both meant every
-                  // mobile visitor fetched two images they never see. On
-                  // desktop only one element can be the LCP, and it is this
-                  // one: same size as its sibling but without the mt-10 offset.
-                  priority={i === 0}
-                />
+                <picture>
+                  <source media="(min-width: 1024px)" sizes="22vw" srcSet={copiesOf(shot.src)} />
+                  {/* On desktop only one element can be the LCP, and it is the first shot: same
+                      size as its sibling but without the mt-10 offset. So it alone loads at once
+                      and first; below 1024px the LCP is the H1 text. */}
+                  <img
+                    alt={shot.alt}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : undefined}
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover text-transparent"
+                    src={BLANK_GIF}
+                  />
+                </picture>
               </div>
             ))}
           </motion.div>
