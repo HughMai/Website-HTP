@@ -34,6 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${siteUrl}/cong-trinh/mot-buoi-sang-ban-ron`,
+      lastModified: new Date("2026-12-18"),
+    },
+    {
       url: `${siteUrl}/cua-cuon-can-tho`,
       lastModified: new Date("2026-07-31"),
       changeFrequency: "monthly",

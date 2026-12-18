@@ -85,6 +85,12 @@ export default function CongTrinhPage() {
 
         <section className="bg-white py-14 md:py-20">
           <div className="container">
+            <Link
+              href="/cong-trinh/mot-buoi-sang-ban-ron"
+              className="mb-8 inline-flex min-h-[44px] items-center font-semibold text-brand underline underline-offset-4"
+            >
+              Xem video một buổi sáng lắp cửa
+            </Link>
             <PortfolioGrid items={CONG_TRINH} />
           </div>
         </section>
