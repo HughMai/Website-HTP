@@ -36,7 +36,7 @@ function buildPrompt(opts: {
 }) {
   const localContext = CAN_THO_LOCAL_CONTEXT;
 
-  return `Bạn là chuyên gia marketing nội dung tiếng Việt cho công ty cửa cuốn / nhôm kính / cửa kéo "${SITE.brand}" tại Cần Thơ (thành lập 2005, 21+ năm kinh nghiệm, 500+ công trình).
+  return `Bạn là chuyên gia marketing nội dung tiếng Việt cho công ty cửa cuốn / nhôm kính / cửa kéo "${SITE.brand}" tại Cần Thơ (thành lập 2005, 21+ năm kinh nghiệm).
 
 NHIỆM VỤ: Viết 1 bài đăng Google Business Profile (GBP) bằng tiếng Việt cho tuần này.
 
@@ -65,6 +65,8 @@ QUY TẮC VIẾT:
   * CẤM TUYỆT ĐỐI mọi con số năm: "10 năm", "7 năm", "5 năm", "5-10 năm", "5-7 năm", "3 năm", v.v.
   * CẤM TUYỆT ĐỐI: "trọn đời", "vĩnh viễn", "trọn gói bảo hành", "bảo hành dài hạn".
   * Nếu không chắc, hãy bỏ qua phần bảo hành — không bắt buộc phải nhắc.
+- KHÔNG ghi tổng số công trình hay khách hàng (500+, 1000+, hàng trăm, hàng nghìn…): chưa có sổ sách chứng minh. KHÔNG bịa công trình, tên khách hay số liệu.
+- KHÔNG dùng "nhất", "duy nhất", "số 1", "hàng đầu", "đầu tiên" để nói về công ty hay sản phẩm (Thông tư 12/2026/TT-BVHTTDL).
 - Giọng văn: chuyên nghiệp, gần gũi, có chuyên môn — KHÔNG sến, KHÔNG hô hào.
 - KHÔNG dùng dấu "—" (em dash) — thay bằng dấu phẩy hoặc dấu hai chấm.
 

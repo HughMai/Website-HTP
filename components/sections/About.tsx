@@ -38,7 +38,12 @@ const pillars = [
   },
 ];
 
-export function About() {
+export function About({
+  projectCount,
+}: {
+  /** Jobs posted at /cong-trinh, from the server page: "500+" had no records behind it (17/12/2026). */
+  projectCount: number;
+}) {
   return (
     <section
       id="gioi-thieu"
@@ -93,8 +98,9 @@ export function About() {
               một cam kết duy nhất: lắp đúng thứ đã báo giá. Không thay thế
               vật liệu rẻ hơn sau khi ký hợp đồng. Không làm tắt để tiết kiệm
               thời gian. Năm 2022 chuyển về showroom hiện tại 235–237 Võ Văn
-              Kiệt, Bình Thủy — 21 năm sau, 500+ công trình từ nhà phố đến nhà
-              xưởng công nghiệp, cam kết đó vẫn còn nguyên.
+              Kiệt, Bình Thủy — 21 năm sau, cam kết đó vẫn còn nguyên. Ảnh
+              thật của {projectCount} công trình đã làm, từ nhà phố đến nhà
+              xưởng, có ở trang Công Trình.
             </p>
 
             <ul className="mt-8 space-y-5">

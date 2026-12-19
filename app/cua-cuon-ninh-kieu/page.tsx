@@ -6,6 +6,7 @@ import { Footer } from "@/components/sections/Footer";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ZaloQuoteCard } from "@/components/ZaloQuoteCard";
 import { Button } from "@/components/ui/button";
+import { congTrinhCount } from "@/lib/cong-trinh-count";
 import { SITE } from "@/lib/site-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
@@ -54,7 +55,7 @@ const localHighlights = [
   {
     icon: Building2,
     title: "Chuyên phục vụ nhà phố mặt tiền",
-    desc: "Ninh Kiều là trung tâm thương mại sầm uất nhất Cần Thơ. Chúng tôi có kinh nghiệm lắp hàng trăm cửa cuốn cho nhà phố mặt tiền, quán ăn, shop và văn phòng tại đây.",
+    desc: "Ninh Kiều là trung tâm thương mại sầm uất nhất Cần Thơ. Chúng tôi có kinh nghiệm lắp cửa cuốn cho nhà phố mặt tiền, quán ăn, shop và văn phòng tại đây.",
   },
   {
     icon: Zap,
@@ -69,7 +70,8 @@ const localHighlights = [
   {
     icon: Trophy,
     title: "21 năm uy tín tại Cần Thơ",
-    desc: "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Hàng nghìn công trình tại trung tâm thành phố. Uy tín được kiểm chứng qua thời gian.",
+    // "Hàng nghìn" and "hàng trăm" had no records behind them (17/12/2026): the count is the cửa cuốn jobs posted at /cong-trinh.
+    desc: `Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Xem ảnh thật của ${congTrinhCount("cua_cuon")} công trình cửa cuốn đã làm ở trang Công Trình. Uy tín được kiểm chứng qua thời gian.`,
   },
 ];
 

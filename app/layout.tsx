@@ -7,6 +7,7 @@ import { FloatingContact } from "@/components/FloatingContact";
 import { LeadClickTracker } from "@/components/LeadClickTracker";
 import { StickyCallBar } from "@/components/StickyCallBar";
 import { SITE } from "@/lib/site-data";
+import { congTrinhCount } from "@/lib/cong-trinh-count";
 import { assertContactEnv } from "@/lib/env";
 import "./globals.css";
 
@@ -43,7 +44,8 @@ export const metadata: Metadata = {
     template: "%s | HTP Door",
   },
   // Keyword first and under ~155 characters, so the phone number is not the part Google cuts.
-  description: `Cửa cuốn, cửa nhôm kính, cửa kéo Cần Thơ — Hưng Thành Phát Door, 21+ năm kinh nghiệm, 500+ công trình, bảo hành chính hãng. Gọi: ${SITE.hotlines[0]}.`,
+  // The job count is the jobs posted at /cong-trinh (lib/cong-trinh-count.ts), not "500+".
+  description: `Cửa cuốn, cửa nhôm kính, cửa kéo Cần Thơ — Hưng Thành Phát Door, 21+ năm kinh nghiệm, ${congTrinhCount()} công trình có ảnh thật, bảo hành chính hãng. Gọi: ${SITE.hotlines[0]}.`,
   keywords: [
     "cửa cuốn Cần Thơ",
     "cửa nhôm kính Cần Thơ",
