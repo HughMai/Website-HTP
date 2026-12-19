@@ -7,7 +7,8 @@ const VN_FIXED_HOLIDAYS: Holiday[] = [
   { date: "01-01", name: "Tết Dương Lịch", angle: "Năm mới — nâng cấp nhà cửa" },
   { date: "03-08", name: "Quốc tế Phụ nữ", angle: "Tặng vợ căn nhà an toàn hơn" },
   { date: "04-30", name: "Ngày Giải Phóng Miền Nam", angle: "Nghỉ lễ dài — tranh thủ lắp cửa" },
-  { date: "05-01", name: "Quốc Tế Lao Động", angle: "Đội ngũ thi công vẫn trực 24/7" },
+  // Was "vẫn trực 24/7": the phones are answered 7:30–17:30 (SITE.phoneHours). 17/12/2026.
+  { date: "05-01", name: "Quốc Tế Lao Động", angle: "Tri ân đội thợ của xưởng" },
   { date: "06-01", name: "Quốc Tế Thiếu Nhi", angle: "Cửa an toàn cho con trẻ" },
   { date: "09-02", name: "Quốc Khánh", angle: "Quà tặng cho gia đình dịp Quốc khánh" },
   { date: "10-20", name: "Ngày Phụ nữ Việt Nam", angle: "Tri ân các bà các mẹ" },

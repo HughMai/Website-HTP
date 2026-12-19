@@ -6,6 +6,7 @@ import { Footer } from "@/components/sections/Footer";
 import { ZaloQuoteCard } from "@/components/ZaloQuoteCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { Button } from "@/components/ui/button";
+import { congTrinhCount } from "@/lib/cong-trinh-count";
 import { CUA_CUON_GALLERY } from "@/lib/cua-cuon-keo-gallery";
 import { LP_FORM } from "@/lib/lp-data";
 import { SITE } from "@/lib/site-data";
@@ -18,7 +19,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
 // sản phẩm page clean"): the types, why-HTP, price, process, district and FAQ sections are gone.
 export const metadata: Metadata = {
   title: "Cửa Cuốn Cần Thơ — Xưởng Sản Xuất Từ 2005",
-  description: `Cửa cuốn Cần Thơ — xưởng tại Bình Thủy từ 2005, 500+ công trình. Nhôm Đức, Úc, tấm liền, song ngang, inox. Cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
+  // No job count: "500+" had no records behind it (17/12/2026), and the posted count makes this too long.
+  description: `Cửa cuốn Cần Thơ — xưởng tại Bình Thủy từ 2005. Nhôm Đức, Úc, tấm liền, song ngang, inox. Cọc 30%, lắp xong mới trả tiền. Gọi: ${SITE.hotlines[0]}.`,
   alternates: { canonical: `${siteUrl}/cua-cuon-can-tho` },
   openGraph: {
     type: "website",
@@ -86,8 +88,10 @@ export default function CuaCuonCanTho() {
                 Xưởng Thật, Giá Báo Trước, Trả Đủ Vào Ngày Lắp Đặt
               </span>
             </h1>
+            {/* The count is the cửa cuốn jobs posted at /cong-trinh (lib/cong-trinh-count.ts), not "hơn 500"
+                (17/12/2026). Keep this at four lines on a 390px phone, or the Zalo button drops under the bottom bar. */}
             <p className="mx-auto mt-6 max-w-2xl text-balance text-base text-white/80 md:text-lg">
-              Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ 2005. 21+ năm, hơn 500 công trình.
+              Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ 2005. {congTrinhCount("cua_cuon")} công trình cửa cuốn có ảnh thật.
               Cửa cắt đúng kích thước ngay tại xưởng Bình Thủy — không chờ hàng chuyển từ TP.HCM.
             </p>
             <p className="mx-auto mt-3 max-w-2xl text-balance text-sm font-semibold text-amber-200 md:text-base">

@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { WARRANTY_TERMS } from "../lib/site-data";
+import { congTrinhCount } from "../lib/cong-trinh-count";
+import { STATS, WARRANTY_TERMS } from "../lib/site-data";
 
 /**
  * Titles are asserted against the RENDERED <title>, not the source string,
@@ -125,5 +126,49 @@ test.describe("Locked copy rules", () => {
         '"Bảo hành theo kỳ hạn tiêu chuẩn của nhà sản xuất".\n' +
         offenders.join("\n")
     ).toEqual([]);
+  });
+
+  // 17/12/2026: no job or customer total that no record backs ("500+", "1000+", "hàng nghìn",
+  // "hàng trăm"…). The one count the site prints is the jobs posted at /cong-trinh, through
+  // congTrinhCount() in lib/cong-trinh-count.ts. Comment lines are skipped, and so is the job
+  // library (cong-trinh-data.ts and its fixes in cong-trinh.ts), whose titles describe single jobs.
+  test("no job or customer total beyond the jobs posted at /cong-trinh", () => {
+    const files: string[] = [];
+    function walk(dir: string) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (![".next", "node_modules", ".git"].includes(entry.name)) walk(p);
+        } else if (/\.(tsx?|md)$/.test(entry.name) && !["cong-trinh-data.ts", "cong-trinh.ts"].includes(entry.name)) {
+          files.push(p);
+        }
+      }
+    }
+    for (const dir of ["app", "components", "lib"]) walk(dir);
+    if (fs.existsSync("public/llms.txt")) files.push("public/llms.txt");
+
+    // A number with "+", a 3+ digit number that is not a year, "hàng nghìn/ngàn/trăm" or
+    // "hơn <number>", followed by công trình, khách hàng, dự án or cửa.
+    const re =
+      /(\b\d{3,}(?:[.,]\d{3})*\s*\+|\b(?!(?:19|20)\d\d\b)\d{3,}(?:[.,]\d{3})*|\bhàng\s+(?:nghìn|ngàn|trăm)|\bhơn\s+\d{3,})\s+(?:công trình|khách hàng|khách|dự án|cửa cuốn|cửa)\b/iu;
+    const comment = /^\s*(\/\/|\*|\/\*|\{\/\*)/;
+    const offenders: string[] = [];
+    for (const file of files) {
+      fs.readFileSync(file, "utf8")
+        .split(/\r?\n/)
+        .forEach((line, i) => {
+          if (!comment.test(line) && re.test(line)) offenders.push(`${file}:${i + 1}  ${line.trim().slice(0, 120)}`);
+        });
+    }
+    expect(
+      offenders,
+      "Print a job count only through congTrinhCount() (lib/cong-trinh-count.ts):\n" + offenders.join("\n")
+    ).toEqual([]);
+
+    // STATS (lib/site-data.ts) is in client bundles and can't read the library, so its count
+    // is written out. It must stay a plain number, no larger than the jobs posted.
+    const jobs = STATS.find((s) => s.label === "Dự Án Hoàn Thành");
+    expect(jobs?.value, 'STATS keeps "Dự Án Hoàn Thành" (the /lp proof line reads it)').toMatch(/^\d+$/);
+    expect(Number(jobs?.value)).toBeLessThanOrEqual(congTrinhCount());
   });
 });

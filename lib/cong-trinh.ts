@@ -4,8 +4,8 @@
 // every export, so fixes made there by hand would be lost. They live here instead, keyed by slug,
 // and apply to whatever the next export produces. Import from this file, not from the raw data.
 //
-// Every value below comes from the job's own folder name or title in the export; nothing is a
-// guess. A slug that disappears from the export simply stops matching.
+// Every value below comes from the job's own folder name, title or place field in the export;
+// nothing is a guess. A slug that disappears from the export simply stops matching.
 
 import {
   CONG_TRINH as RAW,
@@ -20,13 +20,22 @@ export type { CongTrinh, CongTrinhCategory };
 type Fix = Partial<Pick<CongTrinh, "title" | "location" | "category">>;
 
 const FIXES: Record<string, Fix> = {
-  // A door note was sitting in the place field. It moves into the title; the place is filled
-  // only where the title itself names one.
+  // A note about the door, the work or the house was sitting in the place field, so the page
+  // read "thi công tại cửa cuốn xám" or "thi công tại mặt kính, văn phòng". It moves into the
+  // title; the place is filled only where the title itself names one.
   "nk22-dinh-hoi-truong-vang": { title: "Đình/hội trường vàng (cửa gỗ, cửa sổ nhôm)", location: "" },
   "p51-vinh-long-tx-binh-minh": { title: "Cửa cuốn xám, TX. Bình Minh", location: "TX. Bình Minh, Vĩnh Long" },
   "p50-vinh-long-binh-minh-keo-vang": { title: "Cửa kéo vàng, H. Bình Minh", location: "H. Bình Minh, Vĩnh Long" },
-  "p59-service-cc-xanh": { title: "SERVICE (cửa cuốn xanh)", location: "" },
-  "p60-garage-cc-tan": { title: "Garage (cửa cuốn tan đục lỗ)", location: "" },
+  "nk49-toa-nha-co-co-kinh": { title: "Toà nhà công có cờ (mặt kính, văn phòng)", location: "" },
+  "nk50-bao-viet-bank-alcorest": { title: "BẢO VIỆT Bank (shopfront kính, ALCOREST)", location: "" },
+  "p52-cong-nhom-duc": { title: "Cổng nhôm đúc, nhà sang", location: "" },
+
+  // Same door note in the place field, and the title was a bare English word: "SERVICE" (the
+  // sign over that door) and "Garage". The title now says in Vietnamese what was built and for
+  // what, from the folder name and the note. p60's note gives the colour as "tan", an English
+  // word; it is left out rather than guessed as "be" or "kem".
+  "p59-service-cc-xanh": { title: "Cửa cuốn xanh cho khu dịch vụ", location: "" },
+  "p60-garage-cc-tan": { title: "Cửa cuốn đục lỗ cho garage", location: "" },
 
   // The title is the address, so it is also the place.
   "nk08-218-dong-van-cong": { location: "218 Đồng Văn Cống, An Thới, Bình Thủy" },
@@ -36,6 +45,11 @@ const FIXES: Record<string, Fix> = {
 
   // The folder name says cửa cuốn and the colour; the export only turned it into a title.
   "project-01-cua-cuon-kem-so-534": { title: "Cửa cuốn kem, số 534", category: "cua_cuon" },
+
+  // The title says the railing is sắt (iron), but it was filed under "Lan can & cầu thang kính",
+  // so the page called it a glass railing job. No category is for iron railings, so it goes to
+  // Khác rather than claim glass.
+  "nk12-nha-2tang-lan-can-sat": { category: "khac" },
 };
 
 const LABEL = Object.fromEntries(CONG_TRINH_CATEGORIES.map((c) => [c.key, c.label])) as Record<

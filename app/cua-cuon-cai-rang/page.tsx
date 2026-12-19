@@ -6,6 +6,7 @@ import { Footer } from "@/components/sections/Footer";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ZaloQuoteCard } from "@/components/ZaloQuoteCard";
 import { Button } from "@/components/ui/button";
+import { congTrinhCount } from "@/lib/cong-trinh-count";
 import { SITE } from "@/lib/site-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
@@ -69,7 +70,8 @@ const localHighlights = [
   {
     icon: Trophy,
     title: "21 năm phục vụ Cần Thơ",
-    desc: "Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Hàng trăm công trình tại Cái Răng được bảo hành và bảo trì định kỳ.",
+    // "Hàng trăm" had no records behind it (17/12/2026): the count is the cửa cuốn jobs posted at /cong-trinh.
+    desc: `Sản xuất và lắp đặt cửa cuốn tại Cần Thơ từ năm 2005. Xem ảnh thật của ${congTrinhCount("cua_cuon")} công trình cửa cuốn đã làm ở trang Công Trình. Các công trình đã lắp tại Cái Răng được bảo hành và bảo trì định kỳ.`,
   },
 ];
 

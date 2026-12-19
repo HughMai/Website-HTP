@@ -30,15 +30,15 @@ Staging uses `https://website-htp.vercel.app` — set per-environment in Vercel 
 | Field | Value |
 |-------|-------|
 | Brand | Hưng Thành Phát Door |
-| Founded | **2005** — first cửa cuốn company in Cần Thơ |
+| Founded | **2005** — has made and installed cửa cuốn in Cần Thơ since 2005; never "first" (locked decision #5) |
 | Original address | 105 Đường 3/2, Cần Thơ (2005–2022) |
 | Current address | 235-237 Võ Văn Kiệt, Bình Thủy, Cần Thơ (2022–present) |
 | Experience | **21+ năm** (as of 2026) |
-| Projects | 500+ công trình |
-| Customers | 1000+ khách hàng |
+| Projects | **No total** until Hughie shows records (hợp đồng, hóa đơn, sổ sách, CRM). Print only the jobs posted at /cong-trinh: `congTrinhCount()` in `lib/cong-trinh-count.ts` ("158 công trình có ảnh thật" on 17/12/2026; by door type on product pages). Never "500+", "1000+", "hàng trăm", "hàng nghìn" |
+| Customers | **No count**: none is proven ("1000+ khách hàng" came off the site 17/12/2026) |
 | Warranty | **Nan cửa (cửa cuốn) 5 năm · motor 1 năm · phụ kiện 1 năm**, from handover (Hughie, 14/11/2026). Everything else: **Bảo hành theo kỳ hạn tiêu chuẩn của nhà sản xuất** — see locked decision #1 |
 | Hotlines | 0974 387 181 (chính, Hughie: gọi + Zalo, mọi khách online, từ 7/12/2026) · 0963 021 639 (bố, số thứ hai). 0913 574 077 off the site |
-| Email | hungthanhphatdoor@gmail.com |
+| Email | hungthanhphat6688@gmail.com (Sett, 17/12/2026; matches `SITE.email`) |
 
 **Products**: Cửa cuốn · Cửa nhôm kính · Cửa kéo · Motor & phụ kiện
 

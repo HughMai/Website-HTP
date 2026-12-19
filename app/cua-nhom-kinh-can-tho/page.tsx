@@ -9,6 +9,7 @@ import { ZaloQuoteCard } from "@/components/ZaloQuoteCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { Button } from "@/components/ui/button";
 import { APPLIED_FROM } from "@/lib/bang-gia-data";
+import { congTrinhCount } from "@/lib/cong-trinh-count";
 import { FAQ_NK_PRICE, FAQ_NK_VIET_NHAP, LP_FORM } from "@/lib/lp-data";
 import { NK_GALLERY } from "@/lib/nhom-kinh-gallery";
 import { PRODUCT_CATEGORIES, SITE } from "@/lib/site-data";
@@ -141,8 +142,10 @@ const faqItems = [
   },
   {
     question: "Có nhận thi công công trình lớn như cao ốc, khu đô thị không?",
-    answer:
-      "Có. Hưng Thành Phát Door đã thi công 500+ công trình từ nhà phố đến cao ốc văn phòng và khu công nghiệp tại Cần Thơ và ĐBSCL. Liên hệ để được tư vấn phương án và báo giá theo quy mô dự án.",
+    // 17/12/2026: "500+ công trình… cao ốc… khu công nghiệp… ĐBSCL" had no records behind it. The
+    // count is the nhôm kính jobs posted at /cong-trinh (lib/cong-trinh-count.ts), and the building
+    // types are ones shown there (nk25 shophouse, nk16 biệt thự, nk49 toà nhà văn phòng).
+    answer: `Có. Trang Công Trình có ảnh thật của ${congTrinhCount("nhom_kinh")} công trình nhôm kính ${SITE.brand} đã thi công, từ shophouse, biệt thự đến toà nhà văn phòng. Liên hệ để được tư vấn phương án và báo giá theo quy mô dự án.`,
   },
 ];
 

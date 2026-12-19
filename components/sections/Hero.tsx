@@ -21,11 +21,15 @@ const fadeUp = {
 // One claim per element. The eyebrow owns the workshop, the H1 owns the risk
 // reversal, the subhead owns speed, and these three own everything else — the
 // hero used to state "500+" and "lắp xong mới thanh toán" twice each.
-const trustChips = [
-  { icon: ShieldCheck, label: "Bồi thường 100% nếu sai vật tư" },
-  { icon: Hammer, label: "500+ công trình đã bàn giao" },
-  { icon: BadgeCheck, label: "Thợ của xưởng, không qua thầu phụ" },
-];
+// The job count is the jobs posted at /cong-trinh, which a visitor can check there.
+// "500+" had no records behind it (17/12/2026, lib/cong-trinh-count.ts).
+function trustChips(projectCount: number) {
+  return [
+    { icon: ShieldCheck, label: "Bồi thường 100% nếu sai vật tư" },
+    { icon: Hammer, label: `${projectCount} công trình có ảnh thật` },
+    { icon: BadgeCheck, label: "Thợ của xưởng, không qua thầu phụ" },
+  ];
+}
 
 // Real installs from the công trình library — the arch frames echo a door
 // opening. These must never be catalogue stock: the supplier photos that used
@@ -41,7 +45,12 @@ const heroShots = [
   },
 ];
 
-export function Hero() {
+export function Hero({
+  projectCount,
+}: {
+  /** Jobs posted at /cong-trinh, counted on the server page so the library stays out of this bundle. */
+  projectCount: number;
+}) {
   const primaryHotline = SITE.hotlines[0];
 
   // The brand band opens the page (Hughie, 14/11/2026), so the hero no longer sits under the
@@ -157,7 +166,7 @@ export function Hero() {
               className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"
               aria-label="Cam kết dịch vụ"
             >
-              {trustChips.map(({ icon: Icon, label }) => (
+              {trustChips(projectCount).map(({ icon: Icon, label }) => (
                 <li
                   key={label}
                   className="flex items-center gap-2 text-sm text-white/85"

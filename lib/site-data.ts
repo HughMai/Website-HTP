@@ -230,6 +230,13 @@ export const FOOTER_LINK_GROUPS = [
   },
 ] as const;
 
+// Only what the site can show (17/12/2026). The "500+" and "1000+" counts had no records behind
+// them, and "24/7" read as round-the-clock service while the phones are answered 7:30–17:30
+// (SITE.phoneHours); all three are gone. STATS is read in one place, the /lp proof line
+// (components/lp/AdLanding.tsx), by the label "Dự Án Hoàn Thành". This file is in client bundles
+// and can't import the công trình library, so that count is written out: the jobs posted at
+// /cong-trinh on 17/12/2026. It must never pass congTrinhCount() (lib/cong-trinh-count.ts);
+// e2e/seo-metadata.spec.ts checks.
 export const STATS = [
   {
     value: "21+",
@@ -237,22 +244,10 @@ export const STATS = [
     description: "Tích lũy chuyên môn vững vàng trong ngành cửa kỹ thuật cao.",
   },
   {
-    value: "500+",
+    value: "158",
     label: "Dự Án Hoàn Thành",
     description:
-      "Từ nhà phố, biệt thự đến cao ốc văn phòng và nhà xưởng công nghiệp.",
-  },
-  {
-    value: "1000+",
-    label: "Khách Hàng Tin Dùng",
-    description:
-      "Đối tác lâu dài cùng chủ đầu tư, nhà thầu và gia chủ trên toàn quốc.",
-  },
-  {
-    value: "24/7",
-    label: "Bảo Hành & Bảo Trì",
-    description:
-      "Bảo hành theo kỳ hạn tiêu chuẩn của nhà sản xuất, bảo trì tận nơi khi cần.",
+      "Công trình có ảnh thật ở trang Công Trình, từ nhà phố, biệt thự đến văn phòng và nhà xưởng.",
   },
 ] as const;
 

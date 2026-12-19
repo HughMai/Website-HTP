@@ -3,7 +3,8 @@ import dynamic from "next/dynamic";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 // Server-side only — reading the length here keeps the 95KB project library
-// out of Gallery's client bundle.
+// out of the Hero, About and Gallery client bundles. It is the site's only job
+// count (lib/cong-trinh-count.ts): the jobs posted at /cong-trinh.
 import { CONG_TRINH } from "@/lib/cong-trinh";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hungthanhphat.vn";
@@ -37,8 +38,8 @@ export default function HomePage() {
       <div id="page-root">
       <Navbar overBrandBand />
       <main id="main">
-        <Hero />
-        <About />
+        <Hero projectCount={CONG_TRINH.length} />
+        <About projectCount={CONG_TRINH.length} />
         <Products />
         <CtaBand source="Sau mục sản phẩm" />
         <Process />

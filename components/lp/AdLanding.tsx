@@ -56,7 +56,7 @@ const HOTLINE = SITE.hotlines[0];
 const TEL = `tel:${HOTLINE.replace(/\s/g, "")}`;
 const FORM_ID = "nhan-bao-gia";
 const ADDRESS = SITE.address.replace(/,\s*Vietnam$/, "");
-const JOBS = STATS.find((s) => s.label === "Dự Án Hoàn Thành")?.value ?? "500+";
+const JOBS = STATS.find((s) => s.label === "Dự Án Hoàn Thành")?.value ?? STATS[1].value;
 
 function KeepCityTogether({ text }: { text: string }) {
   const m = text.match(/^(.*?)\s*(Cần Thơ)$/);
